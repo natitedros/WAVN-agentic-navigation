@@ -1,8 +1,8 @@
 {
  "summary": {
   "cases": 30,
-  "link_precision": 0.071,
-  "link_recall": 0.138,
+  "link_precision": 0.0,
+  "link_recall": 0.0,
   "route_success": "0/20",
   "wrong_routes": "0/20",
   "false_routes_on_negatives": "0/10"
@@ -12,11 +12,27 @@
    "case_id": "case_001",
    "kind": "positive",
    "outcome": "missed (no route)",
-   "links_made": 0,
+   "links_made": 1,
    "links_true": 0,
    "true_links_available": 1,
    "true_links_found": 0,
-   "links": []
+   "route_hops": [],
+   "links": [
+    {
+     "robots": [
+      "robot_P1003f0022",
+      "robot_P1003f0333"
+     ],
+     "objects": [
+      "P1003f0022-obj-1",
+      "P1003f0333-obj-4"
+     ],
+     "label": "fence",
+     "confidence": 0.431,
+     "true": false,
+     "uid": null
+    }
+   ]
   },
   {
    "case_id": "case_002",
@@ -24,20 +40,21 @@
    "outcome": "missed (no route)",
    "links_made": 1,
    "links_true": 0,
-   "true_links_available": 1,
+   "true_links_available": 4,
    "true_links_found": 0,
+   "route_hops": [],
    "links": [
     {
      "robots": [
-      "robot_f0210",
-      "robot_f0254"
+      "robot_P1001f0619",
+      "robot_P1001f0845"
      ],
      "objects": [
-      "0-obj-2",
-      "4-obj-1"
+      "P1001f0619-obj-2",
+      "P1001f0845-obj-3"
      ],
-     "label": "building",
-     "confidence": 0.755,
+     "label": "pole",
+     "confidence": 0.409,
      "true": false,
      "uid": null
     }
@@ -47,349 +64,56 @@
    "case_id": "case_003",
    "kind": "positive",
    "outcome": "missed (no route)",
-   "links_made": 6,
+   "links_made": 0,
    "links_true": 0,
-   "true_links_available": 6,
+   "true_links_available": 2,
    "true_links_found": 0,
-   "links": [
-    {
-     "robots": [
-      "robot_f0062",
-      "robot_f0125"
-     ],
-     "objects": [
-      "2-obj-5",
-      "5-obj-5"
-     ],
-     "label": "staircase",
-     "confidence": 0.459,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0062",
-      "robot_f0210"
-     ],
-     "objects": [
-      "2-obj-4",
-      "0-obj-1"
-     ],
-     "label": "lion statue",
-     "confidence": 0.489,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0062",
-      "robot_f0210"
-     ],
-     "objects": [
-      "2-obj-5",
-      "0-obj-5"
-     ],
-     "label": "staircase",
-     "confidence": 0.481,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0125",
-      "robot_f0210"
-     ],
-     "objects": [
-      "5-obj-4",
-      "0-obj-2"
-     ],
-     "label": "building",
-     "confidence": 0.537,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0125",
-      "robot_f0210"
-     ],
-     "objects": [
-      "5-obj-5",
-      "0-obj-5"
-     ],
-     "label": "staircase",
-     "confidence": 0.459,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0125",
-      "robot_f0303"
-     ],
-     "objects": [
-      "5-obj-2",
-      "3-obj-2"
-     ],
-     "label": "column",
-     "confidence": 0.281,
-     "true": false,
-     "uid": null
-    }
-   ]
+   "route_hops": [],
+   "links": []
   },
   {
    "case_id": "case_004",
    "kind": "positive",
    "outcome": "missed (no route)",
-   "links_made": 5,
+   "links_made": 0,
    "links_true": 0,
-   "true_links_available": 1,
+   "true_links_available": 5,
    "true_links_found": 0,
-   "links": [
-    {
-     "robots": [
-      "robot_f0225",
-      "robot_f0438"
-     ],
-     "objects": [
-      "5-obj-4",
-      "8-obj-1"
-     ],
-     "label": "building",
-     "confidence": 0.555,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0225",
-      "robot_f0484"
-     ],
-     "objects": [
-      "5-obj-1",
-      "4-obj-6"
-     ],
-     "label": "statue",
-     "confidence": 0.262,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0225",
-      "robot_f0650"
-     ],
-     "objects": [
-      "5-obj-3",
-      "0-obj-2"
-     ],
-     "label": "column",
-     "confidence": 0.586,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0225",
-      "robot_f0650"
-     ],
-     "objects": [
-      "5-obj-4",
-      "0-obj-1"
-     ],
-     "label": "building",
-     "confidence": 0.588,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0438",
-      "robot_f0650"
-     ],
-     "objects": [
-      "8-obj-1",
-      "0-obj-1"
-     ],
-     "label": "building",
-     "confidence": 0.555,
-     "true": false,
-     "uid": null
-    }
-   ]
+   "route_hops": [],
+   "links": []
   },
   {
    "case_id": "case_005",
    "kind": "positive",
    "outcome": "missed (no route)",
-   "links_made": 2,
+   "links_made": 0,
    "links_true": 0,
-   "true_links_available": 1,
+   "true_links_available": 4,
    "true_links_found": 0,
-   "links": [
-    {
-     "robots": [
-      "robot_f0194",
-      "robot_f0626"
-     ],
-     "objects": [
-      "4-obj-2",
-      "6-obj-3"
-     ],
-     "label": "column",
-     "confidence": 0.555,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0626",
-      "robot_f0650"
-     ],
-     "objects": [
-      "6-obj-4",
-      "0-obj-4"
-     ],
-     "label": "staircase",
-     "confidence": 0.457,
-     "true": false,
-     "uid": null
-    }
-   ]
+   "route_hops": [],
+   "links": []
   },
   {
    "case_id": "case_006",
    "kind": "positive",
    "outcome": "missed (no route)",
-   "links_made": 9,
+   "links_made": 1,
    "links_true": 0,
-   "true_links_available": 6,
+   "true_links_available": 5,
    "true_links_found": 0,
+   "route_hops": [],
    "links": [
     {
      "robots": [
-      "robot_f0244",
-      "robot_f0254"
+      "robot_P1001f0490",
+      "robot_P1003f1397"
      ],
      "objects": [
-      "4-obj-1",
-      "4-obj-1"
+      "P1001f0490-obj-1",
+      "P1003f1397-obj-2"
      ],
-     "label": "building",
-     "confidence": 0.394,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0244",
-      "robot_f0254"
-     ],
-     "objects": [
-      "4-obj-2",
-      "4-obj-2"
-     ],
-     "label": "arch",
-     "confidence": 0.669,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0244",
-      "robot_f0311"
-     ],
-     "objects": [
-      "4-obj-6",
-      "1-obj-1"
-     ],
-     "label": "lion statue",
-     "confidence": 0.255,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0244",
-      "robot_f0320"
-     ],
-     "objects": [
-      "4-obj-6",
-      "0-obj-2"
-     ],
-     "label": "lion statue",
-     "confidence": 0.255,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0244",
-      "robot_f0475"
-     ],
-     "objects": [
-      "4-obj-1",
-      "5-obj-5"
-     ],
-     "label": "building",
-     "confidence": 0.293,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0254",
-      "robot_f0475"
-     ],
-     "objects": [
-      "4-obj-1",
-      "5-obj-5"
-     ],
-     "label": "building",
-     "confidence": 0.587,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0276",
-      "robot_f0475"
-     ],
-     "objects": [
-      "6-obj-4",
-      "5-obj-7"
-     ],
-     "label": "staircase",
-     "confidence": 0.527,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0276",
-      "robot_f0475"
-     ],
-     "objects": [
-      "6-obj-5",
-      "5-obj-6"
-     ],
-     "label": "statue",
-     "confidence": 0.5,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0311",
-      "robot_f0320"
-     ],
-     "objects": [
-      "1-obj-1",
-      "0-obj-2"
-     ],
-     "label": "lion statue",
-     "confidence": 0.305,
+     "label": "hedge",
+     "confidence": 0.358,
      "true": false,
      "uid": null
     }
@@ -399,108 +123,25 @@
    "case_id": "case_007",
    "kind": "positive",
    "outcome": "missed (no route)",
-   "links_made": 7,
-   "links_true": 1,
-   "true_links_available": 2,
-   "true_links_found": 1,
+   "links_made": 1,
+   "links_true": 0,
+   "true_links_available": 4,
+   "true_links_found": 0,
+   "route_hops": [],
    "links": [
     {
      "robots": [
-      "robot_f0150",
-      "robot_f0484"
+      "robot_P1001f0838",
+      "robot_P1003f0858"
      ],
      "objects": [
-      "0-obj-1",
-      "4-obj-7"
+      "P1001f0838-obj-1",
+      "P1003f0858-obj-3"
      ],
-     "label": "statue",
-     "confidence": 0.26,
+     "label": "car",
+     "confidence": 0.342,
      "true": false,
      "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0150",
-      "robot_f0514"
-     ],
-     "objects": [
-      "0-obj-2",
-      "4-obj-4"
-     ],
-     "label": "column",
-     "confidence": 0.256,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0484",
-      "robot_f0514"
-     ],
-     "objects": [
-      "4-obj-2",
-      "4-obj-5"
-     ],
-     "label": "building",
-     "confidence": 0.53,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0484",
-      "robot_f0514"
-     ],
-     "objects": [
-      "4-obj-6",
-      "4-obj-2"
-     ],
-     "label": "lion statue",
-     "confidence": 0.262,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0484",
-      "robot_f0609"
-     ],
-     "objects": [
-      "4-obj-2",
-      "9-obj-1"
-     ],
-     "label": "building",
-     "confidence": 0.66,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0484",
-      "robot_f0609"
-     ],
-     "objects": [
-      "4-obj-6",
-      "9-obj-2"
-     ],
-     "label": "lion statue",
-     "confidence": 0.262,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0514",
-      "robot_f0609"
-     ],
-     "objects": [
-      "4-obj-2",
-      "9-obj-2"
-     ],
-     "label": "statue",
-     "confidence": 0.397,
-     "true": true,
-     "uid": "obj-1"
     }
    ]
   },
@@ -508,295 +149,86 @@
    "case_id": "case_008",
    "kind": "positive",
    "outcome": "missed (no route)",
-   "links_made": 1,
+   "links_made": 0,
    "links_true": 0,
-   "true_links_available": 4,
+   "true_links_available": 1,
    "true_links_found": 0,
-   "links": [
-    {
-     "robots": [
-      "robot_f0650",
-      "robot_f0666"
-     ],
-     "objects": [
-      "0-obj-1",
-      "6-obj-1"
-     ],
-     "label": "building",
-     "confidence": 0.731,
-     "true": false,
-     "uid": null
-    }
-   ]
+   "route_hops": [],
+   "links": []
   },
   {
    "case_id": "case_009",
    "kind": "positive",
    "outcome": "missed (no route)",
-   "links_made": 10,
+   "links_made": 0,
    "links_true": 0,
-   "true_links_available": 4,
+   "true_links_available": 1,
    "true_links_found": 0,
-   "links": [
-    {
-     "robots": [
-      "robot_f0030",
-      "robot_f0265"
-     ],
-     "objects": [
-      "0-obj-1",
-      "5-obj-5"
-     ],
-     "label": "lion statue",
-     "confidence": 0.563,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0030",
-      "robot_f0311"
-     ],
-     "objects": [
-      "0-obj-1",
-      "1-obj-1"
-     ],
-     "label": "lion statue",
-     "confidence": 0.316,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0030",
-      "robot_f0320"
-     ],
-     "objects": [
-      "0-obj-1",
-      "0-obj-2"
-     ],
-     "label": "lion statue",
-     "confidence": 0.305,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0030",
-      "robot_f0367"
-     ],
-     "objects": [
-      "0-obj-1",
-      "7-obj-1"
-     ],
-     "label": "lion statue",
-     "confidence": 0.303,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0265",
-      "robot_f0311"
-     ],
-     "objects": [
-      "5-obj-5",
-      "1-obj-1"
-     ],
-     "label": "lion statue",
-     "confidence": 0.281,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0265",
-      "robot_f0320"
-     ],
-     "objects": [
-      "5-obj-5",
-      "0-obj-2"
-     ],
-     "label": "lion statue",
-     "confidence": 0.281,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0265",
-      "robot_f0367"
-     ],
-     "objects": [
-      "5-obj-5",
-      "7-obj-1"
-     ],
-     "label": "lion statue",
-     "confidence": 0.281,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0311",
-      "robot_f0320"
-     ],
-     "objects": [
-      "1-obj-1",
-      "0-obj-2"
-     ],
-     "label": "lion statue",
-     "confidence": 0.305,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0311",
-      "robot_f0329"
-     ],
-     "objects": [
-      "1-obj-1",
-      "9-obj-1"
-     ],
-     "label": "lion statue",
-     "confidence": 0.316,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0311",
-      "robot_f0367"
-     ],
-     "objects": [
-      "1-obj-1",
-      "7-obj-1"
-     ],
-     "label": "lion statue",
-     "confidence": 0.303,
-     "true": false,
-     "uid": null
-    }
-   ]
+   "route_hops": [],
+   "links": []
   },
   {
    "case_id": "case_010",
    "kind": "positive",
    "outcome": "missed (no route)",
-   "links_made": 5,
+   "links_made": 0,
    "links_true": 0,
    "true_links_available": 3,
    "true_links_found": 0,
-   "links": [
-    {
-     "robots": [
-      "robot_f0244",
-      "robot_f0484"
-     ],
-     "objects": [
-      "4-obj-6",
-      "4-obj-6"
-     ],
-     "label": "lion statue",
-     "confidence": 0.255,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0244",
-      "robot_f0514"
-     ],
-     "objects": [
-      "4-obj-6",
-      "4-obj-2"
-     ],
-     "label": "lion statue",
-     "confidence": 0.255,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0484",
-      "robot_f0514"
-     ],
-     "objects": [
-      "4-obj-2",
-      "4-obj-5"
-     ],
-     "label": "building",
-     "confidence": 0.53,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0484",
-      "robot_f0514"
-     ],
-     "objects": [
-      "4-obj-6",
-      "4-obj-2"
-     ],
-     "label": "lion statue",
-     "confidence": 0.262,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0484",
-      "robot_f0521"
-     ],
-     "objects": [
-      "4-obj-7",
-      "1-obj-1"
-     ],
-     "label": "statue",
-     "confidence": 0.26,
-     "true": false,
-     "uid": null
-    }
-   ]
+   "route_hops": [],
+   "links": []
   },
   {
    "case_id": "case_011",
    "kind": "positive",
    "outcome": "missed (no route)",
-   "links_made": 2,
-   "links_true": 1,
-   "true_links_available": 3,
-   "true_links_found": 1,
+   "links_made": 3,
+   "links_true": 0,
+   "true_links_available": 2,
+   "true_links_found": 0,
+   "route_hops": [],
    "links": [
     {
      "robots": [
-      "robot_f0000",
-      "robot_f0626"
+      "robot_P1001f2021",
+      "robot_P1001f2352"
      ],
      "objects": [
-      "0-obj-2",
-      "6-obj-4"
+      "P1001f2021-obj-1",
+      "P1001f2352-obj-1"
      ],
-     "label": "staircase",
-     "confidence": 0.551,
+     "label": "car",
+     "confidence": 0.258,
      "true": false,
      "uid": null
     },
     {
      "robots": [
-      "robot_f0402",
-      "robot_f0416"
+      "robot_P1001f2021",
+      "robot_P1001f2645"
      ],
      "objects": [
-      "2-obj-1",
-      "6-obj-2"
+      "P1001f2021-obj-2",
+      "P1001f2645-obj-1"
      ],
-     "label": "arch",
-     "confidence": 0.581,
-     "true": true,
-     "uid": "obj-10"
+     "label": "house",
+     "confidence": 0.251,
+     "true": false,
+     "uid": null
+    },
+    {
+     "robots": [
+      "robot_P1001f2021",
+      "robot_P1001f2645"
+     ],
+     "objects": [
+      "P1001f2021-obj-4",
+      "P1001f2645-obj-2"
+     ],
+     "label": "pole",
+     "confidence": 0.487,
+     "true": false,
+     "uid": null
     }
    ]
   },
@@ -804,577 +236,104 @@
    "case_id": "case_012",
    "kind": "positive",
    "outcome": "missed (no route)",
-   "links_made": 0,
+   "links_made": 1,
    "links_true": 0,
-   "true_links_available": 1,
+   "true_links_available": 3,
    "true_links_found": 0,
-   "links": []
+   "route_hops": [],
+   "links": [
+    {
+     "robots": [
+      "robot_P1001f0899",
+      "robot_P1001f0917"
+     ],
+     "objects": [
+      "P1001f0899-obj-3",
+      "P1001f0917-obj-2"
+     ],
+     "label": "pole",
+     "confidence": 0.397,
+     "true": false,
+     "uid": null
+    }
+   ]
   },
   {
    "case_id": "case_013",
    "kind": "positive",
    "outcome": "missed (no route)",
-   "links_made": 3,
+   "links_made": 0,
    "links_true": 0,
-   "true_links_available": 2,
+   "true_links_available": 1,
    "true_links_found": 0,
-   "links": [
-    {
-     "robots": [
-      "robot_f0244",
-      "robot_f0254"
-     ],
-     "objects": [
-      "4-obj-1",
-      "4-obj-1"
-     ],
-     "label": "building",
-     "confidence": 0.394,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0244",
-      "robot_f0254"
-     ],
-     "objects": [
-      "4-obj-2",
-      "4-obj-2"
-     ],
-     "label": "arch",
-     "confidence": 0.669,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0254",
-      "robot_f0353"
-     ],
-     "objects": [
-      "4-obj-1",
-      "3-obj-5"
-     ],
-     "label": "building",
-     "confidence": 0.488,
-     "true": false,
-     "uid": null
-    }
-   ]
+   "route_hops": [],
+   "links": []
   },
   {
    "case_id": "case_014",
    "kind": "positive",
    "outcome": "missed (no route)",
-   "links_made": 5,
+   "links_made": 0,
    "links_true": 0,
-   "true_links_available": 2,
+   "true_links_available": 1,
    "true_links_found": 0,
-   "links": [
-    {
-     "robots": [
-      "robot_f0475",
-      "robot_f0626"
-     ],
-     "objects": [
-      "5-obj-6",
-      "6-obj-2"
-     ],
-     "label": "statue",
-     "confidence": 0.586,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0475",
-      "robot_f0626"
-     ],
-     "objects": [
-      "5-obj-7",
-      "6-obj-4"
-     ],
-     "label": "staircase",
-     "confidence": 0.527,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0475",
-      "robot_f0650"
-     ],
-     "objects": [
-      "5-obj-5",
-      "0-obj-1"
-     ],
-     "label": "building",
-     "confidence": 0.587,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0475",
-      "robot_f0650"
-     ],
-     "objects": [
-      "5-obj-7",
-      "0-obj-4"
-     ],
-     "label": "staircase",
-     "confidence": 0.457,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0626",
-      "robot_f0650"
-     ],
-     "objects": [
-      "6-obj-4",
-      "0-obj-4"
-     ],
-     "label": "staircase",
-     "confidence": 0.457,
-     "true": false,
-     "uid": null
-    }
-   ]
+   "route_hops": [],
+   "links": []
   },
   {
    "case_id": "case_015",
    "kind": "positive",
    "outcome": "missed (no route)",
-   "links_made": 6,
-   "links_true": 1,
-   "true_links_available": 3,
-   "true_links_found": 1,
-   "links": [
-    {
-     "robots": [
-      "robot_f0498",
-      "robot_f0626"
-     ],
-     "objects": [
-      "8-obj-1",
-      "6-obj-2"
-     ],
-     "label": "statue",
-     "confidence": 0.338,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0498",
-      "robot_f0626"
-     ],
-     "objects": [
-      "8-obj-6",
-      "6-obj-3"
-     ],
-     "label": "column",
-     "confidence": 0.266,
-     "true": true,
-     "uid": "obj-54"
-    },
-    {
-     "robots": [
-      "robot_f0498",
-      "robot_f0650"
-     ],
-     "objects": [
-      "8-obj-4",
-      "0-obj-2"
-     ],
-     "label": "column",
-     "confidence": 0.293,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0498",
-      "robot_f0650"
-     ],
-     "objects": [
-      "8-obj-5",
-      "0-obj-1"
-     ],
-     "label": "building",
-     "confidence": 0.592,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0529",
-      "robot_f0626"
-     ],
-     "objects": [
-      "9-obj-2",
-      "6-obj-3"
-     ],
-     "label": "column",
-     "confidence": 0.492,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0626",
-      "robot_f0650"
-     ],
-     "objects": [
-      "6-obj-4",
-      "0-obj-4"
-     ],
-     "label": "staircase",
-     "confidence": 0.457,
-     "true": false,
-     "uid": null
-    }
-   ]
+   "links_made": 0,
+   "links_true": 0,
+   "true_links_available": 2,
+   "true_links_found": 0,
+   "route_hops": [],
+   "links": []
   },
   {
    "case_id": "case_016",
    "kind": "positive",
    "outcome": "missed (no route)",
-   "links_made": 11,
-   "links_true": 3,
-   "true_links_available": 5,
-   "true_links_found": 3,
-   "links": [
-    {
-     "robots": [
-      "robot_f0062",
-      "robot_f0210"
-     ],
-     "objects": [
-      "2-obj-4",
-      "0-obj-1"
-     ],
-     "label": "lion statue",
-     "confidence": 0.489,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0062",
-      "robot_f0210"
-     ],
-     "objects": [
-      "2-obj-5",
-      "0-obj-5"
-     ],
-     "label": "staircase",
-     "confidence": 0.481,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0062",
-      "robot_f0225"
-     ],
-     "objects": [
-      "2-obj-4",
-      "5-obj-1"
-     ],
-     "label": "lion statue",
-     "confidence": 0.489,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0210",
-      "robot_f0225"
-     ],
-     "objects": [
-      "0-obj-1",
-      "5-obj-1"
-     ],
-     "label": "statue",
-     "confidence": 0.897,
-     "true": true,
-     "uid": "obj-2"
-    },
-    {
-     "robots": [
-      "robot_f0210",
-      "robot_f0225"
-     ],
-     "objects": [
-      "0-obj-2",
-      "5-obj-4"
-     ],
-     "label": "building",
-     "confidence": 0.588,
-     "true": true,
-     "uid": "obj-20"
-    },
-    {
-     "robots": [
-      "robot_f0210",
-      "robot_f0225"
-     ],
-     "objects": [
-      "0-obj-3",
-      "5-obj-2"
-     ],
-     "label": "pedestal",
-     "confidence": 0.554,
-     "true": true,
-     "uid": "obj-11"
-    },
-    {
-     "robots": [
-      "robot_f0210",
-      "robot_f0498"
-     ],
-     "objects": [
-      "0-obj-2",
-      "8-obj-5"
-     ],
-     "label": "building",
-     "confidence": 0.592,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0225",
-      "robot_f0303"
-     ],
-     "objects": [
-      "5-obj-3",
-      "3-obj-1"
-     ],
-     "label": "column",
-     "confidence": 0.316,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0225",
-      "robot_f0498"
-     ],
-     "objects": [
-      "5-obj-3",
-      "8-obj-4"
-     ],
-     "label": "column",
-     "confidence": 0.321,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0225",
-      "robot_f0498"
-     ],
-     "objects": [
-      "5-obj-4",
-      "8-obj-5"
-     ],
-     "label": "building",
-     "confidence": 0.588,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0303",
-      "robot_f0498"
-     ],
-     "objects": [
-      "3-obj-1",
-      "8-obj-4"
-     ],
-     "label": "column",
-     "confidence": 0.316,
-     "true": false,
-     "uid": null
-    }
-   ]
+   "links_made": 0,
+   "links_true": 0,
+   "true_links_available": 3,
+   "true_links_found": 0,
+   "route_hops": [],
+   "links": []
   },
   {
    "case_id": "case_017",
    "kind": "positive",
    "outcome": "missed (no route)",
-   "links_made": 3,
+   "links_made": 0,
    "links_true": 0,
    "true_links_available": 2,
    "true_links_found": 0,
-   "links": [
-    {
-     "robots": [
-      "robot_f0254",
-      "robot_f0394"
-     ],
-     "objects": [
-      "4-obj-1",
-      "4-obj-1"
-     ],
-     "label": "building",
-     "confidence": 0.671,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0254",
-      "robot_f0394"
-     ],
-     "objects": [
-      "4-obj-2",
-      "4-obj-2"
-     ],
-     "label": "arch",
-     "confidence": 0.569,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0367",
-      "robot_f0386"
-     ],
-     "objects": [
-      "7-obj-4",
-      "6-obj-2"
-     ],
-     "label": "arch",
-     "confidence": 0.526,
-     "true": false,
-     "uid": null
-    }
-   ]
+   "route_hops": [],
+   "links": []
   },
   {
    "case_id": "case_018",
    "kind": "positive",
    "outcome": "missed (no route)",
-   "links_made": 8,
-   "links_true": 2,
-   "true_links_available": 5,
-   "true_links_found": 2,
+   "links_made": 1,
+   "links_true": 0,
+   "true_links_available": 3,
+   "true_links_found": 0,
+   "route_hops": [],
    "links": [
     {
      "robots": [
-      "robot_f0225",
-      "robot_f0244"
+      "robot_P1003f1153",
+      "robot_P1003f1165"
      ],
      "objects": [
-      "5-obj-1",
-      "4-obj-6"
+      "P1003f1153-obj-1",
+      "P1003f1165-obj-2"
      ],
-     "label": "statue",
-     "confidence": 0.255,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0225",
-      "robot_f0244"
-     ],
-     "objects": [
-      "5-obj-4",
-      "4-obj-1"
-     ],
-     "label": "building",
-     "confidence": 0.294,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0225",
-      "robot_f0254"
-     ],
-     "objects": [
-      "5-obj-4",
-      "4-obj-1"
-     ],
-     "label": "building",
-     "confidence": 0.588,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0244",
-      "robot_f0254"
-     ],
-     "objects": [
-      "4-obj-1",
-      "4-obj-1"
-     ],
-     "label": "building",
-     "confidence": 0.394,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0244",
-      "robot_f0254"
-     ],
-     "objects": [
-      "4-obj-2",
-      "4-obj-2"
-     ],
-     "label": "arch",
-     "confidence": 0.669,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0276",
-      "robot_f0286"
-     ],
-     "objects": [
-      "6-obj-2",
-      "6-obj-1"
-     ],
-     "label": "building",
-     "confidence": 0.72,
-     "true": true,
-     "uid": "obj-6"
-    },
-    {
-     "robots": [
-      "robot_f0276",
-      "robot_f0286"
-     ],
-     "objects": [
-      "6-obj-5",
-      "6-obj-2"
-     ],
-     "label": "statue",
-     "confidence": 0.5,
-     "true": true,
-     "uid": "obj-19"
-    },
-    {
-     "robots": [
-      "robot_f0225",
-      "robot_f0276"
-     ],
-     "objects": [
-      "5-obj-3",
-      "6-obj-1"
-     ],
-     "label": "column",
-     "confidence": 0.304,
+     "label": "hedge",
+     "confidence": 0.268,
      "true": false,
      "uid": null
     }
@@ -1384,64 +343,23 @@
    "case_id": "case_019",
    "kind": "positive",
    "outcome": "missed (no route)",
-   "links_made": 4,
+   "links_made": 1,
    "links_true": 0,
-   "true_links_available": 1,
+   "true_links_available": 2,
    "true_links_found": 0,
+   "route_hops": [],
    "links": [
     {
      "robots": [
-      "robot_f0276",
-      "robot_f0484"
+      "robot_P1003f0482",
+      "robot_P1003f0669"
      ],
      "objects": [
-      "6-obj-5",
-      "4-obj-7"
+      "P1003f0482-obj-3",
+      "P1003f0669-obj-1"
      ],
-     "label": "statue",
-     "confidence": 0.25,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0484",
-      "robot_f0514"
-     ],
-     "objects": [
-      "4-obj-2",
-      "4-obj-5"
-     ],
-     "label": "building",
-     "confidence": 0.53,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0484",
-      "robot_f0514"
-     ],
-     "objects": [
-      "4-obj-6",
-      "4-obj-2"
-     ],
-     "label": "lion statue",
-     "confidence": 0.262,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0514",
-      "robot_f0276"
-     ],
-     "objects": [
-      "4-obj-4",
-      "6-obj-1"
-     ],
-     "label": "column",
-     "confidence": 0.308,
+     "label": "hedge",
+     "confidence": 0.255,
      "true": false,
      "uid": null
     }
@@ -1451,50 +369,23 @@
    "case_id": "case_020",
    "kind": "positive",
    "outcome": "missed (no route)",
-   "links_made": 3,
+   "links_made": 1,
    "links_true": 0,
-   "true_links_available": 2,
+   "true_links_available": 1,
    "true_links_found": 0,
+   "route_hops": [],
    "links": [
     {
      "robots": [
-      "robot_f0225",
-      "robot_f0609"
+      "robot_P1001f0477",
+      "robot_P1003f0884"
      ],
      "objects": [
-      "5-obj-1",
-      "9-obj-2"
+      "P1001f0477-obj-1",
+      "P1003f0884-obj-3"
      ],
-     "label": "statue",
-     "confidence": 0.794,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0225",
-      "robot_f0650"
-     ],
-     "objects": [
-      "5-obj-3",
-      "0-obj-2"
-     ],
-     "label": "column",
-     "confidence": 0.586,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0225",
-      "robot_f0650"
-     ],
-     "objects": [
-      "5-obj-4",
-      "0-obj-1"
-     ],
-     "label": "building",
-     "confidence": 0.588,
+     "label": "hedge",
+     "confidence": 0.267,
      "true": false,
      "uid": null
     }
@@ -1504,131 +395,76 @@
    "case_id": "case_021",
    "kind": "negative",
    "outcome": "correct (no route)",
-   "links_made": 6,
+   "links_made": 0,
    "links_true": 0,
    "true_links_available": 0,
    "true_links_found": 0,
-   "links": [
-    {
-     "robots": [
-      "robot_f0062",
-      "robot_f0360"
-     ],
-     "objects": [
-      "2-obj-4",
-      "0-obj-2"
-     ],
-     "label": "lion statue",
-     "confidence": 0.489,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0062",
-      "robot_f0547"
-     ],
-     "objects": [
-      "2-obj-5",
-      "7-obj-1"
-     ],
-     "label": "staircase",
-     "confidence": 0.487,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0062",
-      "robot_f0626"
-     ],
-     "objects": [
-      "2-obj-5",
-      "6-obj-4"
-     ],
-     "label": "staircase",
-     "confidence": 0.487,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0360",
-      "robot_f0547"
-     ],
-     "objects": [
-      "0-obj-1",
-      "7-obj-4"
-     ],
-     "label": "fountain",
-     "confidence": 0.501,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0547",
-      "robot_f0626"
-     ],
-     "objects": [
-      "7-obj-1",
-      "6-obj-4"
-     ],
-     "label": "staircase",
-     "confidence": 0.551,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0547",
-      "robot_f0626"
-     ],
-     "objects": [
-      "7-obj-3",
-      "6-obj-3"
-     ],
-     "label": "column",
-     "confidence": 0.29,
-     "true": false,
-     "uid": null
-    }
-   ]
+   "route_hops": [],
+   "links": []
   },
   {
    "case_id": "case_022",
    "kind": "negative",
    "outcome": "correct (no route)",
-   "links_made": 2,
+   "links_made": 4,
    "links_true": 0,
    "true_links_available": 0,
    "true_links_found": 0,
+   "route_hops": [],
    "links": [
     {
      "robots": [
-      "robot_f0000",
-      "robot_f0276"
+      "robot_P1001f0014",
+      "robot_P1001f0729"
      ],
      "objects": [
-      "0-obj-2",
-      "6-obj-4"
+      "P1001f0014-obj-1",
+      "P1001f0729-obj-1"
      ],
-     "label": "staircase",
-     "confidence": 0.538,
+     "label": "house",
+     "confidence": 0.289,
      "true": false,
      "uid": null
     },
     {
      "robots": [
-      "robot_f0276",
-      "robot_f0521"
+      "robot_P1001f0014",
+      "robot_P1003f1432"
      ],
      "objects": [
-      "6-obj-5",
-      "1-obj-1"
+      "P1001f0014-obj-1",
+      "P1003f1432-obj-1"
      ],
-     "label": "statue",
-     "confidence": 0.5,
+     "label": "house",
+     "confidence": 0.428,
+     "true": false,
+     "uid": null
+    },
+    {
+     "robots": [
+      "robot_P1001f0014",
+      "robot_P1003f1432"
+     ],
+     "objects": [
+      "P1001f0014-obj-2",
+      "P1003f1432-obj-2"
+     ],
+     "label": "hedge",
+     "confidence": 0.397,
+     "true": false,
+     "uid": null
+    },
+    {
+     "robots": [
+      "robot_P1001f0729",
+      "robot_P1003f1432"
+     ],
+     "objects": [
+      "P1001f0729-obj-1",
+      "P1003f1432-obj-1"
+     ],
+     "label": "house",
+     "confidence": 0.321,
      "true": false,
      "uid": null
     }
@@ -1638,103 +474,34 @@
    "case_id": "case_023",
    "kind": "negative",
    "outcome": "correct (no route)",
-   "links_made": 4,
+   "links_made": 0,
    "links_true": 0,
-   "true_links_available": 1,
+   "true_links_available": 0,
    "true_links_found": 0,
-   "links": [
-    {
-     "robots": [
-      "robot_f0345",
-      "robot_f0360"
-     ],
-     "objects": [
-      "5-obj-1",
-      "0-obj-3"
-     ],
-     "label": "building",
-     "confidence": 0.491,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0345",
-      "robot_f0650"
-     ],
-     "objects": [
-      "5-obj-1",
-      "0-obj-1"
-     ],
-     "label": "building",
-     "confidence": 0.661,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0360",
-      "robot_f0650"
-     ],
-     "objects": [
-      "0-obj-3",
-      "0-obj-1"
-     ],
-     "label": "building",
-     "confidence": 0.491,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0626",
-      "robot_f0650"
-     ],
-     "objects": [
-      "6-obj-4",
-      "0-obj-4"
-     ],
-     "label": "staircase",
-     "confidence": 0.457,
-     "true": false,
-     "uid": null
-    }
-   ]
+   "route_hops": [],
+   "links": []
   },
   {
    "case_id": "case_024",
    "kind": "negative",
    "outcome": "correct (no route)",
-   "links_made": 2,
+   "links_made": 1,
    "links_true": 0,
    "true_links_available": 0,
    "true_links_found": 0,
+   "route_hops": [],
    "links": [
     {
      "robots": [
-      "robot_f0000",
-      "robot_f0475"
+      "robot_P1001f0937",
+      "robot_P1001f2576"
      ],
      "objects": [
-      "0-obj-2",
-      "5-obj-7"
+      "P1001f0937-obj-4",
+      "P1001f2576-obj-2"
      ],
-     "label": "staircase",
-     "confidence": 0.527,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0475",
-      "robot_f0666"
-     ],
-     "objects": [
-      "5-obj-5",
-      "6-obj-1"
-     ],
-     "label": "building",
-     "confidence": 0.587,
+     "label": "house",
+     "confidence": 0.426,
      "true": false,
      "uid": null
     }
@@ -1744,159 +511,34 @@
    "case_id": "case_025",
    "kind": "negative",
    "outcome": "correct (no route)",
-   "links_made": 7,
+   "links_made": 0,
    "links_true": 0,
-   "true_links_available": 2,
+   "true_links_available": 1,
    "true_links_found": 0,
-   "links": [
-    {
-     "robots": [
-      "robot_f0194",
-      "robot_f0244"
-     ],
-     "objects": [
-      "4-obj-2",
-      "4-obj-3"
-     ],
-     "label": "column",
-     "confidence": 0.278,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0194",
-      "robot_f0498"
-     ],
-     "objects": [
-      "4-obj-2",
-      "8-obj-6"
-     ],
-     "label": "column",
-     "confidence": 0.266,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0244",
-      "robot_f0320"
-     ],
-     "objects": [
-      "4-obj-6",
-      "0-obj-2"
-     ],
-     "label": "lion statue",
-     "confidence": 0.255,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0244",
-      "robot_f0498"
-     ],
-     "objects": [
-      "4-obj-1",
-      "8-obj-5"
-     ],
-     "label": "building",
-     "confidence": 0.296,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0244",
-      "robot_f0498"
-     ],
-     "objects": [
-      "4-obj-3",
-      "8-obj-6"
-     ],
-     "label": "column",
-     "confidence": 0.266,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0303",
-      "robot_f0320"
-     ],
-     "objects": [
-      "3-obj-3",
-      "0-obj-2"
-     ],
-     "label": "lion statue",
-     "confidence": 0.252,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0303",
-      "robot_f0498"
-     ],
-     "objects": [
-      "3-obj-1",
-      "8-obj-4"
-     ],
-     "label": "column",
-     "confidence": 0.316,
-     "true": false,
-     "uid": null
-    }
-   ]
+   "route_hops": [],
+   "links": []
   },
   {
    "case_id": "case_026",
    "kind": "negative",
    "outcome": "correct (no route)",
-   "links_made": 3,
+   "links_made": 1,
    "links_true": 0,
    "true_links_available": 0,
    "true_links_found": 0,
+   "route_hops": [],
    "links": [
     {
      "robots": [
-      "robot_f0345",
-      "robot_f0394"
+      "robot_P1001f0276",
+      "robot_P1003f0339"
      ],
      "objects": [
-      "5-obj-1",
-      "4-obj-1"
+      "P1001f0276-obj-3",
+      "P1003f0339-obj-4"
      ],
-     "label": "building",
-     "confidence": 0.661,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0345",
-      "robot_f0650"
-     ],
-     "objects": [
-      "5-obj-1",
-      "0-obj-1"
-     ],
-     "label": "building",
-     "confidence": 0.661,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0394",
-      "robot_f0650"
-     ],
-     "objects": [
-      "4-obj-1",
-      "0-obj-1"
-     ],
-     "label": "building",
-     "confidence": 0.671,
+     "label": "fence",
+     "confidence": 0.359,
      "true": false,
      "uid": null
     }
@@ -1906,199 +548,45 @@
    "case_id": "case_027",
    "kind": "negative",
    "outcome": "correct (no route)",
-   "links_made": 3,
+   "links_made": 0,
    "links_true": 0,
-   "true_links_available": 0,
+   "true_links_available": 1,
    "true_links_found": 0,
-   "links": [
-    {
-     "robots": [
-      "robot_f0000",
-      "robot_f0650"
-     ],
-     "objects": [
-      "0-obj-1",
-      "0-obj-3"
-     ],
-     "label": "statue",
-     "confidence": 0.496,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0000",
-      "robot_f0650"
-     ],
-     "objects": [
-      "0-obj-2",
-      "0-obj-4"
-     ],
-     "label": "staircase",
-     "confidence": 0.457,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0360",
-      "robot_f0650"
-     ],
-     "objects": [
-      "0-obj-3",
-      "0-obj-1"
-     ],
-     "label": "building",
-     "confidence": 0.491,
-     "true": false,
-     "uid": null
-    }
-   ]
+   "route_hops": [],
+   "links": []
   },
   {
    "case_id": "case_028",
    "kind": "negative",
    "outcome": "correct (no route)",
-   "links_made": 3,
-   "links_true": 1,
-   "true_links_available": 5,
-   "true_links_found": 1,
-   "links": [
-    {
-     "robots": [
-      "robot_f0062",
-      "robot_f0094"
-     ],
-     "objects": [
-      "2-obj-5",
-      "4-obj-4"
-     ],
-     "label": "staircase",
-     "confidence": 0.487,
-     "true": true,
-     "uid": "obj-16"
-    },
-    {
-     "robots": [
-      "robot_f0062",
-      "robot_f0475"
-     ],
-     "objects": [
-      "2-obj-5",
-      "5-obj-7"
-     ],
-     "label": "staircase",
-     "confidence": 0.487,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0094",
-      "robot_f0475"
-     ],
-     "objects": [
-      "4-obj-4",
-      "5-obj-7"
-     ],
-     "label": "staircase",
-     "confidence": 0.49,
-     "true": false,
-     "uid": null
-    }
-   ]
+   "links_made": 0,
+   "links_true": 0,
+   "true_links_available": 0,
+   "true_links_found": 0,
+   "route_hops": [],
+   "links": []
   },
   {
    "case_id": "case_029",
    "kind": "negative",
    "outcome": "correct (no route)",
-   "links_made": 2,
+   "links_made": 0,
    "links_true": 0,
-   "true_links_available": 2,
+   "true_links_available": 0,
    "true_links_found": 0,
-   "links": [
-    {
-     "robots": [
-      "robot_f0311",
-      "robot_f0320"
-     ],
-     "objects": [
-      "1-obj-1",
-      "0-obj-2"
-     ],
-     "label": "lion statue",
-     "confidence": 0.305,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0345",
-      "robot_f0498"
-     ],
-     "objects": [
-      "5-obj-1",
-      "8-obj-5"
-     ],
-     "label": "building",
-     "confidence": 0.592,
-     "true": false,
-     "uid": null
-    }
-   ]
+   "route_hops": [],
+   "links": []
   },
   {
    "case_id": "case_030",
    "kind": "negative",
    "outcome": "correct (no route)",
-   "links_made": 3,
+   "links_made": 0,
    "links_true": 0,
    "true_links_available": 0,
    "true_links_found": 0,
-   "links": [
-    {
-     "robots": [
-      "robot_f0244",
-      "robot_f0514"
-     ],
-     "objects": [
-      "4-obj-6",
-      "4-obj-2"
-     ],
-     "label": "lion statue",
-     "confidence": 0.255,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0276",
-      "robot_f0386"
-     ],
-     "objects": [
-      "6-obj-2",
-      "6-obj-1"
-     ],
-     "label": "building",
-     "confidence": 0.663,
-     "true": false,
-     "uid": null
-    },
-    {
-     "robots": [
-      "robot_f0514",
-      "robot_f0276"
-     ],
-     "objects": [
-      "4-obj-4",
-      "6-obj-1"
-     ],
-     "label": "column",
-     "confidence": 0.308,
-     "true": false,
-     "uid": null
-    }
-   ]
+   "route_hops": [],
+   "links": []
   }
  ]
 }

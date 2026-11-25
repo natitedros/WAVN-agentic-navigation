@@ -1,17 +1,18 @@
-  msg-215  robot_f0194 -> path_finder homing_request         target="fountain"
-                [path_finder] robot_f0194 wants to reach "fountain". Asking all 4 robots what they see.
-  msg-216  path_finder -> all         observation_request    
-  msg-217  robot_f0194 -> path_finder observation_report     "statue made of bronze", "brown column made of stone", "gray pillar made of stone", "blue fountain made of stone"
-  msg-218  robot_f0345 -> path_finder observation_report     "gray building made of stone"
-  msg-219  robot_f0394 -> path_finder observation_report     "gray building made of stone", "brown arch made of stone", "gray pedestal made of concrete"
-  msg-220  robot_f0650 -> path_finder observation_report     "gray building made of stone", "gray column made of stone", "brown lion statue made of bronze", "gray brown staircase made of stone"
+  msg-208  robot_P1001f1753 -> path_finder homing_request         target="a chimney"
+                [path_finder] robot_P1001f1753 wants to reach "a chimney". Asking all 4 robots what they see.
+  msg-209  path_finder -> all         observation_request    
+  msg-210  robot_P1001f1753 -> path_finder observation_report     "blue car made of metal", "blue house made of wood", "black street lamp made of metal"
+  msg-211  robot_P1001f1990 -> path_finder observation_report     "blue house made of wood", "blue house made of wood", "green hedge made of pine"
+  msg-212  robot_P1003f0339 -> path_finder observation_report     "blue house made of wood", "brown house made of wood", "blue white house made of wood", "black fence made of brick", "blue chimney made of brick"
+  msg-213  robot_P1001f0276 -> path_finder observation_report     "blue house made of brick", "white car made of plastic", "black fence made of brick", "green hedge made of grass"
                 [path_finder] All reports in. Looking for the target and for shared landmarks.
-                [path_finder] robot_f0194 saw 1 object(s) of the target's kind (fountain). Asking robot_f0194 whether one of them is the target.
-                [path_finder] Link robot_f0345 <-> robot_f0394: "gray building made of stone" = "gray building made of stone" (confidence 0.66)
-                [path_finder] Link robot_f0345 <-> robot_f0650: "gray building made of stone" = "gray building made of stone" (confidence 0.66)
-                [path_finder] Link robot_f0394 <-> robot_f0650: "gray building made of stone" = "gray building made of stone" (confidence 0.67)
-  msg-221  path_finder -> robot_f0194 clarification_question Is one of these "fountain"?  options=['4-obj-4']
-  msg-222  robot_f0194 -> path_finder clarification_answer   picked=None (0.00)
-                [path_finder] robot_f0194 says none of its candidates is the target.
+                [path_finder] robot_P1003f0339 saw 1 object(s) of the target's kind (chimney). Asking robot_P1003f0339 whether one of them is the target.
+                [path_finder] Link robot_P1001f0276 <-> robot_P1003f0339: "black fence made of brick" = "black fence made of brick" (confidence 0.36) (context x0.75: shared house)
+                [path_finder] Skipping robot_P1001f1753 <-> robot_P1001f1990: "house" link too weak (common x0.25, confidence 0.06) (context x0.50: shared nothing)
+                [path_finder] Skipping robot_P1001f1753 <-> robot_P1003f0339: "house" link too weak (common x0.17, confidence 0.04) (context x0.50: shared nothing)
+                [path_finder] Skipping robot_P1001f1990 <-> robot_P1003f0339: "house" link too weak (common x0.17, confidence 0.09) (context x0.83: shared house)
+  msg-214  path_finder -> robot_P1003f0339 clarification_question Is one of these "a chimney"?  options=['P1003f0339-obj-5']
+  msg-215  robot_P1003f0339 -> path_finder clarification_answer   picked=None (0.00)
+                [path_finder] robot_P1003f0339 says none of its candidates is the target.
                 [path_finder] No chain of shared landmarks reaches the target.
-  msg-223  path_finder -> robot_f0194 no_route_found         
+  msg-216  path_finder -> robot_P1001f1753 no_route_found         

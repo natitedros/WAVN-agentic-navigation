@@ -1,0 +1,16 @@
+  msg-042  robot_f0507 -> path_finder homing_request         target="a pedestal"
+                [path_finder] robot_f0507 wants to reach "a pedestal". Asking all 3 robots what they see.
+  msg-043  path_finder -> all         observation_request    
+  msg-044  robot_f0507 -> path_finder observation_report     "gray statue made of bronze", "brown statue made of bronze", "gray column made of stone", "gray statue made of marble", "gray building made of stone", "gray column made of stone", "purple column made of stone"
+  msg-045  robot_f0484 -> path_finder observation_report     "brown pedestal made of bronze", "brown beige building made of stone", "brown column made of stone", "gray column made of stone", "brown column made of stone", "black lion statue made of bronze", "gray statue made of bronze"
+  msg-046  robot_f0438 -> path_finder observation_report     "gray building made of stone"
+                [path_finder] All reports in. Looking for the target and for shared landmarks.
+                [path_finder] robot_f0484 saw 1 object(s) of the target's kind (pedestal). Asking robot_f0484 whether one of them is the target.
+                [path_finder] Link robot_f0438 <-> robot_f0507: "gray building made of stone" = "gray building made of stone" (confidence 0.33)
+                [path_finder] Skipping robot_f0484 <-> robot_f0507: "column" is too common (x0.33, confidence 0.19)
+                [path_finder] Skipping robot_f0484 <-> robot_f0507: "statue" is too common (x0.33, confidence 0.17)
+  msg-047  path_finder -> robot_f0484 clarification_question Is one of these "a pedestal"?  options=['f0484-obj-1']
+  msg-048  robot_f0484 -> path_finder clarification_answer   picked=f0484-obj-1 (0.79)
+                [path_finder] robot_f0484 confirms f0484-obj-1 is the target: "brown pedestal made of bronze" (confidence 0.53)
+                [path_finder] No chain of shared landmarks reaches the target.
+  msg-049  path_finder -> robot_f0507 no_route_found         

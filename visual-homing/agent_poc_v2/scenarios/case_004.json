@@ -2,29 +2,32 @@
  "kind": "positive",
  "expected": "route",
  "robots": {
-  "robot_f0484": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000484_lcam_front.png",
-  "robot_f0225": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000225_lcam_front.png",
-  "robot_f0650": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000650_lcam_front.png",
-  "robot_f0438": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000438_lcam_front.png"
+  "robot_P1003f0433": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/000433_lcam_front.png",
+  "robot_P1003f0333": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/000333_lcam_front.png",
+  "robot_P1003f0280": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/000280_lcam_front.png",
+  "robot_P1003f0317": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/000317_lcam_front.png",
+  "robot_P1003f1356": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001356_lcam_front.png"
  },
  "frames": {
-  "robot_f0484": 484,
-  "robot_f0225": 225,
-  "robot_f0650": 650,
-  "robot_f0438": 438
+  "robot_P1003f0433": "P1003f0433",
+  "robot_P1003f0333": "P1003f0333",
+  "robot_P1003f0280": "P1003f0280",
+  "robot_P1003f0317": "P1003f0317",
+  "robot_P1003f1356": "P1003f1356"
  },
- "requester": "robot_f0484",
- "target_uid": "obj-124",
- "target_label": "tree",
- "target_description": "tree",
+ "requester": "robot_P1003f0433",
+ "target_uid": "obj-472",
+ "target_label": "chimney",
+ "target_description": "chimney",
  "target_xyz": [
-  -34.03,
-  -0.33,
-  1.97
+  60.2,
+  -7.97,
+  0.46
  ],
  "true_chain": [
-  "robot_f0484",
-  "robot_f0650"
+  "robot_P1003f0433",
+  "robot_P1003f0317",
+  "robot_P1003f0333"
  ],
  "case_id": "case_004"
 }

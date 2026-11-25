@@ -1,0 +1,14 @@
+  msg-068  robot_P1003f1068 -> path_finder homing_request         target="a road sign"
+                [path_finder] robot_P1003f1068 wants to reach "a road sign". Asking all 4 robots what they see.
+  msg-069  path_finder -> all         observation_request    
+  msg-070  robot_P1003f1068 -> path_finder observation_report     "blue street lamp made of metal", "green hedge made of plants", "white house made of wood", "blue house made of wood"
+  msg-071  robot_P1001f1949 -> path_finder observation_report     "brown house made of wood", "green hedge made of bushes", "blue house made of wood", "blue house made of wood", "brown pole made of wood"
+  msg-072  robot_P1003f0042 -> path_finder observation_report     "brown house made of wood", "white fence made of wood", "blue white house made of wood", "green hedge made of trees", "green hedge made of conifer"
+  msg-073  robot_P1001f0917 -> path_finder observation_report     "green hedge made of hawthorn", "gray pole made of wood"
+                [path_finder] All reports in. Looking for the target and for shared landmarks.
+                [path_finder] Skipping robot_P1001f1949 <-> robot_P1003f0042: "house" link too weak (common x0.22, confidence 0.12) (context x0.75: shared hedge)
+                [path_finder] Skipping robot_P1001f1949 <-> robot_P1003f0042: "house" link too weak (common x0.22, confidence 0.11) (context x0.75: shared hedge)
+                [path_finder] Skipping robot_P1001f1949 <-> robot_P1003f1068: "house" link too weak (common x0.22, confidence 0.10) (context x1.00: shared hedge, house)
+                [path_finder] Skipping robot_P1003f0042 <-> robot_P1003f1068: "house" link too weak (common x0.33, confidence 0.14) (context x0.75: shared hedge)
+                [path_finder] No chain of shared landmarks reaches the target.
+  msg-074  path_finder -> robot_P1003f1068 no_route_found         

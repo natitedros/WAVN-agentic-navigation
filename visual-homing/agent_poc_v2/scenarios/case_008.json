@@ -2,27 +2,27 @@
  "kind": "positive",
  "expected": "route",
  "robots": {
-  "robot_f0650": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000650_lcam_front.png",
-  "robot_f0666": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000666_lcam_front.png",
-  "robot_f0484": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000484_lcam_front.png"
+  "robot_P1003f1027": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001027_lcam_front.png",
+  "robot_P1001f0952": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/000952_lcam_front.png",
+  "robot_P1003f1265": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001265_lcam_front.png"
  },
  "frames": {
-  "robot_f0650": 650,
-  "robot_f0666": 666,
-  "robot_f0484": 484
+  "robot_P1003f1027": "P1003f1027",
+  "robot_P1001f0952": "P1001f0952",
+  "robot_P1003f1265": "P1003f1265"
  },
- "requester": "robot_f0650",
- "target_uid": "obj-72",
- "target_label": "fountain",
- "target_description": "fountain",
+ "requester": "robot_P1003f1027",
+ "target_uid": "obj-258",
+ "target_label": "road sign",
+ "target_description": "road sign",
  "target_xyz": [
-  -22.19,
-  -1.14,
-  1.74
+  7.51,
+  5.5,
+  -1.45
  ],
  "true_chain": [
-  "robot_f0650",
-  "robot_f0484"
+  "robot_P1003f1027",
+  "robot_P1001f0952"
  ],
  "case_id": "case_008"
 }

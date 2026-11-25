@@ -10,8 +10,11 @@ landmark if they both saw the same physical object (same object_uid). From that 
   negative cases: a requesting robot, a robot that sees the target and 2-3 others, chosen
                   so that NO chain of true shared landmarks connects them. Right answer: no route.
 
+Frames are identified by their key from build_world_objects.py (e.g. "P1000f0120"), so frames
+from several trajectories can be mixed in one case. Robot names are "robot_<key>".
+
     python make_scenarios.py
-Writes scenarios/case_001.json, case_002.json, ...
+Writes scenarios/case_001.json, case_002.json, ... (inside BENCH_DIR if set).
 """
 import json
 import os
@@ -20,18 +23,23 @@ from collections import Counter, defaultdict, deque
 
 N_POSITIVE = 20
 N_NEGATIVE = 10
-RARE_MAX = 5          # a target's kind must occur at most this many times in the scene
+RARE_MAX = 25          # a target's kind must occur at most this many times in the scene
+MIN_TARGET_FRAMES = 2 # a target must be detected from at least this many frames
+                      # (a one-frame detection may be a Grounding DINO false positive)
 MIN_HOPS, MAX_HOPS = 1, 3   # robots between requester and target robot: 0 to 2 (hops = links)
 SEED = 7
-OUT_DIR = "scenarios"
+BENCH_DIR = os.environ.get("BENCH_DIR", ".")
+OUT_DIR = os.path.join(BENCH_DIR, "scenarios")
 
 
 def main_noun(label):
     return label.lower().split()[-1]
 
 
-def robot_name(frame):
-    return f"robot_f{frame:04d}"
+def robot_name(key):
+    """Exactly one underscore: real_perceiver.py builds object IDs from name.split('_')[-1]."""
+    assert "_" not in key, key
+    return f"robot_{key}"
 
 
 def shortest_chain(start, goals, allowed, neighbors):
@@ -45,7 +53,7 @@ def shortest_chain(start, goals, allowed, neighbors):
                 chain.append(f)
                 f = prev[f]
             return chain[::-1]
-        for n in neighbors[f]:
+        for n in sorted(neighbors[f]):
             if n in allowed and n not in prev:
                 prev[n] = f
                 queue.append(n)
@@ -54,13 +62,17 @@ def shortest_chain(start, goals, allowed, neighbors):
 
 def main():
     random.seed(SEED)
-    W = json.load(open("world_objects.json"))
-    images = {f["frame"]: f["image"] for f in W["frames"]}
+    W = json.load(open(os.path.join(BENCH_DIR, "world_objects.json")))
+    if "traj_dirs" not in W:
+        raise SystemExit("world_objects.json is from the old one-trajectory version. Rerun build_world_objects.py.")
+    images = {f["key"]: f["image"] for f in W["frames"]}
     labels = {o["uid"]: o["label"] for o in W["objects"]}
     uids_in = defaultdict(set)
     for d in W["detections"]:
-        uids_in[d["frame"]].add(d["object_uid"])
-    all_frames = set(images)
+        uids_in[d["key"]].add(d["object_uid"])
+    # keys are strings: keep them in a sorted list (set order of strings changes between runs,
+    # which would make the cases different every time even with the same SEED)
+    all_frames = sorted(images)
     kinds_in = {f: {main_noun(labels[u]) for u in uids_in[f]} for f in all_frames}
     kind_count = Counter(main_noun(o["label"]) for o in W["objects"])
 
@@ -71,9 +83,12 @@ def main():
                 if a != b:
                     neighbors[a].add(b)
 
-    targets = [o for o in W["objects"] if kind_count[main_noun(o["label"])] <= RARE_MAX]
-    print(f"{len(targets)} possible targets (kinds seen at most {RARE_MAX} times): "
-          f"{sorted({t['label'] for t in targets})}")
+    rare = [o for o in W["objects"] if kind_count[main_noun(o["label"])] <= RARE_MAX]
+    targets = [o for o in rare if len(o["frames"]) >= MIN_TARGET_FRAMES]
+    print(f"{len(rare)} rare objects (kinds seen at most {RARE_MAX} times); "
+          f"{len(rare) - len(targets)} removed because they were detected from fewer than "
+          f"{MIN_TARGET_FRAMES} frames")
+    print(f"{len(targets)} possible targets: {sorted({t['label'] for t in targets})}")
 
     def make_case(kind, target, robots_frames, chain):
         requester = robots_frames[0]
@@ -101,7 +116,7 @@ def main():
         if not requesters:
             continue
         r = random.choice(requesters)
-        chain = shortest_chain(r, goal, all_frames, neighbors)
+        chain = shortest_chain(r, goal, set(all_frames), neighbors)
         if not chain or not (MIN_HOPS <= len(chain) - 1 <= MAX_HOPS):
             continue
         others = [f for f in all_frames if f not in chain and kind not in kinds_in[f]]

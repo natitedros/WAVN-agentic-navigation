@@ -2,32 +2,35 @@
  "kind": "positive",
  "expected": "route",
  "robots": {
-  "robot_f0286": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000286_lcam_front.png",
-  "robot_f0225": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000225_lcam_front.png",
-  "robot_f0254": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000254_lcam_front.png",
-  "robot_f0244": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000244_lcam_front.png",
-  "robot_f0276": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000276_lcam_front.png"
+  "robot_P1003f1165": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001165_lcam_front.png",
+  "robot_P1001f0917": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/000917_lcam_front.png",
+  "robot_P1003f1153": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001153_lcam_front.png",
+  "robot_P1001f1032": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/001032_lcam_front.png",
+  "robot_P1001f0113": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/000113_lcam_front.png",
+  "robot_P1001f1808": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/001808_lcam_front.png"
  },
  "frames": {
-  "robot_f0286": 286,
-  "robot_f0225": 225,
-  "robot_f0254": 254,
-  "robot_f0244": 244,
-  "robot_f0276": 276
+  "robot_P1003f1165": "P1003f1165",
+  "robot_P1001f0917": "P1001f0917",
+  "robot_P1003f1153": "P1003f1153",
+  "robot_P1001f1032": "P1001f1032",
+  "robot_P1001f0113": "P1001f0113",
+  "robot_P1001f1808": "P1001f1808"
  },
- "requester": "robot_f0286",
- "target_uid": "obj-25",
- "target_label": "tree",
- "target_description": "tree",
+ "requester": "robot_P1003f1165",
+ "target_uid": "obj-246",
+ "target_label": "road sign",
+ "target_description": "road sign",
  "target_xyz": [
-  -8.52,
-  -24.73,
-  2.52
+  7.11,
+  8.02,
+  -0.4
  ],
  "true_chain": [
-  "robot_f0286",
-  "robot_f0254",
-  "robot_f0244"
+  "robot_P1003f1165",
+  "robot_P1003f1153",
+  "robot_P1001f1032",
+  "robot_P1001f0917"
  ],
  "case_id": "case_018"
 }

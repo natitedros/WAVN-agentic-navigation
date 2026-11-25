@@ -2,27 +2,29 @@
  "kind": "positive",
  "expected": "route",
  "robots": {
-  "robot_f0609": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000609_lcam_front.png",
-  "robot_f0225": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000225_lcam_front.png",
-  "robot_f0650": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000650_lcam_front.png"
+  "robot_P1001f0543": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/000543_lcam_front.png",
+  "robot_P1001f0477": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/000477_lcam_front.png",
+  "robot_P1003f0884": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/000884_lcam_front.png",
+  "robot_P1001f2709": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/002709_lcam_front.png"
  },
  "frames": {
-  "robot_f0609": 609,
-  "robot_f0225": 225,
-  "robot_f0650": 650
+  "robot_P1001f0543": "P1001f0543",
+  "robot_P1001f0477": "P1001f0477",
+  "robot_P1003f0884": "P1003f0884",
+  "robot_P1001f2709": "P1001f2709"
  },
- "requester": "robot_f0609",
- "target_uid": "obj-124",
- "target_label": "tree",
- "target_description": "tree",
+ "requester": "robot_P1001f0543",
+ "target_uid": "obj-616",
+ "target_label": "chimney",
+ "target_description": "chimney",
  "target_xyz": [
-  -34.03,
-  -0.33,
-  1.97
+  29.84,
+  79.71,
+  -7.92
  ],
  "true_chain": [
-  "robot_f0609",
-  "robot_f0650"
+  "robot_P1001f0543",
+  "robot_P1001f0477"
  ],
  "case_id": "case_020"
 }

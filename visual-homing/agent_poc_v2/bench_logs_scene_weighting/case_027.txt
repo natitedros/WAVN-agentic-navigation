@@ -1,0 +1,23 @@
+  msg-262  robot_f0402 -> path_finder homing_request         target="a pedestal"
+                [path_finder] robot_f0402 wants to reach "a pedestal". Asking all 5 robots what they see.
+  msg-263  path_finder -> all         observation_request    
+  msg-264  robot_f0402 -> path_finder observation_report     "gray arch made of stone", "gray column made of stone", "gray column made of concrete", "brown stone wall made of bricks"
+  msg-265  robot_f0235 -> path_finder observation_report     "gray building made of stone", "brown building made of stone", "purple black lion statue made of bronze", "purple column made of metal", "black white lion statue made of stone", "brown fountain made of marble"
+  msg-266  robot_f0554 -> path_finder observation_report     "brown column made of stone", "gray fountain made of stone", "gray column made of stone", "brown column made of stone", "gray brown staircase made of stone", "black white arch made of stone"
+  msg-267  robot_f0094 -> path_finder observation_report     "black statue made of bronze", "gray column made of concrete", "black statue made of bronze", "gray staircase made of stone", "gray pedestal made of stone", "black column made of metal"
+  msg-268  robot_f0276 -> path_finder observation_report     "gray column made of stone", "brown building made of wood", "gray column made of stone", "gray staircase made of stone", "gray statue made of bronze"
+                [path_finder] All reports in. Looking for the target and for shared landmarks.
+                [path_finder] robot_f0094 saw 1 object(s) of the target's kind (pedestal). Asking robot_f0094 whether one of them is the target.
+                [path_finder] Skipping robot_f0094 <-> robot_f0235: "statue" is too common (x0.33, confidence 0.20)
+                [path_finder] Link robot_f0094 <-> robot_f0276: "gray staircase made of stone" = "gray staircase made of stone" (confidence 0.33)
+                [path_finder] Skipping robot_f0094 <-> robot_f0402: "column" is too common (x0.20, confidence 0.10)
+                [path_finder] Link robot_f0094 <-> robot_f0554: "gray staircase made of stone" = "gray brown staircase made of stone" (confidence 0.33)
+                [path_finder] Skipping robot_f0276 <-> robot_f0402: "column" is too common (x0.20, confidence 0.11)
+                [path_finder] Skipping robot_f0276 <-> robot_f0554: "column" is too common (x0.13, confidence 0.07)
+                [path_finder] Link robot_f0276 <-> robot_f0554: "gray staircase made of stone" = "gray brown staircase made of stone" (confidence 0.33)
+                [path_finder] Skipping robot_f0402 <-> robot_f0554: "column" is too common (x0.13, confidence 0.07)
+  msg-269  path_finder -> robot_f0094 clarification_question Is one of these "a pedestal"?  options=['f0094-obj-5']
+  msg-270  robot_f0094 -> path_finder clarification_answer   picked=f0094-obj-5 (0.68)
+                [path_finder] robot_f0094 confirms f0094-obj-5 is the target: "gray pedestal made of stone" (confidence 0.32)
+                [path_finder] No chain of shared landmarks reaches the target.
+  msg-271  path_finder -> robot_f0402 no_route_found         

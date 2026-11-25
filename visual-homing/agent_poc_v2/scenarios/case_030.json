@@ -2,25 +2,25 @@
  "kind": "negative",
  "expected": "no_route",
  "robots": {
-  "robot_f0386": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000386_lcam_front.png",
-  "robot_f0514": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000514_lcam_front.png",
-  "robot_f0276": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000276_lcam_front.png",
-  "robot_f0244": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000244_lcam_front.png"
+  "robot_P1003f1516": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001516_lcam_front.png",
+  "robot_P1003f1062": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001062_lcam_front.png",
+  "robot_P1001f2645": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/002645_lcam_front.png",
+  "robot_P1001f2341": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/002341_lcam_front.png"
  },
  "frames": {
-  "robot_f0386": 386,
-  "robot_f0514": 514,
-  "robot_f0276": 276,
-  "robot_f0244": 244
+  "robot_P1003f1516": "P1003f1516",
+  "robot_P1003f1062": "P1003f1062",
+  "robot_P1001f2645": "P1001f2645",
+  "robot_P1001f2341": "P1001f2341"
  },
- "requester": "robot_f0386",
- "target_uid": "obj-25",
- "target_label": "tree",
- "target_description": "tree",
+ "requester": "robot_P1003f1516",
+ "target_uid": "obj-214",
+ "target_label": "fire hydrant",
+ "target_description": "fire hydrant",
  "target_xyz": [
-  -8.52,
-  -24.73,
-  2.52
+  113.52,
+  -117.53,
+  0.27
  ],
  "true_chain": null,
  "case_id": "case_030"

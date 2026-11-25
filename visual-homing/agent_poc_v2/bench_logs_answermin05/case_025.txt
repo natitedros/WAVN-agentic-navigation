@@ -1,0 +1,20 @@
+  msg-294  robot_f0507 -> path_finder homing_request         target="a doorway"
+                [path_finder] robot_f0507 wants to reach "a doorway". Asking all 4 robots what they see.
+  msg-295  path_finder -> all         observation_request    
+  msg-296  robot_f0507 -> path_finder observation_report     "gray statue made of bronze", "brown statue made of bronze", "gray column made of stone", "gray statue made of marble", "gray building made of stone", "gray column made of stone", "purple column made of stone"
+  msg-297  robot_f0367 -> path_finder observation_report     "black statue made of bronze", "brown statue made of bronze", "brown doorway made of wood", "gray arch made of stone", "gray column made of stone"
+  msg-298  robot_f0030 -> path_finder observation_report     "black lion statue made of bronze", "black column made of metal", "gray building made of stone"
+  msg-299  robot_f0547 -> path_finder observation_report     "gray staircase made of stone", "gray column made of stone", "brown column made of stone", "gray fountain made of stone", "brown column made of wood"
+                [path_finder] All reports in. Looking for the target and for shared landmarks.
+                [path_finder] robot_f0367 saw 1 object(s) of the target's kind (doorway). Asking robot_f0367 whether one of them is the target.
+                [path_finder] Link robot_f0030 <-> robot_f0367: "black lion statue made of bronze" = "black statue made of bronze" (confidence 0.30)
+                [path_finder] Link robot_f0030 <-> robot_f0507: "gray building made of stone" = "gray building made of stone" (confidence 0.48)
+                [path_finder] Skipping robot_f0367 <-> robot_f0507: "statue" is too common (x0.33, confidence 0.19)
+                [path_finder] Skipping robot_f0367 <-> robot_f0507: "column" is too common (x0.33, confidence 0.15)
+                [path_finder] Skipping robot_f0367 <-> robot_f0547: "column" is too common (x0.33, confidence 0.15)
+                [path_finder] Skipping robot_f0507 <-> robot_f0547: "column" is too common (x0.33, confidence 0.20)
+  msg-300  path_finder -> robot_f0367 clarification_question Is one of these "a doorway"?  options=['f0367-obj-3']
+  msg-301  robot_f0367 -> path_finder clarification_answer   picked=None (0.00)
+                [path_finder] robot_f0367 says none of its candidates is the target.
+                [path_finder] No chain of shared landmarks reaches the target.
+  msg-302  path_finder -> robot_f0507 no_route_found         

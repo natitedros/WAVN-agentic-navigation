@@ -1,14 +1,21 @@
 """
 Step 3-4 of the TartanGround test set.
 
-  Step 3: walk along one trajectory and keep one frame every SPACING_M metres.
+  Step 3: walk along each trajectory in TRAJ_DIRS and keep one frame every SPACING_M metres.
           Each kept frame is a "virtual robot" standing at a known position.
   Step 4: run Grounding DINO on each kept frame, and give every detected object
           a position in the world (x, y, z in metres), using depth + camera pose.
           Then group detections that are the same physical object across frames
           (same kind of object, world positions close together) under one object_uid.
+          This grouping runs over ALL trajectories together, so one physical object seen
+          from two trajectories gets one object_uid.
+
+Every kept frame gets a unique key "<trajectory name><f><frame number>", e.g. "P1000f0120"
+(the trajectory name is its folder name). The other scripts use this key everywhere.
 
 Output: world_objects.json  -> the answer key: which frames see which physical object.
+To write test output somewhere else, set BENCH_DIR (all benchmark scripts read and write there):
+    BENCH_DIR=test_run python build_world_objects.py
 
 Run from your visual-homing folder (so it can import model_clients and real_perceiver),
 with the Grounding DINO server running:
@@ -27,19 +34,28 @@ import model_clients
 from real_perceiver import clean_label, detect_one_prompt_at_a_time
 
 # ---------------- settings: edit these ----------------
-TRAJ_DIR = "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000"  # folder holding image_lcam_front/
-MAX_FRAMES = 700          # only look at the first N frames (None = all)
+TRAJ_DIRS = [             # one or more trajectory folders of ONE environment (each holds image_lcam_front/)
+    "../../Datasets/ModularNeighborhood/Data_diff/P1001",
+    "../../Datasets/ModularNeighborhood/Data_diff/P1003",
+]
+MAX_FRAMES = None          # per trajectory: only look at its first N frames (None = all)
 SPACING_M = 2.0           # keep one frame every this many metres
 THRESHOLD = 0.45          # Grounding DINO score cut-off (same as RealPerceiver)
 MAX_DEPTH_M = 40.0        # ignore objects further than this (depth gets unreliable, sky is huge)
 SAME_OBJECT_M = 1.5       # two detections of the same kind closer than this = same physical object
-PROMPTS = ["column", "statue", "arch", "stone wall", "staircase", "pedestal",
-           "fountain", "doorway", "tree", "bench", "vase", "building", "lion statue", "pillar", "carving"]
+# PROMPTS = ["column", "statue", "arch", "stone wall", "staircase", "pedestal",
+#            "fountain", "doorway", "tree", "bench", "vase", "building", "lion statue", "carving"]
+
+PROMPTS = ["fence", "hedge", "car", "chimney", "house", "pole", "chair", "stop sign", "road sign",
+           "mailbox", "fire hydrant", "street lamp", "bench", "trash can"]
+
 # For 640x640 images with a 90 degree field of view (check the metadata file if unsure):
 FX = FY = 320.0
 CX = CY = 320.0
-OUT_FILE = "world_objects.json"
 # ------------------------------------------------------
+
+BENCH_DIR = os.environ.get("BENCH_DIR", ".")     # where world_objects.json, scenarios/, bench_logs/ ... live
+OUT_FILE = os.path.join(BENCH_DIR, "world_objects.json")
 
 SAME_OBJECT_BY_KIND = {"building": 8.0, "wall": 6.0, "staircase": 6.0}   # big things: the box centre moves with viewpoint
 
@@ -54,6 +70,16 @@ def find_pngs(traj_dir, folder_name):
 
 def frame_number(path):
     return int(re.match(r"(\d+)", os.path.basename(path)).group(1))
+
+
+def traj_name(traj_dir):
+    """Folder name, e.g. ".../Data_diff/P1000" -> "P1000". Underscores become "-" so robot names
+    ("robot_<key>") keep exactly one underscore (real_perceiver.py splits the name on '_')."""
+    return os.path.basename(os.path.normpath(traj_dir)).replace("_", "-")
+
+
+def frame_key(traj, n):
+    return f"{traj}f{n:04d}"
 
 
 def load_poses(traj_dir):
@@ -113,44 +139,52 @@ def pick_frames(images, poses):
 
 
 def main():
-    images = sorted(glob.glob(os.path.join(TRAJ_DIR, "image_lcam_front", "*.png")), key=frame_number)
-    if MAX_FRAMES:
-        images = images[:MAX_FRAMES]
-    poses = load_poses(TRAJ_DIR)
-    depth_dir = os.path.join(TRAJ_DIR, "depth_lcam_front")
-    depth_files = {frame_number(p): p for p in glob.glob(os.path.join(depth_dir, "*.png"))}
-    if not depth_files:
-        raise SystemExit(f"No depth images in {depth_dir}. Download depth_lcam_front for this trajectory first.")
+    names = [traj_name(t) for t in TRAJ_DIRS]
+    if len(set(names)) != len(names):
+        raise SystemExit(f"Two trajectories have the same folder name: {names}. Rename one folder.")
 
-    frames = pick_frames(images, poses)
-    print(f"{len(images)} frames on disk -> kept {len(frames)} (one every {SPACING_M} m)")
+    frames, detections = [], []
+    for traj_dir, traj in zip(TRAJ_DIRS, names):
+        images = sorted(find_pngs(traj_dir, "image_lcam_front"), key=frame_number)
+        if MAX_FRAMES:
+            images = images[:MAX_FRAMES]
+        poses = load_poses(traj_dir)
+        depth_files = {frame_number(p): p for p in find_pngs(traj_dir, "depth_lcam_front")}
+        if not depth_files:
+            raise SystemExit(f"No depth images in {traj_dir}. Download depth_lcam_front for this trajectory first.")
 
-    detections = []
-    for i, path in enumerate(frames):
-        n = frame_number(path)
-        if n not in depth_files:
-            print(f"  frame {n}: no depth image, skipped")
-            continue
-        img = Image.open(path).convert("RGB")
-        depth = load_depth(depth_files[n])
-        found = detect_one_prompt_at_a_time(img, PROMPTS, THRESHOLD)
-        kept_here = 0
-        for d in found:
-            label = clean_label(d["label"], PROMPTS)
-            if not label:
+        kept = pick_frames(images, poses)
+        print(f"\n[{traj}] {len(images)} frames on disk -> kept {len(kept)} (one every {SPACING_M} m)")
+
+        for i, path in enumerate(kept):
+            n = frame_number(path)
+            key = frame_key(traj, n)
+            if n not in depth_files:
+                print(f"  {key}: no depth image, skipped")
                 continue
-            z = box_depth(depth, d["box"])
-            if z is None or z > MAX_DEPTH_M:
-                continue
-            x0, y0, x1, y1 = d["box"]
-            world = pixel_to_world((x0 + x1) / 2, (y0 + y1) / 2, z, poses[n])
-            detections.append({"frame": n, "image": path, "label": label, "score": round(d["score"], 3),
-                               "box": [round(v, 1) for v in d["box"]], "depth_m": round(z, 2),
-                               "world_xyz": [round(float(v), 2) for v in world]})
-            kept_here += 1
-        print(f"  [{i + 1}/{len(frames)}] frame {n}: {kept_here} objects")
+            frames.append({"key": key, "traj": traj, "frame": n, "image": path,
+                           "position": [round(float(v), 2) for v in poses[n, :3]]})
+            img = Image.open(path).convert("RGB")
+            depth = load_depth(depth_files[n])
+            found = detect_one_prompt_at_a_time(img, PROMPTS, THRESHOLD)
+            kept_here = 0
+            for d in found:
+                label = clean_label(d["label"], PROMPTS)
+                if not label:
+                    continue
+                z = box_depth(depth, d["box"])
+                if z is None or z > MAX_DEPTH_M:
+                    continue
+                x0, y0, x1, y1 = d["box"]
+                world = pixel_to_world((x0 + x1) / 2, (y0 + y1) / 2, z, poses[n])
+                detections.append({"key": key, "traj": traj, "frame": n, "image": path, "label": label,
+                                   "score": round(d["score"], 3),
+                                   "box": [round(v, 1) for v in d["box"]], "depth_m": round(z, 2),
+                                   "world_xyz": [round(float(v), 2) for v in world]})
+                kept_here += 1
+            print(f"  [{i + 1}/{len(kept)}] {key}: {kept_here} objects")
 
-    # Step 4b: same kind + close in the world = same physical object
+    # Step 4b: same kind + close in the world = same physical object (across ALL trajectories)
     objects = []          # each: {"uid", "label", "xyz" (running average), "count"}
     for d in sorted(detections, key=lambda d: -d["score"]):
         p = np.array(d["world_xyz"])
@@ -166,28 +200,33 @@ def main():
         match["count"] += 1
         d["object_uid"] = match["uid"]
 
-    frames_per_obj = {}
+    frames_per_obj, trajs_per_obj = {}, {}
     for d in detections:
-        frames_per_obj.setdefault(d["object_uid"], set()).add(d["frame"])
+        frames_per_obj.setdefault(d["object_uid"], set()).add(d["key"])
+        trajs_per_obj.setdefault(d["object_uid"], set()).add(d["traj"])
     shared = {uid: f for uid, f in frames_per_obj.items() if len(f) >= 2}
+    cross = {uid: t for uid, t in trajs_per_obj.items() if len(t) >= 2}
 
-    print(f"\n{len(detections)} detections -> {len(objects)} physical objects")
+    print("\nframes kept per trajectory:", {t: sum(f["traj"] == t for f in frames) for t in names})
+    print(f"{len(detections)} detections -> {len(objects)} physical objects")
     print(f"{len(shared)} objects are seen from 2 or more frames (possible shared landmarks)")
+    print(f"{len(cross)} objects are seen from more than one trajectory")
     by_label = {}
     for o in objects:
         by_label[o["label"]] = by_label.get(o["label"], 0) + 1
     print("objects per kind:", dict(sorted(by_label.items(), key=lambda kv: -kv[1])))
 
     out = {
-        "traj_dir": TRAJ_DIR,
+        "traj_dirs": TRAJ_DIRS,
         "settings": {"spacing_m": SPACING_M, "threshold": THRESHOLD, "same_object_m": SAME_OBJECT_M,
-                     "same_object_by_kind": SAME_OBJECT_BY_KIND, "prompts": PROMPTS},
-        "frames": [{"frame": frame_number(p), "image": p,
-                    "position": [round(float(v), 2) for v in poses[frame_number(p), :3]]} for p in frames],
+                     "same_object_by_kind": SAME_OBJECT_BY_KIND, "prompts": PROMPTS, "max_frames": MAX_FRAMES},
+        "frames": frames,
         "objects": [{"uid": o["uid"], "label": o["label"], "xyz": [round(float(v), 2) for v in o["xyz"]],
-                     "frames": sorted(frames_per_obj[o["uid"]])} for o in objects],
+                     "frames": sorted(frames_per_obj[o["uid"]]),
+                     "trajs": sorted(trajs_per_obj[o["uid"]])} for o in objects],
         "detections": detections,
     }
+    os.makedirs(BENCH_DIR, exist_ok=True)
     with open(OUT_FILE, "w") as f:
         json.dump(out, f, indent=1)
     print(f"\nSaved {OUT_FILE}. Next: python check_world_objects.py")

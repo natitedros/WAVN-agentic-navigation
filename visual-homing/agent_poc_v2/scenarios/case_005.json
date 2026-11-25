@@ -2,29 +2,35 @@
  "kind": "positive",
  "expected": "route",
  "robots": {
-  "robot_f0626": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000626_lcam_front.png",
-  "robot_f0650": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000650_lcam_front.png",
-  "robot_f0194": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000194_lcam_front.png",
-  "robot_f0329": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000329_lcam_front.png"
+  "robot_P1003f0575": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/000575_lcam_front.png",
+  "robot_P1003f0526": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/000526_lcam_front.png",
+  "robot_P1003f0317": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/000317_lcam_front.png",
+  "robot_P1001f0809": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/000809_lcam_front.png",
+  "robot_P1003f0767": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/000767_lcam_front.png",
+  "robot_P1003f0294": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/000294_lcam_front.png"
  },
  "frames": {
-  "robot_f0626": 626,
-  "robot_f0650": 650,
-  "robot_f0194": 194,
-  "robot_f0329": 329
+  "robot_P1003f0575": "P1003f0575",
+  "robot_P1003f0526": "P1003f0526",
+  "robot_P1003f0317": "P1003f0317",
+  "robot_P1001f0809": "P1001f0809",
+  "robot_P1003f0767": "P1003f0767",
+  "robot_P1003f0294": "P1003f0294"
  },
- "requester": "robot_f0626",
- "target_uid": "obj-124",
- "target_label": "tree",
- "target_description": "tree",
+ "requester": "robot_P1003f0575",
+ "target_uid": "obj-331",
+ "target_label": "trash can",
+ "target_description": "trash can",
  "target_xyz": [
-  -34.03,
-  -0.33,
-  1.97
+  73.14,
+  -7.85,
+  0.47
  ],
  "true_chain": [
-  "robot_f0626",
-  "robot_f0650"
+  "robot_P1003f0575",
+  "robot_P1003f0526",
+  "robot_P1003f0317",
+  "robot_P1003f0294"
  ],
  "case_id": "case_005"
 }

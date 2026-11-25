@@ -1,0 +1,59 @@
+  msg-083  robot_f0244 -> path_finder homing_request         target="a pedestal"
+                [path_finder] robot_f0244 wants to reach "a pedestal". Asking all 5 robots what they see.
+  msg-084  path_finder -> all         observation_request    
+  msg-085  robot_f0244 -> path_finder observation_report     "gray building made of stone", "brown arch made of stone", "brown column made of stone", "black white lion statue made of marble", "black column made of stone", "black white lion statue made of bronze", "gray building made of concrete steel"
+  msg-086  robot_f0125 -> path_finder observation_report     "black statue made of bronze", "black column made of wood", "black statue made of bronze", "gray building made of stone", "gray brown staircase made of stone wood"
+  msg-087  robot_f0062 -> path_finder observation_report     "black column made of concrete", "black column made of bronze", "black column made of stone", "black lion statue made of bronze", "gray staircase made of stone"
+  msg-088  robot_f0094 -> path_finder observation_report     "black statue made of bronze", "gray column made of concrete", "black statue made of bronze", "gray staircase made of stone", "gray pedestal made of stone", "black column made of metal"
+  msg-089  robot_f0360 -> path_finder observation_report     "gray fountain made of stone", "black statue made of bronze", "gray building made of stone"
+                [path_finder] All reports in. Looking for the target and for shared landmarks.
+                [path_finder] robot_f0094 saw 1 object(s) of the target's kind (pedestal). Asking robot_f0094 whether one of them is the target.
+                [path_finder] Skipping robot_f0062 <-> robot_f0094: "lion statue" is too common (x0.50, confidence 0.24)
+                [path_finder] Link robot_f0062 <-> robot_f0094: "gray staircase made of stone" = "gray staircase made of stone" (confidence 0.49)
+                [path_finder] Skipping robot_f0062 <-> robot_f0125: "lion statue" is too common (x0.50, confidence 0.24)
+                [path_finder] Link robot_f0062 <-> robot_f0125: "gray staircase made of stone" = "gray brown staircase made of stone wood" (confidence 0.46)
+                [path_finder] Skipping robot_f0062 <-> robot_f0244: "column" is too common (x0.33, confidence 0.17)
+                [path_finder] Skipping robot_f0062 <-> robot_f0244: "lion statue" is too common (x0.50, confidence 0.24)
+                [path_finder] Link robot_f0062 <-> robot_f0360: "black lion statue made of bronze" = "black statue made of bronze" (confidence 0.49)
+                [path_finder] "black statue made of bronze" (robot_f0094) matches 2 objects in robot_f0125 equally well (1.00 vs 1.00). Asking robot_f0125 to clarify.
+                [path_finder] "black statue made of bronze" (robot_f0125) matches 2 objects in robot_f0094 equally well (1.00 vs 1.00). Asking robot_f0094 to clarify.
+                [path_finder] "black statue made of bronze" (robot_f0125) matches 2 objects in robot_f0094 equally well (1.00 vs 1.00). Asking robot_f0094 to clarify.
+                [path_finder] Link robot_f0094 <-> robot_f0125: "gray staircase made of stone" = "gray brown staircase made of stone wood" (confidence 0.46)
+                [path_finder] "black white lion statue made of bronze" (robot_f0244) matches 2 objects in robot_f0094 equally well (1.00 vs 1.00). Asking robot_f0094 to clarify.
+                [path_finder] "black statue made of bronze" (robot_f0360) matches 2 objects in robot_f0094 equally well (1.00 vs 1.00). Asking robot_f0094 to clarify.
+                [path_finder] "black white lion statue made of bronze" (robot_f0244) matches 2 objects in robot_f0125 equally well (1.00 vs 1.00). Asking robot_f0125 to clarify.
+                [path_finder] Link robot_f0125 <-> robot_f0244: "gray building made of stone" = "gray building made of stone" (confidence 0.27)
+                [path_finder] "black statue made of bronze" (robot_f0360) matches 2 objects in robot_f0125 equally well (1.00 vs 1.00). Asking robot_f0125 to clarify.
+                [path_finder] Link robot_f0125 <-> robot_f0360: "gray building made of stone" = "gray building made of stone" (confidence 0.49)
+                [path_finder] Skipping robot_f0244 <-> robot_f0360: "building" is too common (x0.50, confidence 0.25)
+                [path_finder] Link robot_f0244 <-> robot_f0360: "black white lion statue made of bronze" = "black statue made of bronze" (confidence 0.25)
+  msg-090  path_finder -> robot_f0094 clarification_question Is one of these "a pedestal"?  options=['f0094-obj-5']
+  msg-091  path_finder -> robot_f0125 clarification_question Which of these is "black statue made of bronze"?  options=['f0125-obj-1', 'f0125-obj-3']
+  msg-092  path_finder -> robot_f0094 clarification_question Which of these is "black statue made of bronze"?  options=['f0094-obj-1', 'f0094-obj-3']
+  msg-093  path_finder -> robot_f0094 clarification_question Which of these is "black statue made of bronze"?  options=['f0094-obj-1', 'f0094-obj-3']
+  msg-094  path_finder -> robot_f0094 clarification_question Which of these is "black white lion statue made of bronze"?  options=['f0094-obj-1', 'f0094-obj-3']
+  msg-095  path_finder -> robot_f0094 clarification_question Which of these is "black statue made of bronze"?  options=['f0094-obj-1', 'f0094-obj-3']
+  msg-096  path_finder -> robot_f0125 clarification_question Which of these is "black white lion statue made of bronze"?  options=['f0125-obj-1', 'f0125-obj-3']
+  msg-097  path_finder -> robot_f0125 clarification_question Which of these is "black statue made of bronze"?  options=['f0125-obj-1', 'f0125-obj-3']
+  msg-098  robot_f0094 -> path_finder clarification_answer   picked=f0094-obj-5 (0.68)
+                [path_finder] robot_f0094 confirms f0094-obj-5 is the target: "gray pedestal made of stone" (confidence 0.32)
+  msg-099  robot_f0125 -> path_finder clarification_answer   picked=f0125-obj-3 (0.67)
+                [path_finder] robot_f0125 picked one, but "statue" is too common (x0.50, confidence 0.24). No link.
+  msg-100  robot_f0094 -> path_finder clarification_answer   picked=f0094-obj-3 (0.63)
+                [path_finder] robot_f0094 picked one, but "statue" is too common (x0.50, confidence 0.16). No link.
+  msg-101  robot_f0094 -> path_finder clarification_answer   picked=f0094-obj-3 (0.63)
+                [path_finder] robot_f0094 picked one, but "statue" is too common (x0.50, confidence 0.16). No link.
+  msg-102  robot_f0094 -> path_finder clarification_answer   picked=f0094-obj-3 (0.62)
+                [path_finder] robot_f0094 picked one, but "lion statue" is too common (x0.50, confidence 0.15). No link.
+  msg-103  robot_f0094 -> path_finder clarification_answer   picked=f0094-obj-3 (0.63)
+                [path_finder] robot_f0094 picked one, but "statue" is too common (x0.50, confidence 0.16). No link.
+  msg-104  robot_f0125 -> path_finder clarification_answer   picked=f0125-obj-3 (0.67)
+                [path_finder] robot_f0125 picked one, but "lion statue" is too common (x0.50, confidence 0.17). No link.
+  msg-105  robot_f0125 -> path_finder clarification_answer   picked=f0125-obj-3 (0.67)
+                [path_finder] robot_f0125 picked one, but "statue" is too common (x0.50, confidence 0.19). No link.
+                [path_finder] Most trustworthy chain: robot_f0244 -> robot_f0125 -> robot_f0094 -> target (overall confidence 0.04)
+  msg-106  path_finder -> robot_f0244 route_instruction      robot_f0125:"gray building made of stone" -> robot_f0094:"gray staircase made of stone" -> robot_f0094:"gray pedestal made of stone"
+  msg-107  robot_f0244 -> path_finder progress_update        hop 1: reached
+  msg-108  robot_f0244 -> path_finder progress_update        hop 2: reached
+  msg-109  robot_f0244 -> path_finder progress_update        hop 3: reached
+                [path_finder] robot_f0244 reached the target. Task done.

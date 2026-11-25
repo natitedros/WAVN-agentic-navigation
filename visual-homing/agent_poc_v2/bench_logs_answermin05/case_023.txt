@@ -1,0 +1,19 @@
+  msg-274  robot_f0626 -> path_finder homing_request         target="a pedestal"
+                [path_finder] robot_f0626 wants to reach "a pedestal". Asking all 4 robots what they see.
+  msg-275  path_finder -> all         observation_request    
+  msg-276  robot_f0626 -> path_finder observation_report     "brown building made of stone", "gray statue made of bronze", "brown column made of stone", "gray staircase made of stone"
+  msg-277  robot_f0539 -> path_finder observation_report     "brown column made of stone", "gray column made of stone", "brown stone wall made of limestone", "gray fountain made of stone", "gray statue made of marble"
+  msg-278  robot_f0329 -> path_finder observation_report     "gold statue made of bronze"
+  msg-279  robot_f0521 -> path_finder observation_report     "gray statue made of bronze", "gray stone wall made of stone", "black pedestal made of wood"
+                [path_finder] All reports in. Looking for the target and for shared landmarks.
+                [path_finder] robot_f0521 saw 1 object(s) of the target's kind (pedestal). Asking robot_f0521 whether one of them is the target.
+                [path_finder] Link robot_f0521 <-> robot_f0626: "gray statue made of bronze" = "gray statue made of bronze" (confidence 0.68)
+                [path_finder] Link robot_f0539 <-> robot_f0626: "brown column made of stone" = "brown column made of stone" (confidence 0.29)
+  msg-280  path_finder -> robot_f0521 clarification_question Is one of these "a pedestal"?  options=['f0521-obj-3']
+  msg-281  robot_f0521 -> path_finder clarification_answer   picked=f0521-obj-3 (0.52)
+                [path_finder] robot_f0521 confirms f0521-obj-3 is the target: "black pedestal made of wood" (confidence 0.24)
+                [path_finder] Most trustworthy chain: robot_f0626 -> robot_f0521 -> target (overall confidence 0.16)
+  msg-282  path_finder -> robot_f0626 route_instruction      robot_f0521:"gray statue made of bronze" -> robot_f0521:"black pedestal made of wood"
+  msg-283  robot_f0626 -> path_finder progress_update        hop 1: reached
+  msg-284  robot_f0626 -> path_finder progress_update        hop 2: reached
+                [path_finder] robot_f0626 reached the target. Task done.

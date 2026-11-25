@@ -2,35 +2,35 @@
  "kind": "positive",
  "expected": "route",
  "robots": {
-  "robot_f0225": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000225_lcam_front.png",
-  "robot_f0176": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000176_lcam_front.png",
-  "robot_f0210": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000210_lcam_front.png",
-  "robot_f0498": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000498_lcam_front.png",
-  "robot_f0062": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000062_lcam_front.png",
-  "robot_f0303": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000303_lcam_front.png"
+  "robot_P1001f2040": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/002040_lcam_front.png",
+  "robot_P1001f0238": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/000238_lcam_front.png",
+  "robot_P1001f2352": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/002352_lcam_front.png",
+  "robot_P1001f2021": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/002021_lcam_front.png",
+  "robot_P1001f1662": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/001662_lcam_front.png",
+  "robot_P1001f2372": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/002372_lcam_front.png"
  },
  "frames": {
-  "robot_f0225": 225,
-  "robot_f0176": 176,
-  "robot_f0210": 210,
-  "robot_f0498": 498,
-  "robot_f0062": 62,
-  "robot_f0303": 303
+  "robot_P1001f2040": "P1001f2040",
+  "robot_P1001f0238": "P1001f0238",
+  "robot_P1001f2352": "P1001f2352",
+  "robot_P1001f2021": "P1001f2021",
+  "robot_P1001f1662": "P1001f1662",
+  "robot_P1001f2372": "P1001f2372"
  },
- "requester": "robot_f0225",
- "target_uid": "obj-77",
- "target_label": "tree",
- "target_description": "tree",
+ "requester": "robot_P1001f2040",
+ "target_uid": "obj-251",
+ "target_label": "chimney",
+ "target_description": "chimney",
  "target_xyz": [
-  -17.15,
-  -33.51,
-  1.48
+  113.92,
+  -111.49,
+  0.03
  ],
  "true_chain": [
-  "robot_f0225",
-  "robot_f0210",
-  "robot_f0176",
-  "robot_f0062"
+  "robot_P1001f2040",
+  "robot_P1001f2021",
+  "robot_P1001f2372",
+  "robot_P1001f2352"
  ],
  "case_id": "case_016"
 }

@@ -1,0 +1,15 @@
+  msg-054  robot_P1001f0809 -> path_finder homing_request         target="a road sign"
+                [path_finder] robot_P1001f0809 wants to reach "a road sign". Asking all 5 robots what they see.
+  msg-055  path_finder -> all         observation_request    
+  msg-056  robot_P1001f0809 -> path_finder observation_report     "black pole made of wood", "green hedge made of conifer", "brown house made of wood", "green hedge made of hawthorn"
+  msg-057  robot_P1001f0838 -> path_finder observation_report     "blue car made of plastic", "blue car made of metal", "green hedge made of hedges", "blue house made of wood", "green hedge made of grass", "white house made of stone"
+  msg-058  robot_P1003f0858 -> path_finder observation_report     "green hedge made of bushes", "blue car made of plastic", "blue car made of plastic", "green hedge made of bushes", "gray house made of brick"
+  msg-059  robot_P1003f1251 -> path_finder observation_report     "green hedge made of vine", "blue house made of wood", "black house made of wood", "blue house made of wood", "brown house made of wood"
+  msg-060  robot_P1001f0917 -> path_finder observation_report     "green hedge made of hawthorn", "gray pole made of wood"
+                [path_finder] All reports in. Looking for the target and for shared landmarks.
+                [path_finder] Skipping robot_P1001f0809 <-> robot_P1001f0917: "hedge" link too weak (common x0.20, confidence 0.09) (context x0.83: shared pole)
+                [path_finder] Skipping robot_P1001f0809 <-> robot_P1003f1251: "house" link too weak (common x0.12, confidence 0.05) (context x0.83: shared hedge)
+                [path_finder] Link robot_P1001f0838 <-> robot_P1003f0858: "blue car made of plastic" = "blue car made of plastic" (confidence 0.34) (context x1.17: shared hedge, house)
+                [path_finder] Skipping robot_P1001f0838 <-> robot_P1003f1251: "house" link too weak (common x0.12, confidence 0.06) (context x0.83: shared hedge)
+                [path_finder] No chain of shared landmarks reaches the target.
+  msg-061  path_finder -> robot_P1001f0809 no_route_found         

@@ -1,0 +1,13 @@
+  msg-152  robot_P1003f0669 -> path_finder homing_request         target="a trash can"
+                [path_finder] robot_P1003f0669 wants to reach "a trash can". Asking all 4 robots what they see.
+  msg-153  path_finder -> all         observation_request    
+  msg-154  robot_P1003f0669 -> path_finder observation_report     "green hedge made of ivy", "brown pole made of wood", "white house made of wood", "white house made of wood", "white house made of wood", "white house made of wood"
+  msg-155  robot_P1003f0317 -> path_finder observation_report     "blue house made of wood", "brown house made of wood", "blue house made of wood", "red car made of legos"
+  msg-156  robot_P1003f0482 -> path_finder observation_report     "white house made of wood", "green hedge made of plants", "green hedge made of ivy"
+  msg-157  robot_P1001f0174 -> path_finder observation_report     "black bench made of wood", "blue house made of wood"
+                [path_finder] All reports in. Looking for the target and for shared landmarks.
+                [path_finder] Skipping robot_P1001f0174 <-> robot_P1003f0317: "house" link too weak (common x0.17, confidence 0.04) (context x0.50: shared nothing)
+                [path_finder] Skipping robot_P1003f0482 <-> robot_P1003f0669: "house" link too weak (common x0.12, confidence 0.06) (context x0.83: shared hedge)
+                [path_finder] Link robot_P1003f0482 <-> robot_P1003f0669: "green hedge made of ivy" = "green hedge made of ivy" (confidence 0.26) (context x1.00: shared house)
+                [path_finder] No chain of shared landmarks reaches the target.
+  msg-158  path_finder -> robot_P1003f0669 no_route_found         

@@ -7,3 +7,13 @@ debug_crops/
 visual-homing/.venv/
 visual-homing/agent_poc_v2/debug_crops/
 visual-homing/agent_poc_v2/check_objects/
+# external repo cloned separately (has its own .git)
+visual-homing/visualnav-transformer/
+
+# generated check pictures (re-made by check_world_objects.py / check_trajectories.py)
+closest_views/
+trajectories_topdown.png
+
+# local secrets (Qwen server URL / token)
+.qwen_env
+*.env

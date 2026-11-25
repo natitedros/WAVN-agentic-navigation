@@ -19,10 +19,13 @@ from comms import Agent
 from matching import key_words, object_similarity, similarity
 
 LINK_MIN = 0.25 
+SCENE_WEIGHTING = True   # False = the old behaviour (to reproduce the baseline)
 MATCH_MIN = 0.3          # below this, two descriptions are not the same thing
 TARGET_MIN = 0.5         # how close a description must be to the target description
 AMBIGUITY_MARGIN = 0.1   # two candidates closer than this = ask a question
 ANSWER_MIN = 0.5
+CONTEXT_MATCHING = True  # False must reproduce the behaviour without spatial context exactly
+CONTEXT_K = 3            # how many nearest neighbours define an object's surroundings
 
 
 def same_kind(a, b):
@@ -33,12 +36,62 @@ def same_kind(a, b):
     return label_a.lower().split()[-1] == label_b.lower().split()[-1]
 
 
-def uniqueness(obj, objects_a, objects_b):
-    """1.0 if each robot sees only one object of this kind; 1/4 if one robot sees four.
-    The more look-alikes, the less a single match proves."""
+def uniqueness(obj, objects_a, objects_b, all_reports=None):
+    """Local part: 1/4 if one of the two robots sees four objects of this kind.
+    Scene part: weaker still if many robots in the task report this kind."""
     n_a = sum(same_kind(obj, o) for o in objects_a)
     n_b = sum(same_kind(obj, o) for o in objects_b)
-    return 1.0 / max(n_a, n_b, 1)
+    u = 1.0 / max(n_a, n_b, 1)
+    if SCENE_WEIGHTING and all_reports:
+        n_robots = sum(any(same_kind(obj, o) for o in objs) for objs in all_reports.values())
+        u *= 2.0 / max(n_robots, 2)
+    return u
+
+def main_noun(obj):
+    """The kind of an object, by the same rule as same_kind(): last word of the label."""
+    return obj["label"].lower().split()[-1]
+
+
+def bbox_centre(obj):
+    x0, y0, x1, y1 = obj["bbox"]
+    return (x0 + x1) / 2, (y0 + y1) / 2
+
+
+def neighbour_kinds(obj, report):
+    """Kinds (main nouns) of the CONTEXT_K objects closest to obj in the same robot's image
+    (distance between bbox centres, in pixels). Empty set if obj has no bbox or stands alone."""
+    if not obj.get("bbox"):
+        return set()
+    others = [o for o in report if o is not obj and o.get("bbox")]
+    if not others:
+        return set()
+    cx, cy = bbox_centre(obj)
+    others.sort(key=lambda o: math.hypot(bbox_centre(o)[0] - cx, bbox_centre(o)[1] - cy))
+    return {main_noun(o) for o in others[:CONTEXT_K]}
+
+
+def context_factor(obj_a, report_a, obj_b, report_b):
+    """How much the surroundings agree: 0.5 + Jaccard overlap of the two neighbour-kind sets
+    (no overlap x0.5, half x1.0, all x1.5). Neutral x1.0 if either object has no neighbours,
+    or if CONTEXT_MATCHING is off. Returns (factor, shared kinds)."""
+    if not CONTEXT_MATCHING:
+        return 1.0, set()
+    kinds_a = neighbour_kinds(obj_a, report_a)
+    kinds_b = neighbour_kinds(obj_b, report_b)
+    if not kinds_a or not kinds_b:
+        return 1.0, set()
+    shared = kinds_a & kinds_b
+    return 0.5 + len(shared) / len(kinds_a | kinds_b), shared
+
+
+def context_note(factor, shared):
+    """Text for the log, e.g. ' (context x1.17: shared column, statue)'. Empty when the feature is off."""
+    if not CONTEXT_MATCHING:
+        return ""
+    if factor == 1.0 and not shared:
+        return " (context x1.00: no neighbours to compare)"
+    return f" (context x{factor:.2f}: shared {', '.join(sorted(shared)) or 'nothing'})"
+
 
 class Task:
     def __init__(self, task_id, requester, target):
@@ -117,22 +170,30 @@ class PathFinderAgent(Agent):
             task.questions[q.message_id] = {"kind": "target", "robot": robot, "options": candidates}
 
     def link_pair(self, task, x, y):
-        pairs = [(ox, oy, object_similarity(ox, oy))
-                 for ox in task.reports[x] for oy in task.reports[y]
-                 if same_kind(ox, oy)]
-        pairs = [p for p in pairs if p[2] >= MATCH_MIN]
+        # each pair: (obj in x, obj in y, similarity, similarity * context factor, (factor, shared kinds))
+        pairs = []
+        for ox in task.reports[x]:
+            for oy in task.reports[y]:
+                if not same_kind(ox, oy):
+                    continue
+                score = object_similarity(ox, oy)
+                if score < MATCH_MIN:
+                    continue
+                ctx = context_factor(ox, task.reports[x], oy, task.reports[y])
+                pairs.append((ox, oy, score, score * ctx[0], ctx))
         unsure = set()
 
-        # One object in x matches two objects in y about equally well -> ask y (and the reverse)
+        # One object in x matches two objects in y about equally well -> ask y (and the reverse).
+        # Candidates are ranked by similarity * context, so clearly different surroundings settle a tie.
         for asker, other, side in ((x, y, 0), (y, x, 1)):
             for obj in task.reports[asker]:
-                cands = sorted((p for p in pairs if p[side] is obj), key=lambda p: -p[2])
-                if len(cands) >= 2 and cands[0][2] - cands[1][2] < AMBIGUITY_MARGIN:
-                    if cands[0][2] * uniqueness(obj, task.reports[x], task.reports[y]) * obj["confidence"] < LINK_MIN:
+                cands = sorted((p for p in pairs if p[side] is obj), key=lambda p: -p[3])
+                if len(cands) >= 2 and cands[0][3] - cands[1][3] < AMBIGUITY_MARGIN:
+                    if cands[0][3] * uniqueness(obj, task.reports[x], task.reports[y], task.reports) * obj["confidence"] < LINK_MIN:
                         continue      # even a perfect answer couldn't make this link strong enough
                     options = [p[1 - side] for p in cands]
                     self.think(f"\"{obj['description']}\" ({asker}) matches {len(options)} objects in {other} "
-                               f"equally well ({cands[0][2]:.2f} vs {cands[1][2]:.2f}). Asking {other} to clarify.")
+                               f"equally well ({cands[0][3]:.2f} vs {cands[1][3]:.2f}). Asking {other} to clarify.")
                     q = self.send("clarification_question", other,
                                   {"about_object_ids": [o["object_id"] for o in options],
                                    "query": obj["description"],
@@ -142,23 +203,30 @@ class PathFinderAgent(Agent):
                                                     "other": other, "options": options}
                     unsure.update(id(p) for p in cands)
 
-        # Everything else: accept a pair if each is the other's best match
-        for ox, oy, score in pairs:
-            if any(id(p) in unsure for p in pairs if p[0] is ox and p[1] is oy):
+        # Everything else: accept a pair if each is the other's best match (by similarity * context)
+        for p in pairs:
+            ox, oy, score, _, (f, shared) = p
+            if id(p) in unsure:
                 continue
-            best_for_x = max((p for p in pairs if p[0] is ox), key=lambda p: p[2])
-            best_for_y = max((p for p in pairs if p[1] is oy), key=lambda p: p[2])
+            best_for_x = max((q for q in pairs if q[0] is ox), key=lambda q: q[3])
+            best_for_y = max((q for q in pairs if q[1] is oy), key=lambda q: q[3])
             if best_for_x[1] is oy and best_for_y[0] is ox:
                 conf = score * min(ox["confidence"], oy["confidence"])
-                u = uniqueness(ox, task.reports[x], task.reports[y])
+                u = uniqueness(ox, task.reports[x], task.reports[y], task.reports)
                 conf *= u
+                conf = min(conf * f, 1.0)     # above 1 would give a negative cost in the route search
                 if conf < LINK_MIN:
-                    self.think(f"Skipping {x} <-> {y}: \"{ox['label']}\" is too common "
-                            f"(x{u:.2f}, confidence {conf:.2f})")
+                    if CONTEXT_MATCHING:
+                        self.think(f"Skipping {x} <-> {y}: \"{ox['label']}\" link too weak "
+                                   f"(common x{u:.2f}, confidence {conf:.2f}){context_note(f, shared)}")
+                    else:
+                        self.think(f"Skipping {x} <-> {y}: \"{ox['label']}\" is too common "
+                                f"(x{u:.2f}, confidence {conf:.2f})")
                     continue
                 task.links.append((x, ox, y, oy, conf))
-                self.think(f"Link {x} <-> {y}: \"{ox['description']}\" = \"{oy['description']}\" (confidence {conf:.2f})")
-    
+                self.think(f"Link {x} <-> {y}: \"{ox['description']}\" = \"{oy['description']}\" "
+                           f"(confidence {conf:.2f}){context_note(f, shared)}")
+
     def on_clarification_answer(self, msg):
         task = self.tasks[msg.task_id]
         q = task.questions.pop(msg.reply_to)
@@ -178,12 +246,18 @@ class PathFinderAgent(Agent):
         else:
             if chosen:
                 conf = msg.payload["confidence"] * min(q["obj"]["confidence"], chosen["confidence"])
-                u = uniqueness(q["obj"], task.reports[q["asker"]], task.reports[q["other"]])
+                u = uniqueness(q["obj"], task.reports[q["asker"]], task.reports[q["other"]], task.reports)
                 conf *= u
+                f, shared = context_factor(q["obj"], task.reports[q["asker"]], chosen, task.reports[q["other"]])
+                conf = min(conf * f, 1.0)     # above 1 would give a negative cost in the route search
+                note = context_note(f, shared)
                 if conf >= LINK_MIN:
                     task.links.append((q["asker"], q["obj"], q["other"], chosen, conf))
                     self.think(f"{q['other']} says {picked}. Link {q['asker']} <-> {q['other']}: "
-                           f"\"{q['obj']['description']}\" (confidence {conf:.2f})")
+                           f"\"{q['obj']['description']}\" (confidence {conf:.2f}){note}")
+                elif CONTEXT_MATCHING:
+                    self.think(f"{q['other']} picked one, but the \"{q['obj']['label']}\" link is too weak "
+                           f"(common x{u:.2f}, confidence {conf:.2f}){note}. No link.")
                 else:
                     self.think(f"{q['other']} picked one, but \"{q['obj']['label']}\" is too common "
                            f"(x{u:.2f}, confidence {conf:.2f}). No link.")

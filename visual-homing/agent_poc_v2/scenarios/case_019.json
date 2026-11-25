@@ -2,27 +2,30 @@
  "kind": "positive",
  "expected": "route",
  "robots": {
-  "robot_f0514": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000514_lcam_front.png",
-  "robot_f0276": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000276_lcam_front.png",
-  "robot_f0484": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000484_lcam_front.png"
+  "robot_P1003f0669": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/000669_lcam_front.png",
+  "robot_P1003f0317": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/000317_lcam_front.png",
+  "robot_P1003f0482": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/000482_lcam_front.png",
+  "robot_P1001f0174": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/000174_lcam_front.png"
  },
  "frames": {
-  "robot_f0514": 514,
-  "robot_f0276": 276,
-  "robot_f0484": 484
+  "robot_P1003f0669": "P1003f0669",
+  "robot_P1003f0317": "P1003f0317",
+  "robot_P1003f0482": "P1003f0482",
+  "robot_P1001f0174": "P1001f0174"
  },
- "requester": "robot_f0514",
- "target_uid": "obj-72",
- "target_label": "fountain",
- "target_description": "fountain",
+ "requester": "robot_P1003f0669",
+ "target_uid": "obj-411",
+ "target_label": "trash can",
+ "target_description": "trash can",
  "target_xyz": [
-  -22.19,
-  -1.14,
-  1.74
+  60.2,
+  -7.94,
+  0.43
  ],
  "true_chain": [
-  "robot_f0514",
-  "robot_f0484"
+  "robot_P1003f0669",
+  "robot_P1003f0482",
+  "robot_P1003f0317"
  ],
  "case_id": "case_019"
 }

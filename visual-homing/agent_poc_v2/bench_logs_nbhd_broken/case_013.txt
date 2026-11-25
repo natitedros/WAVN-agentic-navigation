@@ -1,0 +1,14 @@
+  msg-100  robot_P1001f0823 -> path_finder homing_request         target="a mailbox"
+                [path_finder] robot_P1001f0823 wants to reach "a mailbox". Asking all 3 robots what they see.
+  msg-101  path_finder -> all         observation_request    
+  msg-102  robot_P1001f0823 -> path_finder observation_report     "green hedge made of hedges", "white house made of brick"
+  msg-103  robot_P1001f0845 -> path_finder observation_report     "blue car made of plastic", "green hedge made of bushes", "black pole made of wood", "white house made of wood", "blue mailbox made of metal", "blue house made of wood"
+  msg-104  robot_P1003f1545 -> path_finder observation_report     "white fence made of wood", "brown house made of wood", "blue car made of metal", "gray pole made of metal", "white house made of wood"
+                [path_finder] All reports in. Looking for the target and for shared landmarks.
+                [path_finder] robot_P1001f0845 saw 1 object(s) of the target's kind (mailbox). Asking robot_P1001f0845 whether one of them is the target.
+                [path_finder] Skipping robot_P1001f0845 <-> robot_P1003f1545: "house" link too weak (common x0.33, confidence 0.08) (context x0.50: shared nothing)
+  msg-105  path_finder -> robot_P1001f0845 clarification_question Is one of these "a mailbox"?  options=['P1001f0845-obj-5']
+  msg-106  robot_P1001f0845 -> path_finder clarification_answer   picked=None (0.00)
+                [path_finder] robot_P1001f0845 says none of its candidates is the target.
+                [path_finder] No chain of shared landmarks reaches the target.
+  msg-107  path_finder -> robot_P1001f0823 no_route_found         

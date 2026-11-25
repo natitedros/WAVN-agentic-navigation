@@ -1,0 +1,31 @@
+  msg-019  robot_f0353 -> path_finder homing_request         target="a pedestal"
+                [path_finder] robot_f0353 wants to reach "a pedestal". Asking all 6 robots what they see.
+  msg-020  path_finder -> all         observation_request    
+  msg-021  robot_f0353 -> path_finder observation_report     "gray statue made of bronze", "gray column made of stone", "purple statue made of bronze", "gold lion statue made of bronze", "gray building made of stone"
+  msg-022  robot_f0276 -> path_finder observation_report     "gray column made of stone", "brown building made of wood", "gray column made of stone", "gray staircase made of stone", "gray statue made of bronze"
+  msg-023  robot_f0225 -> path_finder observation_report     "black statue made of bronze", "gray pedestal made of stone", "gray column made of stone", "gray building made of stone"
+  msg-024  robot_f0176 -> path_finder observation_report     "gray doorway made of stone", "green tree made of wood"
+  msg-025  robot_f0529 -> path_finder observation_report     "gray fountain made of stone", "brown column made of stone"
+  msg-026  robot_f0320 -> path_finder observation_report     "brown gold fountain made of bronze", "brown black lion statue made of bronze", "gray statue made of stone"
+                [path_finder] All reports in. Looking for the target and for shared landmarks.
+                [path_finder] robot_f0225 saw 1 object(s) of the target's kind (pedestal). Asking robot_f0225 whether one of them is the target.
+                [path_finder] "gray column made of stone" (robot_f0225) matches 2 objects in robot_f0276 equally well (1.00 vs 1.00). Asking robot_f0276 to clarify.
+                [path_finder] Link robot_f0225 <-> robot_f0320: "black statue made of bronze" = "brown black lion statue made of bronze" (confidence 0.30)
+                [path_finder] Link robot_f0225 <-> robot_f0353: "gray column made of stone" = "gray column made of stone" (confidence 0.62)
+                [path_finder] Link robot_f0225 <-> robot_f0353: "gray building made of stone" = "gray building made of stone" (confidence 0.49)
+                [path_finder] "gray column made of stone" (robot_f0353) matches 2 objects in robot_f0276 equally well (1.00 vs 1.00). Asking robot_f0276 to clarify.
+                [path_finder] Skipping robot_f0276 <-> robot_f0353: "statue" is too common (x0.33, confidence 0.17)
+  msg-027  path_finder -> robot_f0225 clarification_question Is one of these "a pedestal"?  options=['f0225-obj-2']
+  msg-028  path_finder -> robot_f0276 clarification_question Which of these is "gray column made of stone"?  options=['f0276-obj-1', 'f0276-obj-3']
+  msg-029  path_finder -> robot_f0276 clarification_question Which of these is "gray column made of stone"?  options=['f0276-obj-1', 'f0276-obj-3']
+  msg-030  robot_f0225 -> path_finder clarification_answer   picked=f0225-obj-2 (0.76)
+                [path_finder] robot_f0225 confirms f0225-obj-2 is the target: "gray pedestal made of stone" (confidence 0.50)
+  msg-031  robot_f0276 -> path_finder clarification_answer   picked=f0276-obj-1 (0.92)
+                [path_finder] robot_f0276 says f0276-obj-1. Link robot_f0225 <-> robot_f0276: "gray column made of stone" (confidence 0.30)
+  msg-032  robot_f0276 -> path_finder clarification_answer   picked=f0276-obj-1 (0.92)
+                [path_finder] robot_f0276 says f0276-obj-1. Link robot_f0353 <-> robot_f0276: "gray column made of stone" (confidence 0.28)
+                [path_finder] Most trustworthy chain: robot_f0353 -> robot_f0225 -> target (overall confidence 0.31)
+  msg-033  path_finder -> robot_f0353 route_instruction      robot_f0225:"gray column made of stone" -> robot_f0225:"gray pedestal made of stone"
+  msg-034  robot_f0353 -> path_finder progress_update        hop 1: reached
+  msg-035  robot_f0353 -> path_finder progress_update        hop 2: reached
+                [path_finder] robot_f0353 reached the target. Task done.

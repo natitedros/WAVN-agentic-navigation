@@ -1,0 +1,15 @@
+  msg-166  robot_P1001f1187 -> path_finder homing_request         target="a chimney"
+                [path_finder] robot_P1001f1187 wants to reach "a chimney". Asking all 4 robots what they see.
+  msg-167  path_finder -> all         observation_request    
+  msg-168  robot_P1001f1187 -> path_finder observation_report     "green hedge made of hedge", "blue house made of wood"
+  msg-169  robot_P1001f1003 -> path_finder observation_report     "blue car made of metal", "green hedge made of plants", "white house made of wood", "black street lamp made of metal"
+  msg-170  robot_P1001f1790 -> path_finder observation_report     "brown fence made of wood", "black car made of metal", "black pole made of metal"
+  msg-171  robot_P1001f1368 -> path_finder observation_report     "green hedge made of conifer", "blue chimney made of brick", "green hedge made of plants"
+                [path_finder] All reports in. Looking for the target and for shared landmarks.
+                [path_finder] robot_P1001f1368 saw 1 object(s) of the target's kind (chimney). Asking robot_P1001f1368 whether one of them is the target.
+                [path_finder] Skipping robot_P1001f1003 <-> robot_P1001f1368: "hedge" link too weak (common x0.33, confidence 0.08) (context x0.50: shared nothing)
+  msg-172  path_finder -> robot_P1001f1368 clarification_question Is one of these "a chimney"?  options=['P1001f1368-obj-2']
+  msg-173  robot_P1001f1368 -> path_finder clarification_answer   picked=None (0.00)
+                [path_finder] robot_P1001f1368 says none of its candidates is the target.
+                [path_finder] No chain of shared landmarks reaches the target.
+  msg-174  path_finder -> robot_P1001f1187 no_route_found         

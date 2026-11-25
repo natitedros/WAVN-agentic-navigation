@@ -22,6 +22,7 @@ class FakePerceiver:
         # Real version: Grounding DINO finds objects, BLIP-2 describes each crop.
         # (extra_prompts is only used by the real version.)
         return [{"object_id": f"{self.robot.split('_')[-1]}-obj-{i}",
+                 "label": o["label"],                 # what Grounding DINO would call it
                  "description": o["description"],
                  "confidence": o["confidence"]}
                 for i, o in enumerate(self.scene, start=1)]

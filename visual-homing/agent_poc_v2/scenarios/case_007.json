@@ -2,32 +2,33 @@
  "kind": "positive",
  "expected": "route",
  "robots": {
-  "robot_f0609": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000609_lcam_front.png",
-  "robot_f0514": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000514_lcam_front.png",
-  "robot_f0484": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000484_lcam_front.png",
-  "robot_f0438": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000438_lcam_front.png",
-  "robot_f0150": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000150_lcam_front.png"
+  "robot_P1001f0809": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/000809_lcam_front.png",
+  "robot_P1001f0838": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/000838_lcam_front.png",
+  "robot_P1003f0858": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/000858_lcam_front.png",
+  "robot_P1003f1251": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001251_lcam_front.png",
+  "robot_P1001f0917": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/000917_lcam_front.png"
  },
  "frames": {
-  "robot_f0609": 609,
-  "robot_f0514": 514,
-  "robot_f0484": 484,
-  "robot_f0438": 438,
-  "robot_f0150": 150
+  "robot_P1001f0809": "P1001f0809",
+  "robot_P1001f0838": "P1001f0838",
+  "robot_P1003f0858": "P1003f0858",
+  "robot_P1003f1251": "P1003f1251",
+  "robot_P1001f0917": "P1001f0917"
  },
- "requester": "robot_f0609",
- "target_uid": "obj-72",
- "target_label": "fountain",
- "target_description": "fountain",
+ "requester": "robot_P1001f0809",
+ "target_uid": "obj-246",
+ "target_label": "road sign",
+ "target_description": "road sign",
  "target_xyz": [
-  -22.19,
-  -1.14,
-  1.74
+  7.11,
+  8.02,
+  -0.4
  ],
  "true_chain": [
-  "robot_f0609",
-  "robot_f0514",
-  "robot_f0484"
+  "robot_P1001f0809",
+  "robot_P1001f0838",
+  "robot_P1003f0858",
+  "robot_P1001f0917"
  ],
  "case_id": "case_007"
 }

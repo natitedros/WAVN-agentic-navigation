@@ -2,25 +2,25 @@
  "kind": "negative",
  "expected": "no_route",
  "robots": {
-  "robot_f0475": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000475_lcam_front.png",
-  "robot_f0539": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000539_lcam_front.png",
-  "robot_f0000": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000000_lcam_front.png",
-  "robot_f0666": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000666_lcam_front.png"
+  "robot_P1001f2576": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/002576_lcam_front.png",
+  "robot_P1001f0937": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/000937_lcam_front.png",
+  "robot_P1001f2307": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/002307_lcam_front.png",
+  "robot_P1001f0851": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/000851_lcam_front.png"
  },
  "frames": {
-  "robot_f0475": 475,
-  "robot_f0539": 539,
-  "robot_f0000": 0,
-  "robot_f0666": 666
+  "robot_P1001f2576": "P1001f2576",
+  "robot_P1001f0937": "P1001f0937",
+  "robot_P1001f2307": "P1001f2307",
+  "robot_P1001f0851": "P1001f0851"
  },
- "requester": "robot_f0475",
- "target_uid": "obj-76",
- "target_label": "bench",
- "target_description": "bench",
+ "requester": "robot_P1001f2576",
+ "target_uid": "obj-335",
+ "target_label": "chimney",
+ "target_description": "chimney",
  "target_xyz": [
-  11.82,
-  -34.2,
-  2.01
+  114.11,
+  -106.18,
+  -0.07
  ],
  "true_chain": null,
  "case_id": "case_024"

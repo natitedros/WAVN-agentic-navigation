@@ -2,25 +2,27 @@
  "kind": "negative",
  "expected": "no_route",
  "robots": {
-  "robot_f0094": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000094_lcam_front.png",
-  "robot_f0475": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000475_lcam_front.png",
-  "robot_f0386": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000386_lcam_front.png",
-  "robot_f0062": "../../Datasets/Antiquity3D/Antiquity3D/Data_diff/P1000/image_lcam_front/000062_lcam_front.png"
+  "robot_P1003f0302": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/000302_lcam_front.png",
+  "robot_P1001f0930": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/000930_lcam_front.png",
+  "robot_P1001f0184": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/000184_lcam_front.png",
+  "robot_P1001f2098": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/002098_lcam_front.png",
+  "robot_P1001f0128": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/000128_lcam_front.png"
  },
  "frames": {
-  "robot_f0094": 94,
-  "robot_f0475": 475,
-  "robot_f0386": 386,
-  "robot_f0062": 62
+  "robot_P1003f0302": "P1003f0302",
+  "robot_P1001f0930": "P1001f0930",
+  "robot_P1001f0184": "P1001f0184",
+  "robot_P1001f2098": "P1001f2098",
+  "robot_P1001f0128": "P1001f0128"
  },
- "requester": "robot_f0094",
- "target_uid": "obj-72",
- "target_label": "fountain",
- "target_description": "fountain",
+ "requester": "robot_P1003f0302",
+ "target_uid": "obj-246",
+ "target_label": "road sign",
+ "target_description": "road sign",
  "target_xyz": [
-  -22.19,
-  -1.14,
-  1.74
+  7.11,
+  8.02,
+  -0.4
  ],
  "true_chain": null,
  "case_id": "case_028"
