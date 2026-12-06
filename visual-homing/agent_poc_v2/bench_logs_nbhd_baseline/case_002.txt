@@ -1,0 +1,21 @@
+  msg-015  robot_P1003f1360 -> path_finder homing_request         target="a car"
+                [path_finder] robot_P1003f1360 wants to reach "a car". Asking all 3 robots what they see.
+  msg-016  path_finder -> all         observation_request    
+  msg-017  robot_P1003f1360 -> path_finder observation_report     "white fence made of wood", "blue white house made of wood metal", "green hedge made of bushes", "black pole made of wood"
+  msg-018  robot_P1003f1375 -> path_finder observation_report     "white fence made of wood", "blue house made of wood", "green hedge made of bushes"
+  msg-019  robot_P1001f1628 -> path_finder observation_report     "blue house made of wood", "green hedge made of bamboo", "blue car made of plastic"
+                [path_finder] All reports in. Looking for the target and for shared landmarks.
+                [path_finder] robot_P1001f1628 saw 1 object(s) of the target's kind (car). Asking robot_P1001f1628 whether one of them is the target.
+                [path_finder] Link robot_P1001f1628 <-> robot_P1003f1360: "blue house made of wood" = "blue white house made of wood metal" (confidence 0.78)
+                [path_finder] Link robot_P1001f1628 <-> robot_P1003f1375: "blue house made of wood" = "blue house made of wood" (confidence 0.78)
+                [path_finder] Link robot_P1003f1360 <-> robot_P1003f1375: "white fence made of wood" = "white fence made of wood" (confidence 0.87)
+                [path_finder] Link robot_P1003f1360 <-> robot_P1003f1375: "blue white house made of wood metal" = "blue house made of wood" (confidence 0.78)
+                [path_finder] Link robot_P1003f1360 <-> robot_P1003f1375: "green hedge made of bushes" = "green hedge made of bushes" (confidence 0.74)
+  msg-020  path_finder -> robot_P1001f1628 clarification_question Is one of these "a car"?  options=['P1001f1628-obj-3']
+  msg-021  robot_P1001f1628 -> path_finder clarification_answer   picked=P1001f1628-obj-3 (0.71)
+                [path_finder] robot_P1001f1628 confirms P1001f1628-obj-3 is the target: "blue car made of plastic" (confidence 0.40)
+                [path_finder] Most trustworthy chain: robot_P1003f1360 -> robot_P1001f1628 -> target (overall confidence 0.31)
+  msg-022  path_finder -> robot_P1003f1360 route_instruction      robot_P1001f1628:"blue house made of wood" -> robot_P1001f1628:"blue car made of plastic"
+  msg-023  robot_P1003f1360 -> path_finder progress_update        hop 1: reached
+  msg-024  robot_P1003f1360 -> path_finder progress_update        hop 2: reached
+                [path_finder] robot_P1003f1360 reached the target. Task done.

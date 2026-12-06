@@ -1,0 +1,22 @@
+  msg-317  robot_P1001f0887 -> path_finder homing_request         target="a fence"
+                [path_finder] robot_P1001f0887 wants to reach "a fence". Asking all 5 robots what they see.
+  msg-318  path_finder -> all         observation_request    
+  msg-319  robot_P1001f0887 -> path_finder observation_report     "green hedge made of hedges", "white house made of wood"
+  msg-320  robot_P1001f0068 -> path_finder observation_report     "blue house made of wood"
+  msg-321  robot_P1003f1483 -> path_finder observation_report     "white house made of wood", "gray bench made of wood"
+  msg-322  robot_P1001f1566 -> path_finder observation_report     "blue fence made of wood", "white house made of wood", "blue white house made of wood"
+  msg-323  robot_P1003f0623 -> path_finder observation_report     "white car made of plastic", "green hedge made of ivy", "white street lamp made of metal", "brown house made of thatched roof", "white house made of wood"
+                [path_finder] All reports in. Looking for the target and for shared landmarks.
+                [path_finder] robot_P1001f1566 saw 1 object(s) of the target's kind (fence). Asking robot_P1001f1566 whether one of them is the target.
+                [path_finder] Skipping robot_P1001f0068 <-> robot_P1001f1566: "house" link too weak (common x0.50, confidence 0.23) (context x1.00: no neighbours to compare)
+                [path_finder] Skipping robot_P1001f0887 <-> robot_P1001f1566: "house" link too weak (common x0.50, confidence 0.18) (context x0.50: shared nothing)
+                [path_finder] Skipping robot_P1001f0887 <-> robot_P1003f0623: "house" link too weak (common x0.50, confidence 0.20) (context x0.83: shared hedge)
+                [path_finder] Link robot_P1001f0887 <-> robot_P1003f1483: "white house made of wood" = "white house made of wood" (confidence 0.36) (context x0.50: shared nothing)
+                [path_finder] Skipping robot_P1001f1566 <-> robot_P1003f0623: "house" link too weak (common x0.50, confidence 0.18) (context x0.75: shared house)
+                [path_finder] Skipping robot_P1001f1566 <-> robot_P1003f1483: "house" link too weak (common x0.50, confidence 0.19) (context x0.50: shared nothing)
+                [path_finder] Skipping robot_P1003f0623 <-> robot_P1003f1483: "house" link too weak (common x0.50, confidence 0.12) (context x0.50: shared nothing)
+  msg-324  path_finder -> robot_P1001f1566 clarification_question Is one of these "a fence"?  options=['P1001f1566-obj-1']
+  msg-325  robot_P1001f1566 -> path_finder clarification_answer   picked=P1001f1566-obj-1 (0.94)
+                [path_finder] robot_P1001f1566 confirms P1001f1566-obj-1 is the target: "blue fence made of wood" (confidence 0.75)
+                [path_finder] No chain of shared landmarks reaches the target.
+  msg-326  path_finder -> robot_P1001f0887 no_route_found         

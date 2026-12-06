@@ -2,32 +2,27 @@
  "kind": "positive",
  "expected": "route",
  "robots": {
-  "robot_P1003f0433": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/000433_lcam_front.png",
-  "robot_P1003f0333": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/000333_lcam_front.png",
-  "robot_P1003f0280": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/000280_lcam_front.png",
-  "robot_P1003f0317": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/000317_lcam_front.png",
-  "robot_P1003f1356": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001356_lcam_front.png"
+  "robot_P1001f1736": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/001736_lcam_front.png",
+  "robot_P1003f1403": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001403_lcam_front.png",
+  "robot_P1001f1761": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/001761_lcam_front.png"
  },
  "frames": {
-  "robot_P1003f0433": "P1003f0433",
-  "robot_P1003f0333": "P1003f0333",
-  "robot_P1003f0280": "P1003f0280",
-  "robot_P1003f0317": "P1003f0317",
-  "robot_P1003f1356": "P1003f1356"
+  "robot_P1001f1736": "P1001f1736",
+  "robot_P1003f1403": "P1003f1403",
+  "robot_P1001f1761": "P1001f1761"
  },
- "requester": "robot_P1003f0433",
- "target_uid": "obj-472",
- "target_label": "chimney",
- "target_description": "chimney",
+ "requester": "robot_P1001f1736",
+ "target_uid": "obj-49",
+ "target_label": "fence",
+ "target_description": "fence",
  "target_xyz": [
-  60.2,
-  -7.97,
-  0.46
+  61.52,
+  -119.52,
+  0.34
  ],
  "true_chain": [
-  "robot_P1003f0433",
-  "robot_P1003f0317",
-  "robot_P1003f0333"
+  "robot_P1001f1736",
+  "robot_P1001f1761"
  ],
  "case_id": "case_004"
 }

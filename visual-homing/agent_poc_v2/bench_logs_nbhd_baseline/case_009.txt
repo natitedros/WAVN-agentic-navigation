@@ -1,0 +1,18 @@
+  msg-085  robot_P1001f2663 -> path_finder homing_request         target="a pole"
+                [path_finder] robot_P1001f2663 wants to reach "a pole". Asking all 4 robots what they see.
+  msg-086  path_finder -> all         observation_request    
+  msg-087  robot_P1001f2663 -> path_finder observation_report     "brown house made of wood", "blue house made of wood"
+  msg-088  robot_P1001f2645 -> path_finder observation_report     "white house made of wood", "blue pole made of metal", "gray fence made of wood", "green hedge made of greenery", "blue house made of brick"
+  msg-089  robot_P1001f0490 -> path_finder observation_report     "green hedge made of bushes", "white house made of brick", "blue house made of wood"
+  msg-090  robot_P1001f2657 -> path_finder observation_report     "brown house made of wood", "blue house made of wood"
+                [path_finder] All reports in. Looking for the target and for shared landmarks.
+                [path_finder] robot_P1001f2645 saw 1 object(s) of the target's kind (pole). Asking robot_P1001f2645 whether one of them is the target.
+                [path_finder] Skipping robot_P1001f0490 <-> robot_P1001f2657: "house" is too common (x0.50, confidence 0.24)
+                [path_finder] Skipping robot_P1001f0490 <-> robot_P1001f2663: "house" is too common (x0.50, confidence 0.24)
+                [path_finder] Link robot_P1001f2657 <-> robot_P1001f2663: "brown house made of wood" = "brown house made of wood" (confidence 0.40)
+                [path_finder] Link robot_P1001f2657 <-> robot_P1001f2663: "blue house made of wood" = "blue house made of wood" (confidence 0.30)
+  msg-091  path_finder -> robot_P1001f2645 clarification_question Is one of these "a pole"?  options=['P1001f2645-obj-2']
+  msg-092  robot_P1001f2645 -> path_finder clarification_answer   picked=P1001f2645-obj-2 (0.60)
+                [path_finder] robot_P1001f2645 confirms P1001f2645-obj-2 is the target: "blue pole made of metal" (confidence 0.42)
+                [path_finder] No chain of shared landmarks reaches the target.
+  msg-093  path_finder -> robot_P1001f2663 no_route_found         

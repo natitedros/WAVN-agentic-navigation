@@ -1,0 +1,17 @@
+  msg-111  robot_P1003f1165 -> path_finder homing_request         target="a pole"
+                [path_finder] robot_P1003f1165 wants to reach "a pole". Asking all 5 robots what they see.
+  msg-112  path_finder -> all         observation_request    
+  msg-113  robot_P1003f1165 -> path_finder observation_report     "gray house made of wood", "green hedge made of plants"
+  msg-114  robot_P1001f2721 -> path_finder observation_report     "white house made of wood concrete", "black chimney made of wood", "green hedge made of lime tree"
+  msg-115  robot_P1003f1171 -> path_finder observation_report     "gray house made of wood", "brown house made of wood", "green hedge made of bushes", "green hedge made of plastic"
+  msg-116  robot_P1001f1163 -> path_finder observation_report     "green hedge made of bushes", "blue house made of wood", "blue house made of wood", "blue pole made of wood"
+  msg-117  robot_P1001f2110 -> path_finder observation_report     "blue chimney made of wood", "black street lamp made of wood", "white fence made of wood"
+                [path_finder] All reports in. Looking for the target and for shared landmarks.
+                [path_finder] robot_P1001f1163 saw 1 object(s) of the target's kind (pole). Asking robot_P1001f1163 whether one of them is the target.
+                [path_finder] Skipping robot_P1001f1163 <-> robot_P1003f1171: "hedge" is too common (x0.25, confidence 0.15)
+                [path_finder] Skipping robot_P1003f1165 <-> robot_P1003f1171: "house" is too common (x0.25, confidence 0.19)
+  msg-118  path_finder -> robot_P1001f1163 clarification_question Is one of these "a pole"?  options=['P1001f1163-obj-4']
+  msg-119  robot_P1001f1163 -> path_finder clarification_answer   picked=P1001f1163-obj-4 (0.72)
+                [path_finder] robot_P1001f1163 confirms P1001f1163-obj-4 is the target: "blue pole made of wood" (confidence 0.36)
+                [path_finder] No chain of shared landmarks reaches the target.
+  msg-120  path_finder -> robot_P1003f1165 no_route_found         

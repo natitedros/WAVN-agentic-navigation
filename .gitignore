@@ -17,3 +17,6 @@ trajectories_topdown.png
 # local secrets (Qwen server URL / token)
 .qwen_env
 *.env
+
+# Qwen target-check pictures (re-made by verify_targets.py)
+verify_targets/

@@ -1,0 +1,28 @@
+  msg-136  robot_P1001f1979 -> path_finder homing_request         target="a pole"
+                [path_finder] robot_P1001f1979 wants to reach "a pole". Asking all 5 robots what they see.
+  msg-137  path_finder -> all         observation_request    
+  msg-138  robot_P1001f1979 -> path_finder observation_report     "blue house made of wood", "brown house made of wood", "green hedge made of bamboo"
+  msg-139  robot_P1001f2439 -> path_finder observation_report     "brown house made of wood", "green hedge made of bushes"
+  msg-140  robot_P1003f1478 -> path_finder observation_report     "white house made of wood", "green hedge made of conifer", "white fence made of wood"
+  msg-141  robot_P1003f0245 -> path_finder observation_report     "white house made of wood", "white house made of wood"
+  msg-142  robot_P1001f1932 -> path_finder observation_report     "brown house made of wood", "green hedge made of bushes", "black pole made of metal", "blue house made of wood", "blue house made of wood"
+                [path_finder] All reports in. Looking for the target and for shared landmarks.
+                [path_finder] robot_P1001f1932 saw 1 object(s) of the target's kind (pole). Asking robot_P1001f1932 whether one of them is the target.
+                [path_finder] Skipping robot_P1001f1932 <-> robot_P1001f1979: "house" is too common (x0.33, confidence 0.21)
+                [path_finder] Skipping robot_P1001f1932 <-> robot_P1001f1979: "house" is too common (x0.33, confidence 0.19)
+                [path_finder] Link robot_P1001f1932 <-> robot_P1001f2439: "brown house made of wood" = "brown house made of wood" (confidence 0.27)
+                [path_finder] Link robot_P1001f1932 <-> robot_P1001f2439: "green hedge made of bushes" = "green hedge made of bushes" (confidence 0.45)
+                [path_finder] Link robot_P1001f1979 <-> robot_P1001f2439: "brown house made of wood" = "brown house made of wood" (confidence 0.31)
+                [path_finder] "white house made of wood" (robot_P1003f1478) matches 2 objects in robot_P1003f0245 equally well (1.00 vs 1.00). Asking robot_P1003f0245 to clarify.
+  msg-143  path_finder -> robot_P1001f1932 clarification_question Is one of these "a pole"?  options=['P1001f1932-obj-3']
+  msg-144  path_finder -> robot_P1003f0245 clarification_question Which of these is "white house made of wood"?  options=['P1003f0245-obj-1', 'P1003f0245-obj-2']
+  msg-145  robot_P1001f1932 -> path_finder clarification_answer   picked=P1001f1932-obj-3 (0.85)
+                [path_finder] robot_P1001f1932 confirms P1001f1932-obj-3 is the target: "black pole made of metal" (confidence 0.59)
+  msg-146  robot_P1003f0245 -> path_finder clarification_answer   picked=P1003f0245-obj-2 (0.66)
+                [path_finder] robot_P1003f0245 picked one, but "house" is too common (x0.50, confidence 0.15). No link.
+                [path_finder] Most trustworthy chain: robot_P1001f1979 -> robot_P1001f2439 -> robot_P1001f1932 -> target (overall confidence 0.08)
+  msg-147  path_finder -> robot_P1001f1979 route_instruction      robot_P1001f2439:"brown house made of wood" -> robot_P1001f1932:"green hedge made of bushes" -> robot_P1001f1932:"black pole made of metal"
+  msg-148  robot_P1001f1979 -> path_finder progress_update        hop 1: reached
+  msg-149  robot_P1001f1979 -> path_finder progress_update        hop 2: reached
+  msg-150  robot_P1001f1979 -> path_finder progress_update        hop 3: reached
+                [path_finder] robot_P1001f1979 reached the target. Task done.

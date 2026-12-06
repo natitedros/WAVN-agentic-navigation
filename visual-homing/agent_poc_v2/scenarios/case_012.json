@@ -2,33 +2,32 @@
  "kind": "positive",
  "expected": "route",
  "robots": {
-  "robot_P1003f1176": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001176_lcam_front.png",
-  "robot_P1001f0899": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/000899_lcam_front.png",
-  "robot_P1001f0917": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/000917_lcam_front.png",
-  "robot_P1003f1153": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001153_lcam_front.png",
-  "robot_P1001f1032": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/001032_lcam_front.png"
+  "robot_P1003f1306": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001306_lcam_front.png",
+  "robot_P1003f1300": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001300_lcam_front.png",
+  "robot_P1003f1279": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001279_lcam_front.png",
+  "robot_P1001f0022": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/000022_lcam_front.png",
+  "robot_P1001f1375": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/001375_lcam_front.png"
  },
  "frames": {
-  "robot_P1003f1176": "P1003f1176",
-  "robot_P1001f0899": "P1001f0899",
-  "robot_P1001f0917": "P1001f0917",
-  "robot_P1003f1153": "P1003f1153",
-  "robot_P1001f1032": "P1001f1032"
+  "robot_P1003f1306": "P1003f1306",
+  "robot_P1003f1300": "P1003f1300",
+  "robot_P1003f1279": "P1003f1279",
+  "robot_P1001f0022": "P1001f0022",
+  "robot_P1001f1375": "P1001f1375"
  },
- "requester": "robot_P1003f1176",
- "target_uid": "obj-246",
- "target_label": "road sign",
- "target_description": "road sign",
+ "requester": "robot_P1003f1306",
+ "target_uid": "obj-178",
+ "target_label": "fence",
+ "target_description": "fence",
  "target_xyz": [
-  7.11,
-  8.02,
-  -0.4
+  -16.4,
+  -90.26,
+  -0.14
  ],
  "true_chain": [
-  "robot_P1003f1176",
-  "robot_P1003f1153",
-  "robot_P1001f1032",
-  "robot_P1001f0917"
+  "robot_P1003f1306",
+  "robot_P1003f1300",
+  "robot_P1003f1279"
  ],
  "case_id": "case_012"
 }

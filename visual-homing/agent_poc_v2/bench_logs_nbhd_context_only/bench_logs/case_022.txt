@@ -1,0 +1,30 @@
+  msg-230  robot_P1001f0146 -> path_finder homing_request         target="a pole"
+                [path_finder] robot_P1001f0146 wants to reach "a pole". Asking all 4 robots what they see.
+  msg-231  path_finder -> all         observation_request    
+  msg-232  robot_P1001f0146 -> path_finder observation_report     "brown bench made of wood", "white house made of wood", "red white road sign made of metal"
+  msg-233  robot_P1001f1885 -> path_finder observation_report     "blue house made of wood", "blue house made of wood", "blue fence made of wood", "black pole made of metal"
+  msg-234  robot_P1001f1295 -> path_finder observation_report     "blue house made of wood", "blue fence made of plastic", "blue house made of wood"
+  msg-235  robot_P1001f0930 -> path_finder observation_report     "blue road sign made of metal", "gray house made of wood", "green hedge made of hawthorn"
+                [path_finder] All reports in. Looking for the target and for shared landmarks.
+                [path_finder] robot_P1001f1885 saw 1 object(s) of the target's kind (pole). Asking robot_P1001f1885 whether one of them is the target.
+                [path_finder] "blue house made of wood" (robot_P1001f1295) matches 2 objects in robot_P1001f1885 equally well (1.17 vs 1.17). Asking robot_P1001f1885 to clarify.
+                [path_finder] "blue house made of wood" (robot_P1001f1295) matches 2 objects in robot_P1001f1885 equally well (1.17 vs 1.17). Asking robot_P1001f1885 to clarify.
+                [path_finder] "blue house made of wood" (robot_P1001f1885) matches 2 objects in robot_P1001f1295 equally well (1.17 vs 1.17). Asking robot_P1001f1295 to clarify.
+                [path_finder] "blue house made of wood" (robot_P1001f1885) matches 2 objects in robot_P1001f1295 equally well (1.17 vs 1.17). Asking robot_P1001f1295 to clarify.
+  msg-236  path_finder -> robot_P1001f1885 clarification_question Is one of these "a pole"?  options=['P1001f1885-obj-4']
+  msg-237  path_finder -> robot_P1001f1885 clarification_question Which of these is "blue house made of wood"?  options=['P1001f1885-obj-1', 'P1001f1885-obj-2']
+  msg-238  path_finder -> robot_P1001f1885 clarification_question Which of these is "blue house made of wood"?  options=['P1001f1885-obj-1', 'P1001f1885-obj-2']
+  msg-239  path_finder -> robot_P1001f1295 clarification_question Which of these is "blue house made of wood"?  options=['P1001f1295-obj-1', 'P1001f1295-obj-3']
+  msg-240  path_finder -> robot_P1001f1295 clarification_question Which of these is "blue house made of wood"?  options=['P1001f1295-obj-1', 'P1001f1295-obj-3']
+  msg-241  robot_P1001f1885 -> path_finder clarification_answer   picked=P1001f1885-obj-4 (0.96)
+                [path_finder] robot_P1001f1885 confirms P1001f1885-obj-4 is the target: "black pole made of metal" (confidence 0.48)
+  msg-242  robot_P1001f1885 -> path_finder clarification_answer   picked=P1001f1885-obj-1 (0.69)
+                [path_finder] robot_P1001f1885 picked one, but the "house" link is too weak (common x0.50, confidence 0.23) (context x1.17: shared fence, house). No link.
+  msg-243  robot_P1001f1885 -> path_finder clarification_answer   picked=P1001f1885-obj-1 (0.69)
+                [path_finder] robot_P1001f1885 picked one, but the "house" link is too weak (common x0.50, confidence 0.23) (context x1.17: shared fence, house). No link.
+  msg-244  robot_P1001f1295 -> path_finder clarification_answer   picked=P1001f1295-obj-3 (0.77)
+                [path_finder] robot_P1001f1295 says P1001f1295-obj-3. Link robot_P1001f1885 <-> robot_P1001f1295: "blue house made of wood" (confidence 0.26) (context x1.17: shared fence, house)
+  msg-245  robot_P1001f1295 -> path_finder clarification_answer   picked=P1001f1295-obj-3 (0.77)
+                [path_finder] robot_P1001f1295 picked one, but the "house" link is too weak (common x0.50, confidence 0.24) (context x1.17: shared fence, house). No link.
+                [path_finder] No chain of shared landmarks reaches the target.
+  msg-246  path_finder -> robot_P1001f0146 no_route_found         

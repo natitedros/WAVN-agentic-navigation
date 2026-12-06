@@ -1,0 +1,23 @@
+  msg-284  robot_P1003f0310 -> path_finder homing_request         target="a fence"
+                [path_finder] robot_P1003f0310 wants to reach "a fence". Asking all 5 robots what they see.
+  msg-285  path_finder -> all         observation_request    
+  msg-286  robot_P1003f0310 -> path_finder observation_report     "blue house made of wood", "red car made of plastic", "brown house made of wood", "blue house made of wood", "white house made of wood", "white house made of wood"
+  msg-287  robot_P1003f1507 -> path_finder observation_report     "white house made of wood", "blue car made of plastic", "white fence made of wood"
+  msg-288  robot_P1001f0924 -> path_finder observation_report     "white house made of wood", "white house made of wood"
+  msg-289  robot_P1001f1462 -> path_finder observation_report     "green house made of wood", "blue house made of brick", "green hedge made of hedges"
+  msg-290  robot_P1003f0280 -> path_finder observation_report     "brown house made of wood", "green hedge made of bamboo", "gray pole made of wood", "blue house made of wood"
+                [path_finder] All reports in. Looking for the target and for shared landmarks.
+                [path_finder] robot_P1003f1507 saw 1 object(s) of the target's kind (fence). Asking robot_P1003f1507 whether one of them is the target.
+                [path_finder] Skipping robot_P1001f0924 <-> robot_P1003f0310: "house" is too common (x0.20, confidence 0.10)
+                [path_finder] "white house made of wood" (robot_P1003f1507) matches 2 objects in robot_P1001f0924 equally well (1.00 vs 1.00). Asking robot_P1001f0924 to clarify.
+                [path_finder] Skipping robot_P1003f0280 <-> robot_P1003f0310: "house" is too common (x0.20, confidence 0.14)
+                [path_finder] Skipping robot_P1003f0280 <-> robot_P1003f0310: "house" is too common (x0.20, confidence 0.11)
+                [path_finder] Skipping robot_P1003f0310 <-> robot_P1003f1507: "house" is too common (x0.20, confidence 0.10)
+  msg-291  path_finder -> robot_P1003f1507 clarification_question Is one of these "a fence"?  options=['P1003f1507-obj-3']
+  msg-292  path_finder -> robot_P1001f0924 clarification_question Which of these is "white house made of wood"?  options=['P1001f0924-obj-1', 'P1001f0924-obj-2']
+  msg-293  robot_P1003f1507 -> path_finder clarification_answer   picked=P1003f1507-obj-3 (0.94)
+                [path_finder] robot_P1003f1507 confirms P1003f1507-obj-3 is the target: "white fence made of wood" (confidence 0.56)
+  msg-294  robot_P1001f0924 -> path_finder clarification_answer   picked=P1001f0924-obj-2 (0.64)
+                [path_finder] robot_P1001f0924 picked one, but "house" is too common (x0.50, confidence 0.15). No link.
+                [path_finder] No chain of shared landmarks reaches the target.
+  msg-295  path_finder -> robot_P1003f0310 no_route_found         

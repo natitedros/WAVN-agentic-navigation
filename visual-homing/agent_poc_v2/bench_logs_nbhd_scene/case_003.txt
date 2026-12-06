@@ -1,0 +1,24 @@
+  msg-021  robot_P1003f1171 -> path_finder homing_request         target="a car"
+                [path_finder] robot_P1003f1171 wants to reach "a car". Asking all 6 robots what they see.
+  msg-022  path_finder -> all         observation_request    
+  msg-023  robot_P1003f1171 -> path_finder observation_report     "gray house made of wood", "brown house made of wood", "green hedge made of bushes", "green hedge made of plastic"
+  msg-024  robot_P1001f1121 -> path_finder observation_report     "black house made of wood", "white house made of wood"
+  msg-025  robot_P1003f1198 -> path_finder observation_report     "white house made of wood", "green hedge made of plastic", "blue house made of wood"
+  msg-026  robot_P1003f1218 -> path_finder observation_report     "blue car made of plastic", "green hedge made of vine", "blue pole made of metal", "blue house made of wood", "blue house made of wood", "black house made of wood"
+  msg-027  robot_P1003f1370 -> path_finder observation_report     "white fence made of wood", "blue house made of wood", "green hedge made of bushes"
+  msg-028  robot_P1001f0930 -> path_finder observation_report     "blue road sign made of metal", "gray house made of wood", "green hedge made of hawthorn"
+                [path_finder] All reports in. Looking for the target and for shared landmarks.
+                [path_finder] robot_P1003f1218 saw 1 object(s) of the target's kind (car). Asking robot_P1003f1218 whether one of them is the target.
+                [path_finder] Skipping robot_P1001f0930 <-> robot_P1003f1171: "house" is too common (x0.17, confidence 0.09)
+                [path_finder] Skipping robot_P1001f1121 <-> robot_P1003f1198: "house" is too common (x0.17, confidence 0.12)
+                [path_finder] Skipping robot_P1001f1121 <-> robot_P1003f1218: "house" is too common (x0.11, confidence 0.05)
+                [path_finder] Skipping robot_P1003f1171 <-> robot_P1003f1198: "hedge" is too common (x0.20, confidence 0.10)
+                [path_finder] Skipping robot_P1003f1171 <-> robot_P1003f1370: "hedge" is too common (x0.20, confidence 0.12)
+                [path_finder] Skipping robot_P1003f1198 <-> robot_P1003f1218: "house" is too common (x0.11, confidence 0.05)
+                [path_finder] Skipping robot_P1003f1198 <-> robot_P1003f1370: "house" is too common (x0.17, confidence 0.08)
+                [path_finder] Skipping robot_P1003f1218 <-> robot_P1003f1370: "house" is too common (x0.11, confidence 0.06)
+  msg-029  path_finder -> robot_P1003f1218 clarification_question Is one of these "a car"?  options=['P1003f1218-obj-1']
+  msg-030  robot_P1003f1218 -> path_finder clarification_answer   picked=None (0.00)
+                [path_finder] robot_P1003f1218 says none of its candidates is the target.
+                [path_finder] No chain of shared landmarks reaches the target.
+  msg-031  path_finder -> robot_P1003f1171 no_route_found         

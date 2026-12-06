@@ -42,6 +42,8 @@ MAX_FRAMES = None          # per trajectory: only look at its first N frames (No
 SPACING_M = 2.0           # keep one frame every this many metres
 THRESHOLD = 0.45          # Grounding DINO score cut-off (same as RealPerceiver)
 MAX_DEPTH_M = 40.0        # ignore objects further than this (depth gets unreliable, sky is huge)
+MIN_BOX_PX = 32           # ignore boxes narrower or shorter than this (same as RealPerceiver min_size),
+                          # so the answer key only holds objects the robots can actually report
 SAME_OBJECT_M = 1.5       # two detections of the same kind closer than this = same physical object
 # PROMPTS = ["column", "statue", "arch", "stone wall", "staircase", "pedestal",
 #            "fountain", "doorway", "tree", "bench", "vase", "building", "lion statue", "carving"]
@@ -172,6 +174,9 @@ def main():
                 label = clean_label(d["label"], PROMPTS)
                 if not label:
                     continue
+                x0, y0, x1, y1 = d["box"]
+                if x1 - x0 < MIN_BOX_PX or y1 - y0 < MIN_BOX_PX:
+                    continue
                 z = box_depth(depth, d["box"])
                 if z is None or z > MAX_DEPTH_M:
                     continue
@@ -219,7 +224,7 @@ def main():
     out = {
         "traj_dirs": TRAJ_DIRS,
         "settings": {"spacing_m": SPACING_M, "threshold": THRESHOLD, "same_object_m": SAME_OBJECT_M,
-                     "same_object_by_kind": SAME_OBJECT_BY_KIND, "prompts": PROMPTS, "max_frames": MAX_FRAMES},
+                     "same_object_by_kind": SAME_OBJECT_BY_KIND, "prompts": PROMPTS, "max_frames": MAX_FRAMES, "min_box_px": MIN_BOX_PX},
         "frames": frames,
         "objects": [{"uid": o["uid"], "label": o["label"], "xyz": [round(float(v), 2) for v in o["xyz"]],
                      "frames": sorted(frames_per_obj[o["uid"]]),

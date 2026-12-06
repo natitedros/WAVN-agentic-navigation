@@ -1,0 +1,16 @@
+  msg-046  robot_P1001f0194 -> path_finder homing_request         target="a fence"
+                [path_finder] robot_P1001f0194 wants to reach "a fence". Asking all 3 robots what they see.
+  msg-047  path_finder -> all         observation_request    
+  msg-048  robot_P1001f0194 -> path_finder observation_report     "brown house made of wood", "green hedge made of lawn", "blue house made of wood", "blue house made of wood"
+  msg-049  robot_P1001f0214 -> path_finder observation_report     "brown house made of wood", "green hedge made of bushes", "brown house made of brick", "white fence made of wood"
+  msg-050  robot_P1003f1415 -> path_finder observation_report     "green hedge made of bushes", "blue house made of wood"
+                [path_finder] All reports in. Looking for the target and for shared landmarks.
+                [path_finder] robot_P1001f0214 saw 1 object(s) of the target's kind (fence). Asking robot_P1001f0214 whether one of them is the target.
+                [path_finder] Skipping robot_P1001f0194 <-> robot_P1001f0214: "house" is too common (x0.33, confidence 0.24)
+                [path_finder] Skipping robot_P1001f0194 <-> robot_P1003f1415: "house" is too common (x0.33, confidence 0.16)
+                [path_finder] Link robot_P1001f0214 <-> robot_P1003f1415: "green hedge made of bushes" = "green hedge made of bushes" (confidence 0.57)
+  msg-051  path_finder -> robot_P1001f0214 clarification_question Is one of these "a fence"?  options=['P1001f0214-obj-4']
+  msg-052  robot_P1001f0214 -> path_finder clarification_answer   picked=P1001f0214-obj-4 (0.82)
+                [path_finder] robot_P1001f0214 confirms P1001f0214-obj-4 is the target: "white fence made of wood" (confidence 0.43)
+                [path_finder] No chain of shared landmarks reaches the target.
+  msg-053  path_finder -> robot_P1001f0194 no_route_found         

@@ -1,0 +1,506 @@
+{
+ "obj-7": {
+  "label": "fence",
+  "asked": 2,
+  "yes": 2,
+  "verified": true
+ },
+ "obj-10": {
+  "label": "fence",
+  "asked": 2,
+  "yes": 2,
+  "verified": true
+ },
+ "obj-12": {
+  "label": "fence",
+  "asked": 4,
+  "yes": 4,
+  "verified": true
+ },
+ "obj-13": {
+  "label": "fence",
+  "asked": 4,
+  "yes": 4,
+  "verified": true
+ },
+ "obj-19": {
+  "label": "fence",
+  "asked": 2,
+  "yes": 2,
+  "verified": true
+ },
+ "obj-33": {
+  "label": "fence",
+  "asked": 2,
+  "yes": 2,
+  "verified": true
+ },
+ "obj-40": {
+  "label": "car",
+  "asked": 4,
+  "yes": 4,
+  "verified": true
+ },
+ "obj-42": {
+  "label": "car",
+  "asked": 4,
+  "yes": 4,
+  "verified": true
+ },
+ "obj-48": {
+  "label": "car",
+  "asked": 4,
+  "yes": 3,
+  "verified": true
+ },
+ "obj-49": {
+  "label": "fence",
+  "asked": 3,
+  "yes": 3,
+  "verified": true
+ },
+ "obj-52": {
+  "label": "fence",
+  "asked": 2,
+  "yes": 2,
+  "verified": true
+ },
+ "obj-53": {
+  "label": "car",
+  "asked": 4,
+  "yes": 4,
+  "verified": true
+ },
+ "obj-55": {
+  "label": "car",
+  "asked": 4,
+  "yes": 4,
+  "verified": true
+ },
+ "obj-57": {
+  "label": "fence",
+  "asked": 3,
+  "yes": 3,
+  "verified": true
+ },
+ "obj-58": {
+  "label": "fence",
+  "asked": 2,
+  "yes": 2,
+  "verified": true
+ },
+ "obj-60": {
+  "label": "fence",
+  "asked": 2,
+  "yes": 2,
+  "verified": true
+ },
+ "obj-68": {
+  "label": "car",
+  "asked": 4,
+  "yes": 3,
+  "verified": true
+ },
+ "obj-72": {
+  "label": "fence",
+  "asked": 2,
+  "yes": 2,
+  "verified": true
+ },
+ "obj-74": {
+  "label": "car",
+  "asked": 4,
+  "yes": 3,
+  "verified": true
+ },
+ "obj-77": {
+  "label": "car",
+  "asked": 4,
+  "yes": 2,
+  "verified": true
+ },
+ "obj-106": {
+  "label": "fence",
+  "asked": 3,
+  "yes": 3,
+  "verified": true
+ },
+ "obj-115": {
+  "label": "fence",
+  "asked": 3,
+  "yes": 3,
+  "verified": true
+ },
+ "obj-116": {
+  "label": "fence",
+  "asked": 3,
+  "yes": 3,
+  "verified": true
+ },
+ "obj-117": {
+  "label": "car",
+  "asked": 4,
+  "yes": 4,
+  "verified": true
+ },
+ "obj-119": {
+  "label": "car",
+  "asked": 4,
+  "yes": 3,
+  "verified": true
+ },
+ "obj-128": {
+  "label": "fence",
+  "asked": 2,
+  "yes": 2,
+  "verified": true
+ },
+ "obj-130": {
+  "label": "fence",
+  "asked": 2,
+  "yes": 2,
+  "verified": true
+ },
+ "obj-138": {
+  "label": "fence",
+  "asked": 3,
+  "yes": 2,
+  "verified": true
+ },
+ "obj-140": {
+  "label": "car",
+  "asked": 2,
+  "yes": 1,
+  "verified": true
+ },
+ "obj-149": {
+  "label": "fence",
+  "asked": 3,
+  "yes": 3,
+  "verified": true
+ },
+ "obj-152": {
+  "label": "pole",
+  "asked": 2,
+  "yes": 2,
+  "verified": true
+ },
+ "obj-168": {
+  "label": "car",
+  "asked": 4,
+  "yes": 4,
+  "verified": true
+ },
+ "obj-178": {
+  "label": "fence",
+  "asked": 3,
+  "yes": 2,
+  "verified": true
+ },
+ "obj-179": {
+  "label": "car",
+  "asked": 4,
+  "yes": 2,
+  "verified": true
+ },
+ "obj-180": {
+  "label": "car",
+  "asked": 3,
+  "yes": 3,
+  "verified": true
+ },
+ "obj-183": {
+  "label": "fence",
+  "asked": 3,
+  "yes": 0,
+  "verified": false
+ },
+ "obj-188": {
+  "label": "car",
+  "asked": 4,
+  "yes": 3,
+  "verified": true
+ },
+ "obj-210": {
+  "label": "car",
+  "asked": 3,
+  "yes": 1,
+  "verified": false
+ },
+ "obj-218": {
+  "label": "car",
+  "asked": 2,
+  "yes": 2,
+  "verified": true
+ },
+ "obj-234": {
+  "label": "road sign",
+  "asked": 3,
+  "yes": 2,
+  "verified": true
+ },
+ "obj-236": {
+  "label": "car",
+  "asked": 4,
+  "yes": 4,
+  "verified": true
+ },
+ "obj-237": {
+  "label": "car",
+  "asked": 3,
+  "yes": 2,
+  "verified": true
+ },
+ "obj-238": {
+  "label": "chimney",
+  "asked": 3,
+  "yes": 0,
+  "verified": false
+ },
+ "obj-256": {
+  "label": "fence",
+  "asked": 2,
+  "yes": 1,
+  "verified": true
+ },
+ "obj-268": {
+  "label": "car",
+  "asked": 3,
+  "yes": 3,
+  "verified": true
+ },
+ "obj-271": {
+  "label": "pole",
+  "asked": 2,
+  "yes": 1,
+  "verified": true
+ },
+ "obj-272": {
+  "label": "car",
+  "asked": 3,
+  "yes": 2,
+  "verified": true
+ },
+ "obj-282": {
+  "label": "car",
+  "asked": 2,
+  "yes": 2,
+  "verified": true
+ },
+ "obj-287": {
+  "label": "fence",
+  "asked": 2,
+  "yes": 2,
+  "verified": true
+ },
+ "obj-288": {
+  "label": "pole",
+  "asked": 2,
+  "yes": 2,
+  "verified": true
+ },
+ "obj-295": {
+  "label": "car",
+  "asked": 2,
+  "yes": 2,
+  "verified": true
+ },
+ "obj-301": {
+  "label": "chimney",
+  "asked": 2,
+  "yes": 0,
+  "verified": false
+ },
+ "obj-314": {
+  "label": "chimney",
+  "asked": 2,
+  "yes": 0,
+  "verified": false
+ },
+ "obj-316": {
+  "label": "car",
+  "asked": 4,
+  "yes": 3,
+  "verified": true
+ },
+ "obj-341": {
+  "label": "car",
+  "asked": 3,
+  "yes": 1,
+  "verified": false
+ },
+ "obj-355": {
+  "label": "car",
+  "asked": 3,
+  "yes": 1,
+  "verified": false
+ },
+ "obj-356": {
+  "label": "car",
+  "asked": 2,
+  "yes": 2,
+  "verified": true
+ },
+ "obj-371": {
+  "label": "fence",
+  "asked": 2,
+  "yes": 1,
+  "verified": true
+ },
+ "obj-374": {
+  "label": "fence",
+  "asked": 2,
+  "yes": 1,
+  "verified": true
+ },
+ "obj-376": {
+  "label": "fence",
+  "asked": 2,
+  "yes": 2,
+  "verified": true
+ },
+ "obj-404": {
+  "label": "car",
+  "asked": 4,
+  "yes": 3,
+  "verified": true
+ },
+ "obj-423": {
+  "label": "road sign",
+  "asked": 2,
+  "yes": 0,
+  "verified": false
+ },
+ "obj-429": {
+  "label": "chimney",
+  "asked": 3,
+  "yes": 0,
+  "verified": false
+ },
+ "obj-437": {
+  "label": "pole",
+  "asked": 2,
+  "yes": 2,
+  "verified": true
+ },
+ "obj-450": {
+  "label": "fence",
+  "asked": 2,
+  "yes": 1,
+  "verified": true
+ },
+ "obj-463": {
+  "label": "fence",
+  "asked": 2,
+  "yes": 2,
+  "verified": true
+ },
+ "obj-467": {
+  "label": "pole",
+  "asked": 2,
+  "yes": 1,
+  "verified": true
+ },
+ "obj-471": {
+  "label": "street lamp",
+  "asked": 2,
+  "yes": 0,
+  "verified": false
+ },
+ "obj-475": {
+  "label": "fence",
+  "asked": 2,
+  "yes": 0,
+  "verified": false
+ },
+ "obj-478": {
+  "label": "mailbox",
+  "asked": 2,
+  "yes": 0,
+  "verified": false
+ },
+ "obj-483": {
+  "label": "pole",
+  "asked": 4,
+  "yes": 4,
+  "verified": true
+ },
+ "obj-531": {
+  "label": "pole",
+  "asked": 3,
+  "yes": 3,
+  "verified": true
+ },
+ "obj-534": {
+  "label": "fence",
+  "asked": 2,
+  "yes": 2,
+  "verified": true
+ },
+ "obj-542": {
+  "label": "pole",
+  "asked": 3,
+  "yes": 3,
+  "verified": true
+ },
+ "obj-549": {
+  "label": "fence",
+  "asked": 2,
+  "yes": 0,
+  "verified": false
+ },
+ "obj-550": {
+  "label": "fence",
+  "asked": 2,
+  "yes": 2,
+  "verified": true
+ },
+ "obj-583": {
+  "label": "chimney",
+  "asked": 2,
+  "yes": 0,
+  "verified": false
+ },
+ "obj-607": {
+  "label": "pole",
+  "asked": 2,
+  "yes": 2,
+  "verified": true
+ },
+ "obj-621": {
+  "label": "pole",
+  "asked": 2,
+  "yes": 2,
+  "verified": true
+ },
+ "obj-652": {
+  "label": "street lamp",
+  "asked": 2,
+  "yes": 0,
+  "verified": false
+ },
+ "obj-653": {
+  "label": "pole",
+  "asked": 3,
+  "yes": 3,
+  "verified": true
+ },
+ "obj-664": {
+  "label": "mailbox",
+  "asked": 2,
+  "yes": 0,
+  "verified": false
+ },
+ "obj-677": {
+  "label": "fence",
+  "asked": 2,
+  "yes": 2,
+  "verified": true
+ },
+ "obj-700": {
+  "label": "fence",
+  "asked": 2,
+  "yes": 1,
+  "verified": true
+ }
+}

@@ -1,0 +1,16 @@
+  msg-085  robot_P1003f1213 -> path_finder homing_request         target="a car"
+                [path_finder] robot_P1003f1213 wants to reach "a car". Asking all 3 robots what they see.
+  msg-086  path_finder -> all         observation_request    
+  msg-087  robot_P1003f1213 -> path_finder observation_report     "black street lamp made of metal", "green hedge made of plants", "blue house made of wood", "white house made of wood", "blue house made of wood"
+  msg-088  robot_P1003f1218 -> path_finder observation_report     "blue car made of plastic", "green hedge made of vine", "blue pole made of metal", "blue house made of wood", "blue house made of wood", "black house made of wood"
+  msg-089  robot_P1001f2098 -> path_finder observation_report     "blue chimney made of wood", "white fence made of wood", "blue house made of wood"
+                [path_finder] All reports in. Looking for the target and for shared landmarks.
+                [path_finder] robot_P1003f1218 saw 1 object(s) of the target's kind (car). Asking robot_P1003f1218 whether one of them is the target.
+                [path_finder] Skipping robot_P1001f2098 <-> robot_P1003f1213: "house" link too weak (common x0.22, confidence 0.05) (context x0.50: shared nothing)
+                [path_finder] Skipping robot_P1001f2098 <-> robot_P1003f1218: "house" link too weak (common x0.22, confidence 0.05) (context x0.50: shared nothing)
+                [path_finder] Skipping robot_P1003f1213 <-> robot_P1003f1218: "house" link too weak (common x0.22, confidence 0.09) (context x0.75: shared house)
+  msg-090  path_finder -> robot_P1003f1218 clarification_question Is one of these "a car"?  options=['P1003f1218-obj-1']
+  msg-091  robot_P1003f1218 -> path_finder clarification_answer   picked=None (0.00)
+                [path_finder] robot_P1003f1218 says none of its candidates is the target.
+                [path_finder] No chain of shared landmarks reaches the target.
+  msg-092  path_finder -> robot_P1003f1213 no_route_found         

@@ -1,0 +1,21 @@
+  msg-125  robot_P1001f1979 -> path_finder homing_request         target="a pole"
+                [path_finder] robot_P1001f1979 wants to reach "a pole". Asking all 5 robots what they see.
+  msg-126  path_finder -> all         observation_request    
+  msg-127  robot_P1001f1979 -> path_finder observation_report     "blue house made of wood", "brown house made of wood", "green hedge made of bamboo"
+  msg-128  robot_P1001f2439 -> path_finder observation_report     "brown house made of wood", "green hedge made of bushes"
+  msg-129  robot_P1003f1478 -> path_finder observation_report     "white house made of wood", "green hedge made of conifer", "white fence made of wood"
+  msg-130  robot_P1003f0245 -> path_finder observation_report     "white house made of wood", "white house made of wood"
+  msg-131  robot_P1001f1932 -> path_finder observation_report     "brown house made of wood", "green hedge made of bushes", "black pole made of metal", "blue house made of wood", "blue house made of wood"
+                [path_finder] All reports in. Looking for the target and for shared landmarks.
+                [path_finder] robot_P1001f1932 saw 1 object(s) of the target's kind (pole). Asking robot_P1001f1932 whether one of them is the target.
+                [path_finder] Skipping robot_P1001f1932 <-> robot_P1001f1979: "house" link too weak (common x0.13, confidence 0.10) (context x1.17: shared hedge, house)
+                [path_finder] Skipping robot_P1001f1932 <-> robot_P1001f1979: "house" link too weak (common x0.13, confidence 0.09) (context x1.17: shared hedge, house)
+                [path_finder] Skipping robot_P1001f1932 <-> robot_P1001f2439: "house" link too weak (common x0.13, confidence 0.09) (context x0.83: shared hedge)
+                [path_finder] Skipping robot_P1001f1932 <-> robot_P1001f2439: "hedge" link too weak (common x0.50, confidence 0.23) (context x1.00: shared house)
+                [path_finder] Skipping robot_P1001f1979 <-> robot_P1001f2439: "house" link too weak (common x0.20, confidence 0.13) (context x1.00: shared hedge)
+                [path_finder] Skipping robot_P1003f0245 <-> robot_P1003f1478: "house" link too weak (common x0.20, confidence 0.06) (context x0.50: shared nothing)
+  msg-132  path_finder -> robot_P1001f1932 clarification_question Is one of these "a pole"?  options=['P1001f1932-obj-3']
+  msg-133  robot_P1001f1932 -> path_finder clarification_answer   picked=P1001f1932-obj-3 (0.85)
+                [path_finder] robot_P1001f1932 confirms P1001f1932-obj-3 is the target: "black pole made of metal" (confidence 0.59)
+                [path_finder] No chain of shared landmarks reaches the target.
+  msg-134  path_finder -> robot_P1001f1979 no_route_found         

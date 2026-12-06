@@ -1,0 +1,19 @@
+  msg-175  robot_P1001f1628 -> path_finder homing_request         target="a fence"
+                [path_finder] robot_P1001f1628 wants to reach "a fence". Asking all 4 robots what they see.
+  msg-176  path_finder -> all         observation_request    
+  msg-177  robot_P1001f1628 -> path_finder observation_report     "blue house made of wood", "green hedge made of bamboo", "blue car made of plastic"
+  msg-178  robot_P1001f0282 -> path_finder observation_report     "brown house made of brick", "white car made of plastic", "green hedge made of grass"
+  msg-179  robot_P1003f1108 -> path_finder observation_report     "blue car made of plastic", "black pole made of wood", "white house made of wood", "green hedge made of plants"
+  msg-180  robot_P1003f1356 -> path_finder observation_report     "brown fence made of wood", "blue house made of wood", "green hedge made of bushes", "blue pole made of wood"
+                [path_finder] All reports in. Looking for the target and for shared landmarks.
+                [path_finder] robot_P1003f1356 saw 1 object(s) of the target's kind (fence). Asking robot_P1003f1356 whether one of them is the target.
+                [path_finder] Link robot_P1001f1628 <-> robot_P1003f1108: "blue car made of plastic" = "blue car made of plastic" (confidence 0.66) (context x1.17: shared hedge, house)
+                [path_finder] Link robot_P1001f1628 <-> robot_P1003f1356: "blue house made of wood" = "blue house made of wood" (confidence 0.58) (context x0.75: shared hedge)
+  msg-181  path_finder -> robot_P1003f1356 clarification_question Is one of these "a fence"?  options=['P1003f1356-obj-1']
+  msg-182  robot_P1003f1356 -> path_finder clarification_answer   picked=P1003f1356-obj-1 (0.97)
+                [path_finder] robot_P1003f1356 confirms P1003f1356-obj-1 is the target: "brown fence made of wood" (confidence 0.86)
+                [path_finder] Most trustworthy chain: robot_P1001f1628 -> robot_P1003f1356 -> target (overall confidence 0.50)
+  msg-183  path_finder -> robot_P1001f1628 route_instruction      robot_P1003f1356:"blue house made of wood" -> robot_P1003f1356:"brown fence made of wood"
+  msg-184  robot_P1001f1628 -> path_finder progress_update        hop 1: reached
+  msg-185  robot_P1001f1628 -> path_finder progress_update        hop 2: reached
+                [path_finder] robot_P1001f1628 reached the target. Task done.

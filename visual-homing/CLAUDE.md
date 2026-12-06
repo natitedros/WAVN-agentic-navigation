@@ -121,8 +121,8 @@ Use it for test runs: `BENCH_DIR=test_run python build_world_objects.py`.
    multi-trajectory answer key.
 4. make_scenarios.py: 20 positive cases (requester can't see the target; a true chain of
    1-3 hops; 1-2 distractors; robots shuffled) and 10 negative cases (no true chain). Targets are
-   rare kinds (at most RARE_MAX = 5 instances) AND detected from at least MIN_TARGET_FRAMES = 2
-   frames (one-frame detections may be DINO false positives, e.g. a phantom bench). Frame keys are
+   kinds with at most RARE_MAX instances, seen from at least MIN_TARGET_FRAMES = 2 frames, confirmed
+   by verify_targets.py, and (in-case rule) the only object of its kind among the case's robots. Frame keys are
    kept in sorted lists so SEED gives the same cases every run. Writes scenarios/case_XXX.json.
    On P1000 alone the target rule leaves only 2 targets (both pedestals): too few, needs more trajectories.
 5. run_benchmark.py [case_id ...]: runs the real agents (Qwen, MATCH_MIN = 1.0, target question
@@ -135,42 +135,55 @@ Use it for test runs: `BENCH_DIR=test_run python build_world_objects.py`.
 Adding trajectories: put every folder in TRAJ_DIRS, adjust PROMPTS for the environment, then run
 build_world_objects -> check_world_objects -> check_trajectories -> make_scenarios -> run_benchmark.
 
-## Current status (paused 2026-11-24): ModularNeighborhood benchmark gives 0 true links
-Main environment chosen: ModularNeighborhood, trajectories Data_diff/P1001 and P1003
-(TRAJ_DIRS in build_world_objects.py). Settings used: MAX_FRAMES = None (the overlap is at
-P1001 frame ~933 / P1003 frame ~1061, beyond the old limit of 700), surface prompts removed
-(road, sidewalk, cobblestone), PROMPTS = fence, hedge, car, chimney, house, pole, chair,
-stop sign, road sign, mailbox, fire hydrant, street lamp, bench, trash can. RARE_MAX = 25 in
-make_scenarios.py (5 left only one target, an unreachable fire hydrant).
-- Shared world frame: confirmed. The closest view pair (P1001f0933 vs P1003f1061, 4.4 m apart)
-  shows the same stop-sign corner; 60 objects are seen from both trajectories, spread 0.06-1.45 m.
-- make_scenarios: 18 targets (road sign, chimney, mailbox, bench, trash can, fire hydrant);
-  20 positive + 10 negative cases; 16/20 positives mix trajectories, 9 true chains cross them.
-- run_benchmark on all 30 cases (which feature switches were on is unrecorded; file
-  defaults are SCENE_WEIGHTING = CONTEXT_MATCHING = True): route success 0/20, false routes 0/10,
-  link precision 0.0 (0 of ~16 links made were judged true), link recall 0.0. ~30 s per case.
-  NOT YET INVESTIGATED. Next session, start by reading bench_logs/case_0XX.txt for a few cases.
-  Leads to check, in this order:
-  1. Are the links really all wrong, or is the scorer wrong? 0 true out of ~16 is suspicious.
-     For one link, print answer_key_uid() for both objects (uid, world position) and compare
-     with world_objects.json. Check FRAME_INFO / DEPTH_FILES / POSES lookups per trajectory.
-  2. Does the perceiver see the same objects as the answer key? RealPerceiver drops boxes
-     under min_size = 32 px; build_world_objects does not; the answer key also drops objects
-     beyond MAX_DEPTH_M = 40.
-  3. Is the target ever confirmed? Look for "confirms ... is the target" in the logs.
-  4. Too many look-alikes (303 houses, 219 hedges): uniqueness + SCENE_WEIGHTING may push every
-     true link below LINK_MIN; try a run with both switches off.
-  5. With RARE_MAX = 25, chain robots may see another instance of the target kind.
+## ModularNeighborhood benchmark: how it was repaired (2026-12-01)
+Environment: ModularNeighborhood, Data_diff/P1001 + P1003 (shared world frame confirmed:
+same stop-sign corner in the closest views; objects seen from both trajectories agree to <1.5 m).
+The first run (results_nbhd_broken.json: 0 true links, 0/20 routes) was a broken TEST, not broken agents:
+- Most targets and shared landmarks were boxes under 32 px, which RealPerceiver never reports.
+  Fix: build_world_objects.py MIN_BOX_PX = 32. Rebuild: 1308 detections -> 782 objects,
+  264 seen from 2+ frames, 45 from both trajectories (build_nbhd_minbox.log).
+- Rare-kind "targets" were Grounding DINO mistakes (vans as "mailbox", porches/lattices as
+  "chimney", a power pole as "street lamp"); Qwen rightly said no. Fix: verify_targets.py asks Qwen
+  "Is this a <label>?" on up to 4 crops per candidate (YES_MIN = 0.6, at least half must say yes),
+  writes verified_targets.json + verify_targets/ pictures; make_scenarios.py uses only verified
+  targets (USE_VERIFIED_TARGETS). On 11 rare candidates only the STOP sign was real.
+- Target rule changed from "rare in the whole scene" to an in-case rule: in each case only the
+  target robot sees the target's kind, and exactly one object of it (chain robots, requester and
+  distractors see none). RARE_MAX = 100 only excludes house/hedge (in almost every photo).
+  84 candidates (fence, car, pole + rare kinds) before Qwen verification.
+- Real agent weakness seen in the broken run: look-alike houses/hedges/poles linked between
+  robots 30-280 m apart ("green hedge made of bushes"). Visible true house links mostly dropped
+  by uniqueness. This is what two-image verification should address.
+Pipeline now: build_world_objects -> check_trajectories -> verify_targets (Qwen) ->
+make_scenarios -> run_benchmark.
+
+## ModularNeighborhood results (2026-12-01): 30 cases (20 positive, 10 negative), Qwen, ANSWER_MIN 0.5
+68 Qwen-verified targets (car, fence, pole, road sign). Same cases for all four runs.
+| Run | Real links | Wrong links | Precision | Recall | Correct routes | Wrong routes | False routes (neg) |
+|---|---|---|---|---|---|---|---|
+| A baseline (both off)             | 10 | 47 | 0.175 | 0.25  | 1/20 | 6/20 | 4/10 |
+| B + SCENE_WEIGHTING               |  1 | 18 | 0.053 | 0.00  | 0/20 | 3/20 | 0/10 |
+| C SCENE_WEIGHTING + CONTEXT       |  3 | 16 | 0.158 | 0.056 | 0/20 | 4/20 | 0/10 |
+| D CONTEXT only                    |  8 | 43 | 0.157 | 0.167 | 3/20 | 6/20 | 1/10 |
+Files: results_nbhd_{baseline,scene,context,context_only}.json and bench_logs_nbhd_* (same names).
+- Target finding works: in A, 17/20 positives had the target confirmed; every target hop in every
+  route was correct. All failures are wrong landmark links.
+- Wrong links are mostly look-alike houses and hedges (A: 32 house + 11 hedge of 47).
+  All 10 real links in A were houses or hedges, so they are also the only usable landmarks.
+- Scene weighting cannot tell a real house link from a fake one; it weakens all of them (x0.2),
+  so it removes false routes but also nearly all real links. Context's max x1.5 cannot undo that (C).
+- Context alone (D) is the best so far: 3/20 routes, 1/10 false routes. But 20 cases is small:
+  1 vs 3 routes is 2 cases, and Qwen is not fully deterministic. Use N_POSITIVE = 50 to confirm.
 
 ## Next steps (in order)
-1. Fix the ModularNeighborhood benchmark (see Current status), then run it three times on the
-   same cases: baseline (SCENE_WEIGHTING and CONTEXT_MATCHING off), + scene weighting,
-   + spatial context. Save as bench_logs_nbhd_* / results_nbhd_*.json.
-2. (Done) Main environment chosen: ModularNeighborhood P1001 + P1003.
-3. Add improvements one at a time and re-score after each:
-   - Spatial context: match small groups of objects using box geometry (left of, in front of).
-   - Two-image verification: send the other robot's crop and ask Qwen "Are these the same object?".
-     This is the planned centre of the "negotiation" contribution.
+1. Two-image verification (next session): when two robots report a matching object, the path
+   finder sends Qwen both crops and asks "Are these the same object?". Add it as an on/off switch
+   in path_finder.py (like CONTEXT_MATCHING) and compare against run D (context only).
+   This is the planned centre of the "negotiation" contribution, and it targets the main failure:
+   look-alike houses/hedges. Qwen's /describe takes one image: the server may need a 2-image
+   endpoint, or the two crops can be joined side by side into one image.
+2. Confirm results on a bigger case set (N_POSITIVE = 50) once the feature list settles.
+3. Further improvements, one at a time:
    - Image-embedding similarity (DINOv2 or CLIP) on the crops.
    - Whole-view overlap check (place recognition) before linking.
 4. Later: a RealNavigator with ViNT (weights vint.pth; 85x64 input, context 5; earlier tests:

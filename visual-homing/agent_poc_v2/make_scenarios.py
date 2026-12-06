@@ -23,9 +23,12 @@ from collections import Counter, defaultdict, deque
 
 N_POSITIVE = 20
 N_NEGATIVE = 10
-RARE_MAX = 25          # a target's kind must occur at most this many times in the scene
+RARE_MAX = 100         # leave out kinds that are in almost every photo (house 303, hedge 213): a case
+                       # where only one robot sees such a kind almost never exists.
+                       # What makes a case fair is the in-case rule below, not rarity in the scene.
 MIN_TARGET_FRAMES = 2 # a target must be detected from at least this many frames
                       # (a one-frame detection may be a Grounding DINO false positive)
+USE_VERIFIED_TARGETS = True  # only use targets that verify_targets.py (Qwen) confirmed
 MIN_HOPS, MAX_HOPS = 1, 3   # robots between requester and target robot: 0 to 2 (hops = links)
 SEED = 7
 BENCH_DIR = os.environ.get("BENCH_DIR", ".")
@@ -40,6 +43,18 @@ def robot_name(key):
     """Exactly one underscore: real_perceiver.py builds object IDs from name.split('_')[-1]."""
     assert "_" not in key, key
     return f"robot_{key}"
+
+
+def candidate_targets(W):
+    """Objects that may be a target: a rare kind, seen from at least MIN_TARGET_FRAMES frames.
+    Also used by verify_targets.py, so both scripts apply the same rule."""
+    kind_count = Counter(main_noun(o["label"]) for o in W["objects"])
+    rare = [o for o in W["objects"] if kind_count[main_noun(o["label"])] <= RARE_MAX]
+    targets = [o for o in rare if len(o["frames"]) >= MIN_TARGET_FRAMES]
+    print(f"{len(rare)} rare objects (kinds seen at most {RARE_MAX} times); "
+          f"{len(rare) - len(targets)} removed because they were detected from fewer than "
+          f"{MIN_TARGET_FRAMES} frames")
+    return targets
 
 
 def shortest_chain(start, goals, allowed, neighbors):
@@ -74,7 +89,16 @@ def main():
     # which would make the cases different every time even with the same SEED)
     all_frames = sorted(images)
     kinds_in = {f: {main_noun(labels[u]) for u in uids_in[f]} for f in all_frames}
-    kind_count = Counter(main_noun(o["label"]) for o in W["objects"])
+    kind_n_in = {f: Counter(main_noun(labels[u]) for u in uids_in[f]) for f in all_frames}
+
+    # In-case rule: inside one case, only the target robot sees the target's kind, and it sees
+    # exactly one object of that kind. Then "Is one of these a car?" has exactly one right answer.
+    def target_frames(t):
+        kind = main_noun(t["label"])
+        return {f for f in t["frames"] if kind_n_in[f][kind] == 1}
+
+    def without_kind(kind):
+        return {f for f in all_frames if kind not in kinds_in[f]}
 
     neighbors = defaultdict(set)          # frames that truly share at least one object
     for o in W["objects"]:
@@ -83,12 +107,19 @@ def main():
                 if a != b:
                     neighbors[a].add(b)
 
-    rare = [o for o in W["objects"] if kind_count[main_noun(o["label"])] <= RARE_MAX]
-    targets = [o for o in rare if len(o["frames"]) >= MIN_TARGET_FRAMES]
-    print(f"{len(rare)} rare objects (kinds seen at most {RARE_MAX} times); "
-          f"{len(rare) - len(targets)} removed because they were detected from fewer than "
-          f"{MIN_TARGET_FRAMES} frames")
+    targets = candidate_targets(W)
+    if USE_VERIFIED_TARGETS:
+        vfile = os.path.join(BENCH_DIR, "verified_targets.json")
+        if not os.path.exists(vfile):
+            raise SystemExit(f"No {vfile}. Run verify_targets.py first (needs Qwen), "
+                             "or set USE_VERIFIED_TARGETS = False.")
+        verified = {uid for uid, v in json.load(open(vfile)).items() if v["verified"]}
+        before = len(targets)
+        targets = [t for t in targets if t["uid"] in verified]
+        print(f"{before - len(targets)} removed because Qwen did not confirm them (verify_targets.py)")
     print(f"{len(targets)} possible targets: {sorted({t['label'] for t in targets})}")
+    if not targets:
+        raise SystemExit("No targets left. Look at verify_targets/ and consider other PROMPTS or a higher RARE_MAX.")
 
     def make_case(kind, target, robots_frames, chain):
         requester = robots_frames[0]
@@ -110,13 +141,14 @@ def main():
     while len([c for c in cases if c["kind"] == "positive"]) < N_POSITIVE and tries < 5000:
         tries += 1
         t = random.choice(targets)
-        goal = set(t["frames"])
+        goal = target_frames(t)
         kind = main_noun(t["label"])
-        requesters = [f for f in all_frames if f not in goal and kind not in kinds_in[f] and uids_in[f]]
-        if not requesters:
+        requesters = [f for f in all_frames if f not in t["frames"] and kind not in kinds_in[f] and uids_in[f]]
+        if not goal or not requesters:
             continue
         r = random.choice(requesters)
-        chain = shortest_chain(r, goal, set(all_frames), neighbors)
+        # the robots in between must not see the target's kind either
+        chain = shortest_chain(r, goal, without_kind(kind) | goal, neighbors)
         if not chain or not (MIN_HOPS <= len(chain) - 1 <= MAX_HOPS):
             continue
         others = [f for f in all_frames if f not in chain and kind not in kinds_in[f]]
@@ -134,7 +166,10 @@ def main():
         tries += 1
         t = random.choice(targets)
         kind = main_noun(t["label"])
-        tf = random.choice(t["frames"])
+        goal = sorted(target_frames(t))
+        if not goal:
+            continue
+        tf = random.choice(goal)
         pool = [f for f in all_frames if f not in t["frames"] and kind not in kinds_in[f] and uids_in[f]]
         if len(pool) < 3:
             continue

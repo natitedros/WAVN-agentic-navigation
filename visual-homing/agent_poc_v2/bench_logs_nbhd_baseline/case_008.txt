@@ -1,0 +1,15 @@
+  msg-076  robot_P1003f1193 -> path_finder homing_request         target="a pole"
+                [path_finder] robot_P1003f1193 wants to reach "a pole". Asking all 4 robots what they see.
+  msg-077  path_finder -> all         observation_request    
+  msg-078  robot_P1003f1193 -> path_finder observation_report     "green hedge made of bamboo", "white house made of wood"
+  msg-079  robot_P1001f1414 -> path_finder observation_report     "blue road sign made of metal", "blue chimney made of wood", "black car made of metal", "blue house made of wood"
+  msg-080  robot_P1001f0269 -> path_finder observation_report     "white car made of plastic", "brown house made of wood", "green hedge made of vines", "blue fence made of wood"
+  msg-081  robot_P1001f1175 -> path_finder observation_report     "blue house made of wood", "green hedge made of hedges", "brown pole made of wood"
+                [path_finder] All reports in. Looking for the target and for shared landmarks.
+                [path_finder] robot_P1001f1175 saw 1 object(s) of the target's kind (pole). Asking robot_P1001f1175 whether one of them is the target.
+                [path_finder] Link robot_P1001f1175 <-> robot_P1001f1414: "blue house made of wood" = "blue house made of wood" (confidence 0.45)
+  msg-082  path_finder -> robot_P1001f1175 clarification_question Is one of these "a pole"?  options=['P1001f1175-obj-3']
+  msg-083  robot_P1001f1175 -> path_finder clarification_answer   picked=P1001f1175-obj-3 (0.85)
+                [path_finder] robot_P1001f1175 confirms P1001f1175-obj-3 is the target: "brown pole made of wood" (confidence 0.44)
+                [path_finder] No chain of shared landmarks reaches the target.
+  msg-084  path_finder -> robot_P1003f1193 no_route_found         

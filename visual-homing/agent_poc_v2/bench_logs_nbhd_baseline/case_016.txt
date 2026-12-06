@@ -1,0 +1,15 @@
+  msg-160  robot_P1003f0325 -> path_finder homing_request         target="a car"
+                [path_finder] robot_P1003f0325 wants to reach "a car". Asking all 3 robots what they see.
+  msg-161  path_finder -> all         observation_request    
+  msg-162  robot_P1003f0325 -> path_finder observation_report     "gray house made of brick", "brown house made of wood", "blue house made of wood", "white house made of wood"
+  msg-163  robot_P1003f0317 -> path_finder observation_report     "blue house made of wood", "brown house made of wood", "blue house made of wood", "red car made of legos"
+  msg-164  robot_P1001f0802 -> path_finder observation_report     "green hedge made of hawthorn"
+                [path_finder] All reports in. Looking for the target and for shared landmarks.
+                [path_finder] robot_P1003f0317 saw 1 object(s) of the target's kind (car). Asking robot_P1003f0317 whether one of them is the target.
+                [path_finder] Skipping robot_P1003f0317 <-> robot_P1003f0325: "house" is too common (x0.25, confidence 0.18)
+                [path_finder] Skipping robot_P1003f0317 <-> robot_P1003f0325: "house" is too common (x0.25, confidence 0.19)
+  msg-165  path_finder -> robot_P1003f0317 clarification_question Is one of these "a car"?  options=['P1003f0317-obj-4']
+  msg-166  robot_P1003f0317 -> path_finder clarification_answer   picked=P1003f0317-obj-4 (0.71)
+                [path_finder] robot_P1003f0317 confirms P1003f0317-obj-4 is the target: "red car made of legos" (confidence 0.45)
+                [path_finder] No chain of shared landmarks reaches the target.
+  msg-167  path_finder -> robot_P1003f0325 no_route_found         
