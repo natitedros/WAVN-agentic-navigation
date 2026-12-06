@@ -1,0 +1,36 @@
+
+P1001f0209-obj-1_P1001f0554-obj-3  [house]  answer key: different
+  current      original YES 0.72   swapped no  0.76   SAME-crop check YES 0.71
+  plain        original YES 0.60   swapped no  0.62   SAME-crop check YES 0.75
+  two_cameras  original no  0.72   swapped no  0.78   SAME-crop check no  0.70
+  details      original no  0.81   swapped no  0.86   SAME-crop check YES 0.69
+
+P1001f0209-obj-2_P1003f0647-obj-2  [house]  answer key: different
+  current      original no  0.77   swapped no  0.81   SAME-crop check YES 0.72
+  plain        original no  0.71   swapped no  0.65   SAME-crop check YES 0.72
+  two_cameras  original no  0.77   swapped no  0.77   SAME-crop check YES 0.71
+  details      original no  0.88   swapped no  0.83   SAME-crop check YES 0.73
+
+P1001f0209-obj-3_P1003f0606-obj-2  [hedge]  answer key: different
+  current      original no  0.75   swapped no  0.76   SAME-crop check no  0.74
+  plain        original no  0.54   swapped YES 0.51   SAME-crop check no  0.50
+  two_cameras  original no  0.73   swapped no  0.69   SAME-crop check no  0.73
+  details      original no  0.83   swapped no  0.82   SAME-crop check no  0.77
+
+P1003f0623-obj-2_P1003f0647-obj-1  [hedge]  answer key: SAME
+  current      original no  0.75   swapped no  0.74   SAME-crop check no  0.74
+  plain        original YES 0.50   swapped YES 0.51   SAME-crop check YES 0.51
+  two_cameras  original no  0.70   swapped YES 0.72   SAME-crop check YES 0.71
+  details      original no  0.78   swapped no  0.78   SAME-crop check no  0.76
+
+P1003f0623-obj-5_P1003f0647-obj-3  [house]  answer key: SAME
+  current      original no  0.70   swapped YES 0.72   SAME-crop check no  0.74
+  plain        original YES 0.66   swapped YES 0.66   SAME-crop check YES 0.56
+  two_cameras  original no  0.71   swapped no  0.71   SAME-crop check no  0.73
+  details      original no  0.70   swapped no  0.69   SAME-crop check no  0.74
+
+Score per question (right answers on the 5 pairs with an answer key; 'yes' on the 5 SAME checks):
+  current      pairs 2/5   SAME checks 2/5
+  plain        pairs 4/5   SAME checks 4/5
+  two_cameras  pairs 3/5   SAME checks 2/5
+  details      pairs 3/5   SAME checks 2/5

@@ -90,6 +90,11 @@ def summary(msg: Message) -> str:
         return f'{p["question"]}  options={p["about_object_ids"]}'
     if msg.type == "clarification_answer":
         return f'picked={p["selected_object_id"]} ({p["confidence"]:.2f})'
+    if msg.type == "image_request":
+        return f'crops of {p["object_ids"]}'
+    if msg.type == "image_report":
+        sent = [i for i, jpeg in p["images"].items() if jpeg]
+        return f'{len(sent)} crop(s) sent ({sum(len(p["images"][i]) // 1024 for i in sent)} KB)'
     if msg.type == "route_instruction":
         return " -> ".join(f'{h["via_robot"]}:"{h["landmark_description"]}"' for h in p["hops"])
     if msg.type == "progress_update":

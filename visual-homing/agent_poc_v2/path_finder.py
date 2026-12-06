@@ -6,6 +6,7 @@ What it does for one homing request:
   2. Find which robots see the target
   3. Link robots that see the same landmark      (the landmark graph)
      - if a match is ambiguous, ask a clarifying question first
+     - PAIR_CHECK: ask the two robots for their crops and let Qwen judge "same object?"
   4. Pick the most trustworthy chain of links    (route_instruction)
   5. Follow progress; if a landmark is lost, remove that link and re-plan
 """
@@ -15,17 +16,21 @@ from collections import deque
 
 from sympy import ask
 
+import pair_check
 from comms import Agent
 from matching import key_words, object_similarity, similarity
 
 LINK_MIN = 0.25 
-SCENE_WEIGHTING = True   # False = the old behaviour (to reproduce the baseline)
+SCENE_WEIGHTING = False   # False = the old behaviour (to reproduce the baseline)
 MATCH_MIN = 0.3          # below this, two descriptions are not the same thing
 TARGET_MIN = 0.5         # how close a description must be to the target description
 AMBIGUITY_MARGIN = 0.1   # two candidates closer than this = ask a question
 ANSWER_MIN = 0.5
 CONTEXT_MATCHING = True  # False must reproduce the behaviour without spatial context exactly
 CONTEXT_K = 3            # how many nearest neighbours define an object's surroundings
+PAIR_CHECK = False       # two-image verification; False = exactly the behaviour without it
+PAIR_YES_MIN = 0.5       # Qwen's "yes, same object" must be at least this sure, or the link is dropped
+PAIR_SAVE_DIR = "pair_checks"   # joined pictures are saved here (one folder per task); None = don't save
 
 
 def same_kind(a, b):
@@ -105,6 +110,9 @@ class Task:
         self.target_hits = {}      # robot -> (object, confidence)
         self.questions = {}        # message_id -> what the question was about
         self.position = requester  # whose area the requesting robot is in now
+        self.unverified = []       # PAIR_CHECK: links waiting for the two-image check (same tuples as links)
+        self.images = {}           # PAIR_CHECK: (robot, object_id) -> JPEG bytes of the crop
+        self.waiting_images = set()   # PAIR_CHECK: robots we still expect an image_report from
 
 
 class PathFinderAgent(Agent):
@@ -150,7 +158,7 @@ class PathFinderAgent(Agent):
                 self.link_pair(task, x, y)
 
         if not task.questions:
-            self.plan_route(task)
+            self.finish_linking(task)
 
     def ask_about_target(self, task):
         """Every robot that saw something of the target's kind is asked whether it is the target."""
@@ -223,9 +231,9 @@ class PathFinderAgent(Agent):
                         self.think(f"Skipping {x} <-> {y}: \"{ox['label']}\" is too common "
                                 f"(x{u:.2f}, confidence {conf:.2f})")
                     continue
-                task.links.append((x, ox, y, oy, conf))
-                self.think(f"Link {x} <-> {y}: \"{ox['description']}\" = \"{oy['description']}\" "
-                           f"(confidence {conf:.2f}){context_note(f, shared)}")
+                self.add_link(task, (x, ox, y, oy, conf),
+                              f"Link {x} <-> {y}: \"{ox['description']}\" = \"{oy['description']}\" "
+                              f"(confidence {conf:.2f}){context_note(f, shared)}")
 
     def on_clarification_answer(self, msg):
         task = self.tasks[msg.task_id]
@@ -252,9 +260,9 @@ class PathFinderAgent(Agent):
                 conf = min(conf * f, 1.0)     # above 1 would give a negative cost in the route search
                 note = context_note(f, shared)
                 if conf >= LINK_MIN:
-                    task.links.append((q["asker"], q["obj"], q["other"], chosen, conf))
-                    self.think(f"{q['other']} says {picked}. Link {q['asker']} <-> {q['other']}: "
-                           f"\"{q['obj']['description']}\" (confidence {conf:.2f}){note}")
+                    self.add_link(task, (q["asker"], q["obj"], q["other"], chosen, conf),
+                                  f"{q['other']} says {picked}. Link {q['asker']} <-> {q['other']}: "
+                                  f"\"{q['obj']['description']}\" (confidence {conf:.2f}){note}")
                 elif CONTEXT_MATCHING:
                     self.think(f"{q['other']} picked one, but the \"{q['obj']['label']}\" link is too weak "
                            f"(common x{u:.2f}, confidence {conf:.2f}){note}. No link.")
@@ -265,7 +273,67 @@ class PathFinderAgent(Agent):
                 self.think(f"{q['other']} could not confirm any of them. No link.")
 
         if not task.questions:
+            self.finish_linking(task)
+
+    # 3b. Two-image verification (PAIR_CHECK) ----------------------------------------
+    def add_link(self, task, link, text):
+        """Accept a link, or with PAIR_CHECK on, keep it aside until Qwen has compared the two crops."""
+        if PAIR_CHECK:
+            task.unverified.append(link)
+            self.think(f"[to check by picture] {text}")
+        else:
+            task.links.append(link)
+            self.think(text)
+
+    def finish_linking(self, task):
+        """All questions answered. Without PAIR_CHECK (or nothing to check): plan the route.
+        With it: ask each robot for the crops of its objects in the waiting links."""
+        if not PAIR_CHECK or not task.unverified:
             self.plan_route(task)
+            return
+        wanted = {}
+        for x, ox, y, oy, _ in task.unverified:
+            wanted.setdefault(x, []).append(ox["object_id"])
+            wanted.setdefault(y, []).append(oy["object_id"])
+        self.think(f"{len(task.unverified)} link(s) to check by picture. "
+                   f"Asking {len(wanted)} robot(s) for their crops.")
+        task.waiting_images = set(wanted)
+        for robot, ids in sorted(wanted.items()):
+            self.send("image_request", robot, {"object_ids": sorted(set(ids))}, task_id=task.task_id)
+
+    def on_image_report(self, msg):
+        task = self.tasks[msg.task_id]
+        for object_id, jpeg in msg.payload["images"].items():
+            task.images[(msg.sender, object_id)] = jpeg
+        task.waiting_images.discard(msg.sender)
+        if task.waiting_images:
+            return
+        for link in task.unverified:
+            self.check_pair(task, link)
+        task.unverified = []
+        self.plan_route(task)
+
+    def check_pair(self, task, link):
+        """Qwen sees both crops side by side. "yes" (sure enough) keeps the link with its confidence
+        unchanged; anything else drops it."""
+        x, ox, y, oy, conf = link
+        jpeg_x = task.images.get((x, ox["object_id"]))
+        jpeg_y = task.images.get((y, oy["object_id"]))
+        if jpeg_x is None or jpeg_y is None:
+            task.links.append(link)
+            self.think(f"No picture for {ox['object_id']} or {oy['object_id']}: link {x} <-> {y} kept unchecked.")
+            return
+        save_as = None
+        if PAIR_SAVE_DIR:
+            save_as = f"{PAIR_SAVE_DIR}/{task.task_id}/{ox['object_id']}_{oy['object_id']}"
+        said_yes, p = pair_check.same_object(ox["label"], jpeg_x, jpeg_y, save_as=save_as)
+        answer = f"{'yes' if said_yes else 'no'} ({p:.2f})"
+        if said_yes and p >= PAIR_YES_MIN:
+            task.links.append(link)
+            self.think(f"Picture check {x} <-> {y}: same \"{ox['label']}\"? Qwen says {answer}. "
+                       f"Link kept (confidence {conf:.2f}).")
+        else:
+            self.think(f"Picture check {x} <-> {y}: same \"{ox['label']}\"? Qwen says {answer}. Link dropped.")
 
     # 4. Choose the chain -------------------------------------------------------------
     def neighbours(self, task):

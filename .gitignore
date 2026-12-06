@@ -20,3 +20,6 @@ trajectories_topdown.png
 
 # Qwen target-check pictures (re-made by verify_targets.py)
 verify_targets/
+
+# two-image check pictures (re-made by every run with PAIR_CHECK on)
+pair_checks*/

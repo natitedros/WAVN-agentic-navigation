@@ -1,0 +1,38 @@
+{
+ "summary": {
+  "cases": 1,
+  "link_precision": 0.0,
+  "link_recall": 0.0,
+  "route_success": "0/1",
+  "wrong_routes": "0/1",
+  "false_routes_on_negatives": "0/0"
+ },
+ "cases": [
+  {
+   "case_id": "case_019",
+   "kind": "positive",
+   "outcome": "missed (no route)",
+   "links_made": 1,
+   "links_true": 0,
+   "true_links_available": 3,
+   "true_links_found": 0,
+   "route_hops": [],
+   "links": [
+    {
+     "robots": [
+      "robot_P1001f0209",
+      "robot_P1001f0554"
+     ],
+     "objects": [
+      "P1001f0209-obj-1",
+      "P1001f0554-obj-3"
+     ],
+     "label": "house",
+     "confidence": 0.392,
+     "true": false,
+     "uid": null
+    }
+   ]
+  }
+ ]
+}

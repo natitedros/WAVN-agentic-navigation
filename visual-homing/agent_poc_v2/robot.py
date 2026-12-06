@@ -6,6 +6,8 @@ The two "model" parts are swappable:
   - FakeNavigator  stands in for ViNT
 Later, write RealPerceiver / RealNavigator with the same methods and nothing else changes.
 """
+import io
+
 from comms import Agent
 from matching import key_words
 
@@ -81,6 +83,20 @@ class RobotAgent(Agent):
         picked, text, conf = self.perceiver.answer(p["about_object_ids"], p["query"])
         self.send("clarification_answer", "path_finder",
                   {"selected_object_id": picked, "answer": text, "confidence": conf},
+                  task_id=msg.task_id, reply_to=msg.message_id)
+
+    def on_image_request(self, msg):
+        # The path finder wants to compare our crop with another robot's crop (two-image check).
+        # Crops are sent only when asked, as JPEG bytes; None if this perceiver has no pictures (fake one).
+        crops = getattr(self.perceiver, "crops", {})
+        images = {}
+        for object_id in msg.payload["object_ids"]:
+            images[object_id] = None
+            if object_id in crops:
+                buf = io.BytesIO()
+                crops[object_id].save(buf, format="JPEG")
+                images[object_id] = buf.getvalue()
+        self.send("image_report", "path_finder", {"images": images},
                   task_id=msg.task_id, reply_to=msg.message_id)
 
     # --- navigation: following a route --------------------------------------------

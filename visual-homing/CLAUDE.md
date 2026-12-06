@@ -25,11 +25,19 @@ questions (the "negotiation"). All models are pretrained; nothing is trained per
 ## Code (agent_poc_v2/)
 - comms.py: Message dataclass and MessageBus. Envelope: message_id, task_id, reply_to, type,
   sender, receiver, payload. Message types: homing_request, observation_request/report,
-  clarification_question/answer, route_instruction, progress_update, no_route_found.
-  (search_request is designed but not built.)
+  clarification_question/answer, image_request/report (two-image check), route_instruction,
+  progress_update, no_route_found. (search_request is designed but not built.)
 - robot.py: RobotAgent, FakePerceiver, FakeNavigator. FakePerceiver passes each scene object's
   "label" through (scenario.py objects have labels; same_kind needs them). No bbox, so spatial
-  context is neutral in run_demo.py.
+  context is neutral in run_demo.py. on_image_request sends perceiver.crops[object_id] as JPEG
+  bytes (None if the perceiver has no crops, e.g. FakePerceiver).
+- pair_check.py: side_by_side() joins two crops (both scaled to 320 px high, max 480 wide, 24 px
+  white gap); same_object() asks Qwen "Is the {label} in the left photo the very same {label} as the
+  one in the right photo ...? Answer yes or no." Returns (said_yes, confidence).
+  Found unreliable (see "Two-image check with Qwen" below).
+- try_pair_prompts.py <case> [picture folder]: re-asks the saved joined pictures with 4 wordings,
+  plus left/right swapped and SAME-crop sanity checks; answer key from run D's results.
+  split() cuts a joined picture back into its two crops at the white gap.
 - real_perceiver.py: RealPerceiver. Runs Grounding DINO one prompt at a time, keeping the
   higher-scoring box when two prompts box the same thing; crops each box with padding; asks
   "What color is the {label}?" and "What is the {label} made of?". short_answer() strips filler
@@ -62,6 +70,16 @@ questions (the "negotiation"). All models are pretrained; nothing is trained per
     "(context x1.17: shared column, statue)". False = exactly the previous behaviour and log text
     (checked byte-for-byte on 6 cases). task.links tuples are unchanged: (x, ox, y, oy, conf).
     Note: with K = 3 the third-nearest object is often far away and still counts.
+  - Two-image check (PAIR_CHECK, default False; PAIR_YES_MIN = 0.5; PAIR_SAVE_DIR = "pair_checks").
+    Links that pass LINK_MIN (in link_pair and on_clarification_answer, via add_link) go to
+    task.unverified instead of task.links. When all questions are answered, finish_linking sends one
+    image_request per robot for the crops it needs; when every image_report is in, check_pair asks
+    Qwen per link. "yes" with confidence >= PAIR_YES_MIN keeps the link with its confidence
+    UNCHANGED (a gate only, so the result is run D's links minus the rejected ones); anything else
+    drops it. A missing crop keeps the link unchecked. Joined pictures are saved as
+    pair_checks/<task>/<objA>_<objB>_YES0.83.jpg (git-ignored). False = byte-identical run_demo.py
+    output (checked). Not checked: candidates that never reached LINK_MIN, and a rejected best match
+    does not fall back to the second-best.
 - run_real.py: one scenario from scenario_real.py (PHOTO_FOLDER, ROBOT_PHOTOS, PROMPTS, TARGET,
   TARGET_LABEL). Sets MATCH_MIN = 1.0 (all fields must agree). The first robot listed is the
   requester. Prints the agent log, each robot's objects, and the final route.
@@ -69,8 +87,14 @@ questions (the "negotiation"). All models are pretrained; nothing is trained per
   describe() -> BLIP2_URL/describe with header x-token = BLIP2_TOKEN.
 
 ## Running the model servers
-- Grounding DINO (tiny, locally on the user's Ubuntu laptop, RTX 2060 6 GB):
-  `uvicorn model_server:app --host 127.0.0.1 --port 8000`
+- Grounding DINO (tiny, locally on the user's Ubuntu laptop, RTX 2060 6 GB). Run from visual-homing/
+  (where model_server.py is), in its own terminal, and leave it running:
+  ```bash
+  cd /run/media/natitedros/DATA/Projects/WAVN-agentic-navigation/WAVN-agentic-navigation/visual-homing
+  source .venv/bin/activate
+  uvicorn model_server:app --host 127.0.0.1 --port 8000
+  ```
+  Check it from another terminal: `python test_servers.py`. Stop it with Ctrl+C.
 - Qwen2.5-VL-3B on a Colab T4: qwen_server.ipynb (float16). It serves the same /describe endpoint
   as the old BLIP-2 server and prints the two lines to export:
   `export BLIP2_URL=...` (no trailing slash) and `export BLIP2_TOKEN=...`.
@@ -175,16 +199,51 @@ Files: results_nbhd_{baseline,scene,context,context_only}.json and bench_logs_nb
 - Context alone (D) is the best so far: 3/20 routes, 1/10 false routes. But 20 cases is small:
   1 vs 3 routes is 2 cases, and Qwen is not fully deterministic. Use N_POSITIVE = 50 to confirm.
 
+## Two-image check with Qwen (2026-12-05/06): does NOT work with joined crops
+Why we tried it: in run D, 10 of 11 wrong route hops were look-alike houses/hedges/fences/poles.
+Words ("white house made of wood") lose the details that tell them apart, so the path finder showed
+Qwen both crops (PAIR_CHECK) and asked "same object?". Settings = run D + PAIR_CHECK.
+1. case_019 benchmark run (results_nbhd_pair_check_case019.json, bench_logs_nbhd_pair_check_case019/,
+   pictures in pair_checks_case019/case_019/). Same 5 candidate links as run D (2 real, 3 wrong).
+   Qwen got 2/5 right: it DROPPED both real links (a hedge and a house in two almost pixel-identical
+   photos, frames P1003f0623/f0647) and KEPT a wrong house link (an open pavilion vs a two-storey
+   house). Result: missed (no route); run D had a wrong route.
+2. Question-wording test: try_pair_prompts.py case_019 pair_checks_case019 -> pair_prompts_case019.txt.
+   4 wordings x (original, left/right swapped, SAME-crop = left crop next to an exact copy of itself):
+   | Wording | Right on 5 pairs | "yes" on 5 SAME-crop checks |
+   |---|---|---|
+   | current (the pair_check.py question: "the very same ..., not just one that looks similar") | 2/5 | 2/5 |
+   | plain ("Do the left photo and the right photo show the same {label}?") | 4/5 | 4/5 |
+   | two_cameras ("two robots in different places ... the same {label}?") | 3/5 | 2/5 |
+   | details ("compare shape, colour, windows, roof ... do they match?") | 3/5 | 2/5 |
+   - Qwen often says "no" to an exact copy of the same crop: it is not really comparing the halves.
+   - Swapping left and right sometimes flips the answer (layout, not content, drives it).
+   - Confidences sit at 0.50-0.80 whether right or wrong; plain's "yes" on the true hedge was 0.50/0.51.
+   - plain's 4/5 is not trustworthy: random coin flips get >= 4/5 about 1 time in 5.
+Conclusion: Qwen2.5-VL-3B + one joined picture is not a reliable "same object?" judge; changing the
+wording will not fix it. The 30-case run was NOT done. PAIR_CHECK stays False by default; the message
+flow (image_request/report, gate in check_pair) is fine and can be reused with another judge.
+Untried alternative: send Qwen the two crops as two separate images (needs a qwen_server.ipynb change;
+still the same 3B model).
+
 ## Next steps (in order)
-1. Two-image verification (next session): when two robots report a matching object, the path
-   finder sends Qwen both crops and asks "Are these the same object?". Add it as an on/off switch
-   in path_finder.py (like CONTEXT_MATCHING) and compare against run D (context only).
-   This is the planned centre of the "negotiation" contribution, and it targets the main failure:
-   look-alike houses/hedges. Qwen's /describe takes one image: the server may need a 2-image
-   endpoint, or the two crops can be joined side by side into one image.
+1. DINOv2 image embeddings as the "same object?" judge (decided 2026-12-06, next session). Reuse
+   the PAIR_CHECK flow: replace the Qwen call in check_pair with cosine similarity of the two crops'
+   DINOv2 embeddings, kept as a gate with a threshold. Runs on the laptop (no Colab), the same answer
+   every time; an exact copy scores 1.0. Weights: a one-time Hugging Face download (~350 MB for base).
+   First test on the 5 case_019 pairs (crops can be cut back out of pair_checks_case019/ with
+   try_pair_prompts.split()): the 2 real pairs should score clearly above the 3 wrong ones. Then pick
+   the threshold on more pairs (not on these 5 alone), then run the 30 cases and compare with run D.
+   Risk: two different houses of the same style may also score high.
+   Side note: in run D, cases 005/006 count as "correct route" with 0 true links; the route-hop
+   judge (answer-key uid seen by the previous robot) and the link judge (world positions) can
+   disagree. Worth checking once.
+   After that: measure the synonym problem (real links lost only because Qwen's colour/material words
+   differ, "gray"/"grey" vs real lighting differences) before adding word embeddings or a synonym table.
+   Word embeddings were discussed and postponed: they make matching looser (more look-alike links),
+   and word2vec puts opposites like black/white close together.
 2. Confirm results on a bigger case set (N_POSITIVE = 50) once the feature list settles.
 3. Further improvements, one at a time:
-   - Image-embedding similarity (DINOv2 or CLIP) on the crops.
    - Whole-view overlap check (place recognition) before linking.
 4. Later: a RealNavigator with ViNT (weights vint.pth; 85x64 input, context 5; earlier tests:
    straight driving fine, turns untested), the search_request message, and a stronger "is this the target" check.

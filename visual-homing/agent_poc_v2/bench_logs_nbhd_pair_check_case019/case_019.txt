@@ -1,0 +1,36 @@
+  msg-001  robot_P1003f0606 -> path_finder homing_request         target="a car"
+                [path_finder] robot_P1003f0606 wants to reach "a car". Asking all 5 robots what they see.
+  msg-002  path_finder -> all         observation_request    
+  msg-003  robot_P1003f0606 -> path_finder observation_report     "green house made of thatched roof", "green hedge made of vines"
+  msg-004  robot_P1001f0209 -> path_finder observation_report     "blue house made of wood", "brown house made of wood", "green hedge made of vines"
+  msg-005  robot_P1003f0647 -> path_finder observation_report     "green hedge made of ivy", "brown house made of wood stone", "white house made of wood", "gray street lamp made of wood"
+  msg-006  robot_P1001f0554 -> path_finder observation_report     "green hedge made of hedges", "blue house made of brick", "blue house made of wood"
+  msg-007  robot_P1003f0623 -> path_finder observation_report     "white car made of plastic", "green hedge made of ivy", "white street lamp made of metal", "brown house made of thatched roof", "white house made of wood"
+                [path_finder] All reports in. Looking for the target and for shared landmarks.
+                [path_finder] robot_P1003f0623 saw 1 object(s) of the target's kind (car). Asking robot_P1003f0623 whether one of them is the target.
+                [path_finder] [to check by picture] Link robot_P1001f0209 <-> robot_P1001f0554: "blue house made of wood" = "blue house made of wood" (confidence 0.39) (context x1.50: shared hedge, house)
+                [path_finder] [to check by picture] Link robot_P1001f0209 <-> robot_P1003f0606: "green hedge made of vines" = "green hedge made of vines" (confidence 0.78) (context x1.50: shared house)
+                [path_finder] [to check by picture] Link robot_P1001f0209 <-> robot_P1003f0647: "brown house made of wood" = "brown house made of wood stone" (confidence 0.33) (context x1.17: shared hedge, house)
+                [path_finder] [to check by picture] Link robot_P1003f0623 <-> robot_P1003f0647: "green hedge made of ivy" = "green hedge made of ivy" (confidence 0.92) (context x1.50: shared house, lamp)
+                [path_finder] [to check by picture] Link robot_P1003f0623 <-> robot_P1003f0647: "white house made of wood" = "white house made of wood" (confidence 0.36) (context x1.50: shared hedge, house, lamp)
+  msg-008  path_finder -> robot_P1003f0623 clarification_question Is one of these "a car"?  options=['P1003f0623-obj-1']
+  msg-009  robot_P1003f0623 -> path_finder clarification_answer   picked=P1003f0623-obj-1 (0.81)
+                [path_finder] robot_P1003f0623 confirms P1003f0623-obj-1 is the target: "white car made of plastic" (confidence 0.59)
+                [path_finder] 5 link(s) to check by picture. Asking 5 robot(s) for their crops.
+  msg-010  path_finder -> robot_P1001f0209 image_request          crops of ['P1001f0209-obj-1', 'P1001f0209-obj-2', 'P1001f0209-obj-3']
+  msg-011  path_finder -> robot_P1001f0554 image_request          crops of ['P1001f0554-obj-3']
+  msg-012  path_finder -> robot_P1003f0606 image_request          crops of ['P1003f0606-obj-2']
+  msg-013  path_finder -> robot_P1003f0623 image_request          crops of ['P1003f0623-obj-2', 'P1003f0623-obj-5']
+  msg-014  path_finder -> robot_P1003f0647 image_request          crops of ['P1003f0647-obj-1', 'P1003f0647-obj-2', 'P1003f0647-obj-3']
+  msg-015  robot_P1001f0209 -> path_finder image_report           3 crop(s) sent (18 KB)
+  msg-016  robot_P1001f0554 -> path_finder image_report           1 crop(s) sent (6 KB)
+  msg-017  robot_P1003f0606 -> path_finder image_report           1 crop(s) sent (15 KB)
+  msg-018  robot_P1003f0623 -> path_finder image_report           2 crop(s) sent (17 KB)
+  msg-019  robot_P1003f0647 -> path_finder image_report           3 crop(s) sent (29 KB)
+                [path_finder] Picture check robot_P1001f0209 <-> robot_P1001f0554: same "house"? Qwen says yes (0.73). Link kept (confidence 0.39).
+                [path_finder] Picture check robot_P1001f0209 <-> robot_P1003f0606: same "hedge"? Qwen says no (0.75). Link dropped.
+                [path_finder] Picture check robot_P1001f0209 <-> robot_P1003f0647: same "house"? Qwen says no (0.78). Link dropped.
+                [path_finder] Picture check robot_P1003f0623 <-> robot_P1003f0647: same "hedge"? Qwen says no (0.75). Link dropped.
+                [path_finder] Picture check robot_P1003f0623 <-> robot_P1003f0647: same "house"? Qwen says no (0.71). Link dropped.
+                [path_finder] No chain of shared landmarks reaches the target.
+  msg-020  path_finder -> robot_P1003f0606 no_route_found         
