@@ -1,0 +1,77 @@
+{
+ "group": "now",
+ "kind": "positive",
+ "expected": "route",
+ "robots": {
+  "robot_P1003f1441": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001441_lcam_front.png",
+  "robot_P1003f1336": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001336_lcam_front.png",
+  "robot_P1001f1109": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/001109_lcam_front.png",
+  "robot_P1003f1351": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001351_lcam_front.png",
+  "robot_P1003f1385": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001385_lcam_front.png"
+ },
+ "frames": {
+  "robot_P1003f1441": "P1003f1441",
+  "robot_P1003f1336": "P1003f1336",
+  "robot_P1001f1109": "P1001f1109",
+  "robot_P1003f1351": "P1003f1351",
+  "robot_P1003f1385": "P1003f1385"
+ },
+ "requester": "robot_P1003f1441",
+ "target_uid": "obj-168",
+ "target_label": "car",
+ "target_description": "car",
+ "target_xyz": [
+  5.42,
+  -107.15,
+  0.2
+ ],
+ "true_chain": [
+  "robot_P1003f1441",
+  "robot_P1003f1385",
+  "robot_P1003f1351",
+  "robot_P1003f1336"
+ ],
+ "moves_needed": [],
+ "can_move_to": {
+  "robot_P1003f1441": {
+   "P1003f1437": 2.1,
+   "P1003f1469": 4.0,
+   "P1003f1432": 4.3,
+   "P1003f1473": 6.0,
+   "P1003f1427": 6.5
+  },
+  "robot_P1003f1336": {
+   "P1003f1331": 2.5,
+   "P1003f1341": 2.7,
+   "P1003f1326": 5.0,
+   "P1003f1346": 5.3,
+   "P1003f1321": 7.2,
+   "P1003f1351": 7.8
+  },
+  "robot_P1001f1109": {
+   "P1001f1098": 2.2,
+   "P1001f1121": 2.2,
+   "P1001f1134": 4.4,
+   "P1001f1086": 4.4,
+   "P1001f1150": 6.5,
+   "P1001f1073": 6.6
+  },
+  "robot_P1003f1351": {
+   "P1003f1356": 2.5,
+   "P1003f1346": 2.5,
+   "P1003f1360": 4.6,
+   "P1003f1341": 5.1,
+   "P1003f1365": 6.8,
+   "P1003f1336": 7.8
+  },
+  "robot_P1003f1385": {
+   "P1003f1380": 2.1,
+   "P1003f1391": 2.4,
+   "P1003f1375": 4.2,
+   "P1003f1397": 4.6,
+   "P1003f1370": 6.6,
+   "P1003f1403": 6.8
+  }
+ },
+ "case_id": "case_now_011"
+}

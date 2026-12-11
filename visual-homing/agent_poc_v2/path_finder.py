@@ -11,8 +11,10 @@ What it does for one homing request:
   5. Follow progress; if a landmark is lost, remove that link and re-plan
 """
 import heapq
+import itertools
 import math
 from collections import deque
+from io import BytesIO
 
 from sympy import ask
 
@@ -28,6 +30,7 @@ AMBIGUITY_MARGIN = 0.1   # two candidates closer than this = ask a question
 ANSWER_MIN = 0.5
 CONTEXT_MATCHING = True  # False must reproduce the behaviour without spatial context exactly
 CONTEXT_K = 3            # how many nearest neighbours define an object's surroundings
+PHOTO_LINKS = False      # True = link robots by matching their photos instead of their words
 PAIR_CHECK = False       # two-image verification; False = exactly the behaviour without it
 PAIR_YES_MIN = 0.5       # Qwen's "yes, same object" must be at least this sure, or the link is dropped
 PAIR_SAVE_DIR = "pair_checks"   # joined pictures are saved here (one folder per task); None = don't save
@@ -113,7 +116,8 @@ class Task:
         self.unverified = []       # PAIR_CHECK: links waiting for the two-image check (same tuples as links)
         self.images = {}           # PAIR_CHECK: (robot, object_id) -> JPEG bytes of the crop
         self.waiting_images = set()   # PAIR_CHECK: robots we still expect an image_report from
-
+        self.photos = {}              # robot -> its photo
+        self.waiting_photos = set()   # robots we still expect a photo from
 
 class PathFinderAgent(Agent):
     def __init__(self, robots):
@@ -152,10 +156,13 @@ class PathFinderAgent(Agent):
                         task.target_hits[robot] = (obj, score * obj["confidence"])
                         self.think(f"{robot} sees the target: \"{obj['description']}\" (match {score:.2f})")
 
-        names = sorted(task.reports)
-        for i, x in enumerate(names):
-            for y in names[i + 1:]:
-                self.link_pair(task, x, y)
+        if PHOTO_LINKS:
+            self.ask_for_photos(task)
+        else:
+            names = sorted(task.reports)
+            for i, x in enumerate(names):
+                for y in names[i + 1:]:
+                    self.link_pair(task, x, y)
 
         if not task.questions:
             self.finish_linking(task)
@@ -288,6 +295,8 @@ class PathFinderAgent(Agent):
     def finish_linking(self, task):
         """All questions answered. Without PAIR_CHECK (or nothing to check): plan the route.
         With it: ask each robot for the crops of its objects in the waiting links."""
+        if task.waiting_photos:
+            return
         if not PAIR_CHECK or not task.unverified:
             self.plan_route(task)
             return
@@ -335,6 +344,39 @@ class PathFinderAgent(Agent):
         else:
             self.think(f"Picture check {x} <-> {y}: same \"{ox['label']}\"? Qwen says {answer}. Link dropped.")
 
+    # 3c. Linking by photo (PHOTO_LINKS)
+    def ask_for_photos(self, task):
+        task.waiting_photos = set(task.reports)
+        self.think(f"Asking {len(task.reports)} robots for their photos.")
+        for robot in sorted(task.reports):
+            self.send("photo_request", robot, {}, task_id=task.task_id)
+
+    def on_photo_report(self, msg):
+        task = self.tasks[msg.task_id]
+        task.photos[msg.sender] = msg.payload["photo"]
+        task.waiting_photos.discard(msg.sender)
+        if task.waiting_photos:
+            return
+        names = sorted(task.photos)
+        for i, x in enumerate(names):
+            for y in names[i + 1:]:
+                self.link_by_photo(task, x, y)
+        if not task.questions:
+            self.finish_linking(task)
+
+    def link_by_photo(self, task, x, y):
+        import match_photos      # here, so LightGlue only loads when it is needed
+        points_x, points_y = match_photos.find_matches(BytesIO(task.photos[x]), BytesIO(task.photos[y]))
+        good = match_photos.count_good_points(points_x, points_y)
+        if good < match_photos.MIN_POINTS:
+            self.think(f"Photos {x} <-> {y}: {good} matching points. No link.")
+            return
+        conf = good / (good + 20)     # more matching points = more trust
+        view_x = {"object_id": f"{x}-view", "label": "view", "description": f"what {x} sees"}
+        view_y = {"object_id": f"{y}-view", "label": "view", "description": f"what {y} sees"}
+        task.links.append((x, view_x, y, view_y, conf))
+        self.think(f"Photos {x} <-> {y}: {good} matching points. Link (confidence {conf:.2f}).")
+        
     # 4. Choose the chain -------------------------------------------------------------
     def neighbours(self, task):
         graph = {r: [] for r in task.reports}
@@ -347,9 +389,10 @@ class PathFinderAgent(Agent):
         """Most trustworthy chain: maximise the product of all confidences on the path, including
         how well the last robot sees the target (Dijkstra on -log, with the target as a final node)."""
         graph = self.neighbours(task)
-        queue, seen = [(0.0, start, [])], set()
+        tie = itertools.count()            # breaks exact ties: hops hold dicts, which can't be compared
+        queue, seen = [(0.0, start, next(tie), [])], set()
         while queue:
-            cost, robot, hops = heapq.heappop(queue)
+            cost, robot, _, hops = heapq.heappop(queue)
             if robot == "TARGET":
                 return hops, cost          # the whole path, including how well the last robot sees the target
             if robot in seen:
@@ -358,10 +401,10 @@ class PathFinderAgent(Agent):
             if robot in task.target_hits:
                 obj, conf = task.target_hits[robot]
                 if conf > 0:
-                    heapq.heappush(queue, (cost - math.log(conf), "TARGET", hops + [(robot, obj, conf)]))
+                    heapq.heappush(queue, (cost - math.log(conf), "TARGET", next(tie), hops + [(robot, obj, conf)]))
             for nxt, conf, landmark in graph[robot]:
                 if nxt not in seen and conf > 0:
-                    heapq.heappush(queue, (cost - math.log(conf), nxt, hops + [(nxt, landmark, conf)]))
+                    heapq.heappush(queue, (cost - math.log(conf), nxt, next(tie), hops + [(nxt, landmark, conf)]))
         return None, None
 
     def fewest_hops(self, task, start):

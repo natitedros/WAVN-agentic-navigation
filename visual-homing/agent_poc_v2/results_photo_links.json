@@ -1,0 +1,8908 @@
+{
+ "summary": {
+  "cases": 30,
+  "links_made": 28,
+  "links_true": 28,
+  "link_precision": 1.0,
+  "link_recall": 0.549,
+  "route_success": "9/20",
+  "wrong_routes": "0/20",
+  "missed_routes": "11/20",
+  "false_routes_on_negatives": "0/10",
+  "kb_per_case": 277.5,
+  "kb_per_case_pictures": 274.3
+ },
+ "groups": {},
+ "cases": [
+  {
+   "case_id": "case_001",
+   "kind": "positive",
+   "group": null,
+   "outcome": "missed (no route)",
+   "links_made": 3,
+   "links_true": 3,
+   "linkable_pairs": 4,
+   "linkable_pairs_found": 3,
+   "route_hops": [],
+   "links": [
+    {
+     "robots": [
+      "robot_P1001f1270",
+      "robot_P1003f1274"
+     ],
+     "objects": [
+      "robot_P1001f1270-view",
+      "robot_P1003f1274-view"
+     ],
+     "label": "view",
+     "confidence": 0.796,
+     "true": true,
+     "view_overlap": 0.71
+    },
+    {
+     "robots": [
+      "robot_P1001f1344",
+      "robot_P1001f1353"
+     ],
+     "objects": [
+      "robot_P1001f1344-view",
+      "robot_P1001f1353-view"
+     ],
+     "label": "view",
+     "confidence": 0.868,
+     "true": true,
+     "view_overlap": 0.92
+    },
+    {
+     "robots": [
+      "robot_P1001f1344",
+      "robot_P1003f1274"
+     ],
+     "objects": [
+      "robot_P1001f1344-view",
+      "robot_P1003f1274-view"
+     ],
+     "label": "view",
+     "confidence": 0.778,
+     "true": true,
+     "view_overlap": 0.2
+    }
+   ],
+   "run": {
+    "data_sent": {
+     "total_kb": 320.0,
+     "pictures_kb": 316.7
+    },
+    "objects": {
+     "robot_P1001f1344": [
+      {
+       "object_id": "P1001f1344-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "wood"
+       },
+       "description": "brown house made of wood",
+       "confidence": 0.718,
+       "bbox": [
+        444,
+        0,
+        639,
+        345
+       ]
+      },
+      {
+       "object_id": "P1001f1344-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "bamboo"
+       },
+       "description": "green hedge made of bamboo",
+       "confidence": 0.62,
+       "bbox": [
+        0,
+        291,
+        96,
+        328
+       ]
+      },
+      {
+       "object_id": "P1001f1344-obj-3",
+       "label": "house",
+       "attributes": {
+        "color": "blue white",
+        "material": "wood"
+       },
+       "description": "blue white house made of wood",
+       "confidence": 0.532,
+       "bbox": [
+        0,
+        239,
+        85,
+        301
+       ]
+      },
+      {
+       "object_id": "P1001f1344-obj-4",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.495,
+       "bbox": [
+        118,
+        285,
+        217,
+        320
+       ]
+      }
+     ],
+     "robot_P1001f1270": [
+      {
+       "object_id": "P1001f1270-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.741,
+       "bbox": [
+        0,
+        261,
+        159,
+        326
+       ]
+      },
+      {
+       "object_id": "P1001f1270-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.709,
+       "bbox": [
+        384,
+        212,
+        639,
+        336
+       ]
+      },
+      {
+       "object_id": "P1001f1270-obj-3",
+       "label": "fence",
+       "attributes": {
+        "color": "blue",
+        "material": "plastic"
+       },
+       "description": "blue fence made of plastic",
+       "confidence": 0.544,
+       "bbox": [
+        354,
+        300,
+        639,
+        337
+       ]
+      }
+     ],
+     "robot_P1001f1353": [
+      {
+       "object_id": "P1001f1353-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "wood"
+       },
+       "description": "brown house made of wood",
+       "confidence": 0.684,
+       "bbox": [
+        388,
+        0,
+        639,
+        361
+       ]
+      },
+      {
+       "object_id": "P1001f1353-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "wood"
+       },
+       "description": "brown house made of wood",
+       "confidence": 0.651,
+       "bbox": [
+        259,
+        250,
+        412,
+        324
+       ]
+      }
+     ],
+     "robot_P1003f1274": [
+      {
+       "object_id": "P1003f1274-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.826,
+       "bbox": [
+        0,
+        232,
+        218,
+        331
+       ]
+      },
+      {
+       "object_id": "P1003f1274-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "wood"
+       },
+       "description": "brown house made of wood",
+       "confidence": 0.784,
+       "bbox": [
+        452,
+        260,
+        639,
+        329
+       ]
+      },
+      {
+       "object_id": "P1003f1274-obj-3",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "bamboo"
+       },
+       "description": "green hedge made of bamboo",
+       "confidence": 0.505,
+       "bbox": [
+        203,
+        294,
+        311,
+        333
+       ]
+      },
+      {
+       "object_id": "P1003f1274-obj-4",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "pine needles"
+       },
+       "description": "green hedge made of pine needles",
+       "confidence": 0.482,
+       "bbox": [
+        547,
+        259,
+        589,
+        335
+       ]
+      }
+     ],
+     "robot_P1003f0986": [
+      {
+       "object_id": "P1003f0986-obj-1",
+       "label": "car",
+       "attributes": {
+        "color": "black",
+        "material": "plastic"
+       },
+       "description": "black car made of plastic",
+       "confidence": 0.833,
+       "bbox": [
+        0,
+        189,
+        202,
+        430
+       ]
+      },
+      {
+       "object_id": "P1003f0986-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "gray",
+        "material": "wood"
+       },
+       "description": "gray house made of wood",
+       "confidence": 0.626,
+       "bbox": [
+        459,
+        194,
+        639,
+        329
+       ]
+      }
+     ]
+    },
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f1270",
+       "robot_P1003f1274"
+      ],
+      "objects": [
+       "robot_P1001f1270-view",
+       "robot_P1003f1274-view"
+      ],
+      "label": "view",
+      "confidence": 0.796
+     },
+     {
+      "robots": [
+       "robot_P1001f1344",
+       "robot_P1001f1353"
+      ],
+      "objects": [
+       "robot_P1001f1344-view",
+       "robot_P1001f1353-view"
+      ],
+      "label": "view",
+      "confidence": 0.868
+     },
+     {
+      "robots": [
+       "robot_P1001f1344",
+       "robot_P1003f1274"
+      ],
+      "objects": [
+       "robot_P1001f1344-view",
+       "robot_P1003f1274-view"
+      ],
+      "label": "view",
+      "confidence": 0.778
+     }
+    ],
+    "target_hits": {},
+    "route": null
+   }
+  },
+  {
+   "case_id": "case_002",
+   "kind": "positive",
+   "group": null,
+   "outcome": "missed (no route)",
+   "links_made": 1,
+   "links_true": 1,
+   "linkable_pairs": 3,
+   "linkable_pairs_found": 1,
+   "route_hops": [],
+   "links": [
+    {
+     "robots": [
+      "robot_P1003f1360",
+      "robot_P1003f1375"
+     ],
+     "objects": [
+      "robot_P1003f1360-view",
+      "robot_P1003f1375-view"
+     ],
+     "label": "view",
+     "confidence": 0.853,
+     "true": true,
+     "view_overlap": 0.88
+    }
+   ],
+   "run": {
+    "data_sent": {
+     "total_kb": 242.0,
+     "pictures_kb": 239.7
+    },
+    "objects": {
+     "robot_P1003f1360": [
+      {
+       "object_id": "P1003f1360-obj-1",
+       "label": "fence",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white fence made of wood",
+       "confidence": 0.871,
+       "bbox": [
+        0,
+        263,
+        260,
+        375
+       ]
+      },
+      {
+       "object_id": "P1003f1360-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "blue white",
+        "material": "wood metal"
+       },
+       "description": "blue white house made of wood metal",
+       "confidence": 0.777,
+       "bbox": [
+        196,
+        269,
+        311,
+        331
+       ]
+      },
+      {
+       "object_id": "P1003f1360-obj-3",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "bushes"
+       },
+       "description": "green hedge made of bushes",
+       "confidence": 0.749,
+       "bbox": [
+        303,
+        289,
+        562,
+        333
+       ]
+      },
+      {
+       "object_id": "P1003f1360-obj-4",
+       "label": "pole",
+       "attributes": {
+        "color": "black",
+        "material": "wood"
+       },
+       "description": "black pole made of wood",
+       "confidence": 0.512,
+       "bbox": [
+        576,
+        5,
+        640,
+        341
+       ]
+      }
+     ],
+     "robot_P1003f1375": [
+      {
+       "object_id": "P1003f1375-obj-1",
+       "label": "fence",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white fence made of wood",
+       "confidence": 0.908,
+       "bbox": [
+        1,
+        225,
+        263,
+        419
+       ]
+      },
+      {
+       "object_id": "P1003f1375-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.888,
+       "bbox": [
+        239,
+        254,
+        361,
+        330
+       ]
+      },
+      {
+       "object_id": "P1003f1375-obj-3",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "bushes"
+       },
+       "description": "green hedge made of bushes",
+       "confidence": 0.736,
+       "bbox": [
+        352,
+        274,
+        639,
+        332
+       ]
+      }
+     ],
+     "robot_P1001f1628": [
+      {
+       "object_id": "P1001f1628-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.776,
+       "bbox": [
+        232,
+        261,
+        417,
+        333
+       ]
+      },
+      {
+       "object_id": "P1001f1628-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "bamboo"
+       },
+       "description": "green hedge made of bamboo",
+       "confidence": 0.69,
+       "bbox": [
+        1,
+        281,
+        242,
+        333
+       ]
+      },
+      {
+       "object_id": "P1001f1628-obj-3",
+       "label": "car",
+       "attributes": {
+        "color": "blue",
+        "material": "plastic"
+       },
+       "description": "blue car made of plastic",
+       "confidence": 0.569,
+       "bbox": [
+        426,
+        294,
+        578,
+        343
+       ]
+      }
+     ]
+    },
+    "links": [
+     {
+      "robots": [
+       "robot_P1003f1360",
+       "robot_P1003f1375"
+      ],
+      "objects": [
+       "robot_P1003f1360-view",
+       "robot_P1003f1375-view"
+      ],
+      "label": "view",
+      "confidence": 0.853
+     }
+    ],
+    "target_hits": {
+     "robot_P1001f1628": {
+      "object": "P1001f1628-obj-3",
+      "confidence": 0.404
+     }
+    },
+    "route": null
+   }
+  },
+  {
+   "case_id": "case_003",
+   "kind": "positive",
+   "group": null,
+   "outcome": "missed (no route)",
+   "links_made": 4,
+   "links_true": 4,
+   "linkable_pairs": 4,
+   "linkable_pairs_found": 4,
+   "route_hops": [],
+   "links": [
+    {
+     "robots": [
+      "robot_P1001f1121",
+      "robot_P1003f1171"
+     ],
+     "objects": [
+      "robot_P1001f1121-view",
+      "robot_P1003f1171-view"
+     ],
+     "label": "view",
+     "confidence": 0.84,
+     "true": true,
+     "view_overlap": 0.6
+    },
+    {
+     "robots": [
+      "robot_P1001f1121",
+      "robot_P1003f1198"
+     ],
+     "objects": [
+      "robot_P1001f1121-view",
+      "robot_P1003f1198-view"
+     ],
+     "label": "view",
+     "confidence": 0.853,
+     "true": true,
+     "view_overlap": 0.87
+    },
+    {
+     "robots": [
+      "robot_P1003f1171",
+      "robot_P1003f1198"
+     ],
+     "objects": [
+      "robot_P1003f1171-view",
+      "robot_P1003f1198-view"
+     ],
+     "label": "view",
+     "confidence": 0.818,
+     "true": true,
+     "view_overlap": 0.82
+    },
+    {
+     "robots": [
+      "robot_P1003f1198",
+      "robot_P1003f1218"
+     ],
+     "objects": [
+      "robot_P1003f1198-view",
+      "robot_P1003f1218-view"
+     ],
+     "label": "view",
+     "confidence": 0.854,
+     "true": true,
+     "view_overlap": 0.85
+    }
+   ],
+   "run": {
+    "data_sent": {
+     "total_kb": 458.9,
+     "pictures_kb": 454.6
+    },
+    "objects": {
+     "robot_P1003f1171": [
+      {
+       "object_id": "P1003f1171-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "gray",
+        "material": "wood"
+       },
+       "description": "gray house made of wood",
+       "confidence": 0.764,
+       "bbox": [
+        490,
+        161,
+        639,
+        324
+       ]
+      },
+      {
+       "object_id": "P1003f1171-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "wood"
+       },
+       "description": "brown house made of wood",
+       "confidence": 0.613,
+       "bbox": [
+        0,
+        201,
+        167,
+        325
+       ]
+      },
+      {
+       "object_id": "P1003f1171-obj-3",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "bushes"
+       },
+       "description": "green hedge made of bushes",
+       "confidence": 0.59,
+       "bbox": [
+        437,
+        285,
+        544,
+        333
+       ]
+      },
+      {
+       "object_id": "P1003f1171-obj-4",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "plastic"
+       },
+       "description": "green hedge made of plastic",
+       "confidence": 0.5,
+       "bbox": [
+        0,
+        281,
+        134,
+        316
+       ]
+      }
+     ],
+     "robot_P1001f1121": [
+      {
+       "object_id": "P1001f1121-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "black",
+        "material": "wood"
+       },
+       "description": "black house made of wood",
+       "confidence": 0.86,
+       "bbox": [
+        454,
+        116,
+        639,
+        321
+       ]
+      },
+      {
+       "object_id": "P1001f1121-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.703,
+       "bbox": [
+        0,
+        199,
+        110,
+        326
+       ]
+      }
+     ],
+     "robot_P1003f1198": [
+      {
+       "object_id": "P1003f1198-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.742,
+       "bbox": [
+        0,
+        180,
+        111,
+        329
+       ]
+      },
+      {
+       "object_id": "P1003f1198-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "plastic"
+       },
+       "description": "green hedge made of plastic",
+       "confidence": 0.512,
+       "bbox": [
+        141,
+        295,
+        234,
+        328
+       ]
+      },
+      {
+       "object_id": "P1003f1198-obj-3",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.481,
+       "bbox": [
+        485,
+        132,
+        639,
+        333
+       ]
+      }
+     ],
+     "robot_P1003f1218": [
+      {
+       "object_id": "P1003f1218-obj-1",
+       "label": "car",
+       "attributes": {
+        "color": "blue",
+        "material": "plastic"
+       },
+       "description": "blue car made of plastic",
+       "confidence": 0.832,
+       "bbox": [
+        162,
+        298,
+        235,
+        336
+       ]
+      },
+      {
+       "object_id": "P1003f1218-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "vine"
+       },
+       "description": "green hedge made of vine",
+       "confidence": 0.725,
+       "bbox": [
+        0,
+        279,
+        184,
+        339
+       ]
+      },
+      {
+       "object_id": "P1003f1218-obj-3",
+       "label": "pole",
+       "attributes": {
+        "color": "blue",
+        "material": "metal"
+       },
+       "description": "blue pole made of metal",
+       "confidence": 0.566,
+       "bbox": [
+        364,
+        102,
+        406,
+        329
+       ]
+      },
+      {
+       "object_id": "P1003f1218-obj-4",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.526,
+       "bbox": [
+        554,
+        248,
+        639,
+        334
+       ]
+      },
+      {
+       "object_id": "P1003f1218-obj-5",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.494,
+       "bbox": [
+        401,
+        264,
+        504,
+        325
+       ]
+      },
+      {
+       "object_id": "P1003f1218-obj-6",
+       "label": "house",
+       "attributes": {
+        "color": "black",
+        "material": "wood"
+       },
+       "description": "black house made of wood",
+       "confidence": 0.473,
+       "bbox": [
+        465,
+        257,
+        571,
+        327
+       ]
+      }
+     ],
+     "robot_P1003f1370": [
+      {
+       "object_id": "P1003f1370-obj-1",
+       "label": "fence",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white fence made of wood",
+       "confidence": 0.901,
+       "bbox": [
+        0,
+        240,
+        275,
+        396
+       ]
+      },
+      {
+       "object_id": "P1003f1370-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.863,
+       "bbox": [
+        224,
+        261,
+        348,
+        333
+       ]
+      },
+      {
+       "object_id": "P1003f1370-obj-3",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "bushes"
+       },
+       "description": "green hedge made of bushes",
+       "confidence": 0.755,
+       "bbox": [
+        340,
+        283,
+        639,
+        334
+       ]
+      }
+     ],
+     "robot_P1001f0930": [
+      {
+       "object_id": "P1001f0930-obj-1",
+       "label": "road sign",
+       "attributes": {
+        "color": "blue",
+        "material": "metal"
+       },
+       "description": "blue road sign made of metal",
+       "confidence": 0.633,
+       "bbox": [
+        227,
+        263,
+        259,
+        295
+       ]
+      },
+      {
+       "object_id": "P1001f0930-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "gray",
+        "material": "wood"
+       },
+       "description": "gray house made of wood",
+       "confidence": 0.529,
+       "bbox": [
+        0,
+        239,
+        97,
+        314
+       ]
+      },
+      {
+       "object_id": "P1001f0930-obj-3",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "hawthorn"
+       },
+       "description": "green hedge made of hawthorn",
+       "confidence": 0.472,
+       "bbox": [
+        387,
+        75,
+        639,
+        442
+       ]
+      }
+     ]
+    },
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f1121",
+       "robot_P1003f1171"
+      ],
+      "objects": [
+       "robot_P1001f1121-view",
+       "robot_P1003f1171-view"
+      ],
+      "label": "view",
+      "confidence": 0.84
+     },
+     {
+      "robots": [
+       "robot_P1001f1121",
+       "robot_P1003f1198"
+      ],
+      "objects": [
+       "robot_P1001f1121-view",
+       "robot_P1003f1198-view"
+      ],
+      "label": "view",
+      "confidence": 0.853
+     },
+     {
+      "robots": [
+       "robot_P1003f1171",
+       "robot_P1003f1198"
+      ],
+      "objects": [
+       "robot_P1003f1171-view",
+       "robot_P1003f1198-view"
+      ],
+      "label": "view",
+      "confidence": 0.818
+     },
+     {
+      "robots": [
+       "robot_P1003f1198",
+       "robot_P1003f1218"
+      ],
+      "objects": [
+       "robot_P1003f1198-view",
+       "robot_P1003f1218-view"
+      ],
+      "label": "view",
+      "confidence": 0.854
+     }
+    ],
+    "target_hits": {},
+    "route": null
+   }
+  },
+  {
+   "case_id": "case_004",
+   "kind": "positive",
+   "group": null,
+   "outcome": "correct route",
+   "links_made": 1,
+   "links_true": 1,
+   "linkable_pairs": 1,
+   "linkable_pairs_found": 1,
+   "route_hops": [
+    {
+     "robot": "robot_P1001f1761",
+     "object": "robot_P1001f1761-view",
+     "label": "view",
+     "is_target": false,
+     "ok": true
+    },
+    {
+     "robot": "robot_P1001f1761",
+     "object": "P1001f1761-obj-4",
+     "label": "fence",
+     "is_target": true,
+     "ok": true
+    }
+   ],
+   "links": [
+    {
+     "robots": [
+      "robot_P1001f1736",
+      "robot_P1001f1761"
+     ],
+     "objects": [
+      "robot_P1001f1736-view",
+      "robot_P1001f1761-view"
+     ],
+     "label": "view",
+     "confidence": 0.87,
+     "true": true,
+     "view_overlap": 0.89
+    }
+   ],
+   "run": {
+    "data_sent": {
+     "total_kb": 260.4,
+     "pictures_kb": 257.3
+    },
+    "objects": {
+     "robot_P1001f1736": [
+      {
+       "object_id": "P1001f1736-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "wood"
+       },
+       "description": "brown house made of wood",
+       "confidence": 0.772,
+       "bbox": [
+        548,
+        74,
+        639,
+        342
+       ]
+      },
+      {
+       "object_id": "P1001f1736-obj-2",
+       "label": "street lamp",
+       "attributes": {
+        "color": "black",
+        "material": "wood"
+       },
+       "description": "black street lamp made of wood",
+       "confidence": 0.509,
+       "bbox": [
+        279,
+        56,
+        330,
+        329
+       ]
+      },
+      {
+       "object_id": "P1001f1736-obj-3",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "plants"
+       },
+       "description": "green hedge made of plants",
+       "confidence": 0.47,
+       "bbox": [
+        503,
+        294,
+        567,
+        327
+       ]
+      }
+     ],
+     "robot_P1003f1403": [
+      {
+       "object_id": "P1003f1403-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "wood"
+       },
+       "description": "brown house made of wood",
+       "confidence": 0.85,
+       "bbox": [
+        132,
+        207,
+        391,
+        328
+       ]
+      },
+      {
+       "object_id": "P1003f1403-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "hedges"
+       },
+       "description": "green hedge made of hedges",
+       "confidence": 0.72,
+       "bbox": [
+        388,
+        222,
+        639,
+        334
+       ]
+      },
+      {
+       "object_id": "P1003f1403-obj-3",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "fluorescent material"
+       },
+       "description": "green hedge made of fluorescent material",
+       "confidence": 0.518,
+       "bbox": [
+        4,
+        263,
+        138,
+        326
+       ]
+      }
+     ],
+     "robot_P1001f1761": [
+      {
+       "object_id": "P1001f1761-obj-1",
+       "label": "car",
+       "attributes": {
+        "color": "blue",
+        "material": "metal"
+       },
+       "description": "blue car made of metal",
+       "confidence": 0.801,
+       "bbox": [
+        225,
+        294,
+        288,
+        343
+       ]
+      },
+      {
+       "object_id": "P1001f1761-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.566,
+       "bbox": [
+        497,
+        261,
+        624,
+        329
+       ]
+      },
+      {
+       "object_id": "P1001f1761-obj-3",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.547,
+       "bbox": [
+        386,
+        273,
+        490,
+        329
+       ]
+      },
+      {
+       "object_id": "P1001f1761-obj-4",
+       "label": "fence",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue fence made of wood",
+       "confidence": 0.521,
+       "bbox": [
+        351,
+        289,
+        434,
+        355
+       ]
+      },
+      {
+       "object_id": "P1001f1761-obj-5",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "plastic"
+       },
+       "description": "green hedge made of plastic",
+       "confidence": 0.491,
+       "bbox": [
+        556,
+        289,
+        639,
+        331
+       ]
+      }
+     ]
+    },
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f1736",
+       "robot_P1001f1761"
+      ],
+      "objects": [
+       "robot_P1001f1736-view",
+       "robot_P1001f1761-view"
+      ],
+      "label": "view",
+      "confidence": 0.87
+     }
+    ],
+    "target_hits": {
+     "robot_P1001f1761": {
+      "object": "P1001f1761-obj-4",
+      "confidence": 0.443
+     }
+    },
+    "route": [
+     {
+      "robot": "robot_P1001f1761",
+      "object": "robot_P1001f1761-view",
+      "label": "view",
+      "is_target": false
+     },
+     {
+      "robot": "robot_P1001f1761",
+      "object": "P1001f1761-obj-4",
+      "label": "fence",
+      "is_target": true
+     }
+    ]
+   }
+  },
+  {
+   "case_id": "case_005",
+   "kind": "positive",
+   "group": null,
+   "outcome": "correct route",
+   "links_made": 1,
+   "links_true": 1,
+   "linkable_pairs": 1,
+   "linkable_pairs_found": 1,
+   "route_hops": [
+    {
+     "robot": "robot_P1001f0214",
+     "object": "robot_P1001f0214-view",
+     "label": "view",
+     "is_target": false,
+     "ok": true
+    },
+    {
+     "robot": "robot_P1001f0214",
+     "object": "P1001f0214-obj-4",
+     "label": "fence",
+     "is_target": true,
+     "ok": true
+    }
+   ],
+   "links": [
+    {
+     "robots": [
+      "robot_P1001f0194",
+      "robot_P1001f0214"
+     ],
+     "objects": [
+      "robot_P1001f0194-view",
+      "robot_P1001f0214-view"
+     ],
+     "label": "view",
+     "confidence": 0.855,
+     "true": true,
+     "view_overlap": 0.93
+    }
+   ],
+   "run": {
+    "data_sent": {
+     "total_kb": 203.2,
+     "pictures_kb": 200.3
+    },
+    "objects": {
+     "robot_P1001f0194": [
+      {
+       "object_id": "P1001f0194-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "wood"
+       },
+       "description": "brown house made of wood",
+       "confidence": 0.727,
+       "bbox": [
+        406,
+        248,
+        531,
+        318
+       ]
+      },
+      {
+       "object_id": "P1001f0194-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "lawn"
+       },
+       "description": "green hedge made of lawn",
+       "confidence": 0.611,
+       "bbox": [
+        462,
+        277,
+        639,
+        324
+       ]
+      },
+      {
+       "object_id": "P1001f0194-obj-3",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.488,
+       "bbox": [
+        120,
+        221,
+        280,
+        314
+       ]
+      },
+      {
+       "object_id": "P1001f0194-obj-4",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.462,
+       "bbox": [
+        0,
+        223,
+        128,
+        311
+       ]
+      }
+     ],
+     "robot_P1001f0214": [
+      {
+       "object_id": "P1001f0214-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "wood"
+       },
+       "description": "brown house made of wood",
+       "confidence": 0.79,
+       "bbox": [
+        0,
+        171,
+        242,
+        319
+       ]
+      },
+      {
+       "object_id": "P1001f0214-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "bushes"
+       },
+       "description": "green hedge made of bushes",
+       "confidence": 0.57,
+       "bbox": [
+        485,
+        278,
+        639,
+        330
+       ]
+      },
+      {
+       "object_id": "P1001f0214-obj-3",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "brick"
+       },
+       "description": "brown house made of brick",
+       "confidence": 0.531,
+       "bbox": [
+        406,
+        238,
+        552,
+        324
+       ]
+      },
+      {
+       "object_id": "P1001f0214-obj-4",
+       "label": "fence",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white fence made of wood",
+       "confidence": 0.52,
+       "bbox": [
+        310,
+        306,
+        429,
+        338
+       ]
+      }
+     ],
+     "robot_P1003f1415": [
+      {
+       "object_id": "P1003f1415-obj-1",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "bushes"
+       },
+       "description": "green hedge made of bushes",
+       "confidence": 0.836,
+       "bbox": [
+        414,
+        170,
+        639,
+        350
+       ]
+      },
+      {
+       "object_id": "P1003f1415-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.605,
+       "bbox": [
+        3,
+        181,
+        394,
+        340
+       ]
+      }
+     ]
+    },
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f0194",
+       "robot_P1001f0214"
+      ],
+      "objects": [
+       "robot_P1001f0194-view",
+       "robot_P1001f0214-view"
+      ],
+      "label": "view",
+      "confidence": 0.855
+     }
+    ],
+    "target_hits": {
+     "robot_P1001f0214": {
+      "object": "P1001f0214-obj-4",
+      "confidence": 0.426
+     }
+    },
+    "route": [
+     {
+      "robot": "robot_P1001f0214",
+      "object": "robot_P1001f0214-view",
+      "label": "view",
+      "is_target": false
+     },
+     {
+      "robot": "robot_P1001f0214",
+      "object": "P1001f0214-obj-4",
+      "label": "fence",
+      "is_target": true
+     }
+    ]
+   }
+  },
+  {
+   "case_id": "case_006",
+   "kind": "positive",
+   "group": null,
+   "outcome": "missed (no route)",
+   "links_made": 1,
+   "links_true": 1,
+   "linkable_pairs": 3,
+   "linkable_pairs_found": 1,
+   "route_hops": [],
+   "links": [
+    {
+     "robots": [
+      "robot_P1001f1852",
+      "robot_P1001f1863"
+     ],
+     "objects": [
+      "robot_P1001f1852-view",
+      "robot_P1001f1863-view"
+     ],
+     "label": "view",
+     "confidence": 0.913,
+     "true": true,
+     "view_overlap": 0.91
+    }
+   ],
+   "run": {
+    "data_sent": {
+     "total_kb": 273.7,
+     "pictures_kb": 270.3
+    },
+    "objects": {
+     "robot_P1001f2372": [
+      {
+       "object_id": "P1001f2372-obj-1",
+       "label": "car",
+       "attributes": {
+        "color": "red",
+        "material": "metal"
+       },
+       "description": "red car made of metal",
+       "confidence": 0.853,
+       "bbox": [
+        0,
+        169,
+        202,
+        379
+       ]
+      },
+      {
+       "object_id": "P1001f2372-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "bushes"
+       },
+       "description": "green hedge made of bushes",
+       "confidence": 0.635,
+       "bbox": [
+        404,
+        289,
+        596,
+        327
+       ]
+      },
+      {
+       "object_id": "P1001f2372-obj-3",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.543,
+       "bbox": [
+        538,
+        226,
+        616,
+        277
+       ]
+      },
+      {
+       "object_id": "P1001f2372-obj-4",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.504,
+       "bbox": [
+        248,
+        252,
+        365,
+        324
+       ]
+      }
+     ],
+     "robot_P1003f0782": [
+      {
+       "object_id": "P1003f0782-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.866,
+       "bbox": [
+        436,
+        258,
+        640,
+        328
+       ]
+      },
+      {
+       "object_id": "P1003f0782-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "ivy"
+       },
+       "description": "green hedge made of ivy",
+       "confidence": 0.775,
+       "bbox": [
+        0,
+        59,
+        306,
+        475
+       ]
+      }
+     ],
+     "robot_P1001f1852": [
+      {
+       "object_id": "P1001f1852-obj-1",
+       "label": "fence",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue fence made of wood",
+       "confidence": 0.738,
+       "bbox": [
+        333,
+        301,
+        639,
+        335
+       ]
+      },
+      {
+       "object_id": "P1001f1852-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.707,
+       "bbox": [
+        335,
+        227,
+        636,
+        333
+       ]
+      },
+      {
+       "object_id": "P1001f1852-obj-3",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.525,
+       "bbox": [
+        151,
+        274,
+        226,
+        312
+       ]
+      },
+      {
+       "object_id": "P1001f1852-obj-4",
+       "label": "street lamp",
+       "attributes": {
+        "color": "black",
+        "material": "metal"
+       },
+       "description": "black street lamp made of metal",
+       "confidence": 0.472,
+       "bbox": [
+        269,
+        99,
+        311,
+        333
+       ]
+      },
+      {
+       "object_id": "P1001f1852-obj-5",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "bamboo"
+       },
+       "description": "green hedge made of bamboo",
+       "confidence": 0.464,
+       "bbox": [
+        0,
+        288,
+        42,
+        333
+       ]
+      }
+     ],
+     "robot_P1001f1863": [
+      {
+       "object_id": "P1001f1863-obj-1",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "plastic"
+       },
+       "description": "green hedge made of plastic",
+       "confidence": 0.661,
+       "bbox": [
+        0,
+        397,
+        640,
+        639
+       ]
+      },
+      {
+       "object_id": "P1001f1863-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.605,
+       "bbox": [
+        349,
+        210,
+        639,
+        331
+       ]
+      },
+      {
+       "object_id": "P1001f1863-obj-3",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.539,
+       "bbox": [
+        157,
+        271,
+        231,
+        309
+       ]
+      },
+      {
+       "object_id": "P1001f1863-obj-4",
+       "label": "pole",
+       "attributes": {
+        "color": "black",
+        "material": "wood"
+       },
+       "description": "black pole made of wood",
+       "confidence": 0.463,
+       "bbox": [
+        268,
+        61,
+        318,
+        330
+       ]
+      },
+      {
+       "object_id": "P1001f1863-obj-5",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.452,
+       "bbox": [
+        15,
+        262,
+        151,
+        328
+       ]
+      }
+     ]
+    },
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f1852",
+       "robot_P1001f1863"
+      ],
+      "objects": [
+       "robot_P1001f1852-view",
+       "robot_P1001f1863-view"
+      ],
+      "label": "view",
+      "confidence": 0.913
+     }
+    ],
+    "target_hits": {
+     "robot_P1001f1852": {
+      "object": "P1001f1852-obj-1",
+      "confidence": 0.48
+     }
+    },
+    "route": null
+   }
+  },
+  {
+   "case_id": "case_007",
+   "kind": "positive",
+   "group": null,
+   "outcome": "missed (no route)",
+   "links_made": 0,
+   "links_true": 0,
+   "linkable_pairs": 4,
+   "linkable_pairs_found": 0,
+   "route_hops": [],
+   "links": [],
+   "run": {
+    "data_sent": {
+     "total_kb": 304.4,
+     "pictures_kb": 301.0
+    },
+    "objects": {
+     "robot_P1003f0897": [
+      {
+       "object_id": "P1003f0897-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "black",
+        "material": "wood"
+       },
+       "description": "black house made of wood",
+       "confidence": 0.656,
+       "bbox": [
+        0,
+        203,
+        113,
+        305
+       ]
+      },
+      {
+       "object_id": "P1003f0897-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "bushes"
+       },
+       "description": "green hedge made of bushes",
+       "confidence": 0.614,
+       "bbox": [
+        2,
+        293,
+        197,
+        338
+       ]
+      },
+      {
+       "object_id": "P1003f0897-obj-3",
+       "label": "car",
+       "attributes": {
+        "color": "black",
+        "material": "metal"
+       },
+       "description": "black car made of metal",
+       "confidence": 0.456,
+       "bbox": [
+        485,
+        244,
+        640,
+        351
+       ]
+      }
+     ],
+     "robot_P1001f0838": [
+      {
+       "object_id": "P1001f0838-obj-1",
+       "label": "car",
+       "attributes": {
+        "color": "blue",
+        "material": "plastic"
+       },
+       "description": "blue car made of plastic",
+       "confidence": 0.712,
+       "bbox": [
+        85,
+        300,
+        166,
+        336
+       ]
+      },
+      {
+       "object_id": "P1001f0838-obj-2",
+       "label": "car",
+       "attributes": {
+        "color": "blue",
+        "material": "metal"
+       },
+       "description": "blue car made of metal",
+       "confidence": 0.597,
+       "bbox": [
+        322,
+        300,
+        375,
+        334
+       ]
+      },
+      {
+       "object_id": "P1001f0838-obj-3",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "hedges"
+       },
+       "description": "green hedge made of hedges",
+       "confidence": 0.595,
+       "bbox": [
+        371,
+        148,
+        639,
+        447
+       ]
+      },
+      {
+       "object_id": "P1001f0838-obj-4",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.578,
+       "bbox": [
+        207,
+        284,
+        247,
+        316
+       ]
+      },
+      {
+       "object_id": "P1001f0838-obj-5",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "grass"
+       },
+       "description": "green hedge made of grass",
+       "confidence": 0.518,
+       "bbox": [
+        1,
+        338,
+        359,
+        638
+       ]
+      },
+      {
+       "object_id": "P1001f0838-obj-6",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "stone"
+       },
+       "description": "white house made of stone",
+       "confidence": 0.47,
+       "bbox": [
+        0,
+        216,
+        46,
+        305
+       ]
+      }
+     ],
+     "robot_P1003f1019": [
+      {
+       "object_id": "P1003f1019-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.748,
+       "bbox": [
+        61,
+        266,
+        168,
+        320
+       ]
+      },
+      {
+       "object_id": "P1003f1019-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "bushes"
+       },
+       "description": "green hedge made of bushes",
+       "confidence": 0.508,
+       "bbox": [
+        383,
+        258,
+        639,
+        342
+       ]
+      }
+     ],
+     "robot_P1003f0864": [
+      {
+       "object_id": "P1003f0864-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "gray",
+        "material": "brick"
+       },
+       "description": "gray house made of brick",
+       "confidence": 0.808,
+       "bbox": [
+        349,
+        150,
+        640,
+        325
+       ]
+      },
+      {
+       "object_id": "P1003f0864-obj-2",
+       "label": "car",
+       "attributes": {
+        "color": "blue",
+        "material": "plastic"
+       },
+       "description": "blue car made of plastic",
+       "confidence": 0.632,
+       "bbox": [
+        309,
+        290,
+        389,
+        326
+       ]
+      },
+      {
+       "object_id": "P1003f0864-obj-3",
+       "label": "car",
+       "attributes": {
+        "color": "blue",
+        "material": "plastic"
+       },
+       "description": "blue car made of plastic",
+       "confidence": 0.603,
+       "bbox": [
+        0,
+        284,
+        85,
+        330
+       ]
+      },
+      {
+       "object_id": "P1003f0864-obj-4",
+       "label": "pole",
+       "attributes": {
+        "color": "gray",
+        "material": "wood"
+       },
+       "description": "gray pole made of wood",
+       "confidence": 0.513,
+       "bbox": [
+        75,
+        0,
+        118,
+        378
+       ]
+      },
+      {
+       "object_id": "P1003f0864-obj-5",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "bamboo"
+       },
+       "description": "green hedge made of bamboo",
+       "confidence": 0.479,
+       "bbox": [
+        387,
+        276,
+        577,
+        328
+       ]
+      }
+     ]
+    },
+    "links": [],
+    "target_hits": {
+     "robot_P1003f0864": {
+      "object": "P1003f0864-obj-4",
+      "confidence": 0.298
+     }
+    },
+    "route": null
+   }
+  },
+  {
+   "case_id": "case_008",
+   "kind": "positive",
+   "group": null,
+   "outcome": "correct route",
+   "links_made": 1,
+   "links_true": 1,
+   "linkable_pairs": 1,
+   "linkable_pairs_found": 1,
+   "route_hops": [
+    {
+     "robot": "robot_P1001f1175",
+     "object": "robot_P1001f1175-view",
+     "label": "view",
+     "is_target": false,
+     "ok": true
+    },
+    {
+     "robot": "robot_P1001f1175",
+     "object": "P1001f1175-obj-3",
+     "label": "pole",
+     "is_target": true,
+     "ok": true
+    }
+   ],
+   "links": [
+    {
+     "robots": [
+      "robot_P1001f1175",
+      "robot_P1003f1193"
+     ],
+     "objects": [
+      "robot_P1001f1175-view",
+      "robot_P1003f1193-view"
+     ],
+     "label": "view",
+     "confidence": 0.839,
+     "true": true,
+     "view_overlap": 0.42
+    }
+   ],
+   "run": {
+    "data_sent": {
+     "total_kb": 215.4,
+     "pictures_kb": 211.9
+    },
+    "objects": {
+     "robot_P1003f1193": [
+      {
+       "object_id": "P1003f1193-obj-1",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "bamboo"
+       },
+       "description": "green hedge made of bamboo",
+       "confidence": 0.832,
+       "bbox": [
+        553,
+        246,
+        639,
+        345
+       ]
+      },
+      {
+       "object_id": "P1003f1193-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.564,
+       "bbox": [
+        0,
+        179,
+        125,
+        330
+       ]
+      }
+     ],
+     "robot_P1001f1414": [
+      {
+       "object_id": "P1001f1414-obj-1",
+       "label": "road sign",
+       "attributes": {
+        "color": "blue",
+        "material": "metal"
+       },
+       "description": "blue road sign made of metal",
+       "confidence": 0.59,
+       "bbox": [
+        62,
+        208,
+        111,
+        276
+       ]
+      },
+      {
+       "object_id": "P1001f1414-obj-2",
+       "label": "chimney",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue chimney made of wood",
+       "confidence": 0.53,
+       "bbox": [
+        293,
+        0,
+        639,
+        358
+       ]
+      },
+      {
+       "object_id": "P1001f1414-obj-3",
+       "label": "car",
+       "attributes": {
+        "color": "black",
+        "material": "metal"
+       },
+       "description": "black car made of metal",
+       "confidence": 0.523,
+       "bbox": [
+        435,
+        282,
+        532,
+        361
+       ]
+      },
+      {
+       "object_id": "P1001f1414-obj-4",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.451,
+       "bbox": [
+        1,
+        0,
+        638,
+        362
+       ]
+      }
+     ],
+     "robot_P1001f0269": [
+      {
+       "object_id": "P1001f0269-obj-1",
+       "label": "car",
+       "attributes": {
+        "color": "white",
+        "material": "plastic"
+       },
+       "description": "white car made of plastic",
+       "confidence": 0.86,
+       "bbox": [
+        344,
+        281,
+        461,
+        344
+       ]
+      },
+      {
+       "object_id": "P1001f0269-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "wood"
+       },
+       "description": "brown house made of wood",
+       "confidence": 0.777,
+       "bbox": [
+        0,
+        72,
+        262,
+        422
+       ]
+      },
+      {
+       "object_id": "P1001f0269-obj-3",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "vines"
+       },
+       "description": "green hedge made of vines",
+       "confidence": 0.513,
+       "bbox": [
+        441,
+        273,
+        574,
+        329
+       ]
+      },
+      {
+       "object_id": "P1001f0269-obj-4",
+       "label": "fence",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue fence made of wood",
+       "confidence": 0.469,
+       "bbox": [
+        0,
+        229,
+        297,
+        423
+       ]
+      }
+     ],
+     "robot_P1001f1175": [
+      {
+       "object_id": "P1001f1175-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.639,
+       "bbox": [
+        334,
+        275,
+        422,
+        329
+       ]
+      },
+      {
+       "object_id": "P1001f1175-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "hedges"
+       },
+       "description": "green hedge made of hedges",
+       "confidence": 0.557,
+       "bbox": [
+        403,
+        205,
+        639,
+        399
+       ]
+      },
+      {
+       "object_id": "P1001f1175-obj-3",
+       "label": "pole",
+       "attributes": {
+        "color": "brown",
+        "material": "wood"
+       },
+       "description": "brown pole made of wood",
+       "confidence": 0.522,
+       "bbox": [
+        520,
+        0,
+        586,
+        411
+       ]
+      }
+     ]
+    },
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f1175",
+       "robot_P1003f1193"
+      ],
+      "objects": [
+       "robot_P1001f1175-view",
+       "robot_P1003f1193-view"
+      ],
+      "label": "view",
+      "confidence": 0.839
+     }
+    ],
+    "target_hits": {
+     "robot_P1001f1175": {
+      "object": "P1001f1175-obj-3",
+      "confidence": 0.444
+     }
+    },
+    "route": [
+     {
+      "robot": "robot_P1001f1175",
+      "object": "robot_P1001f1175-view",
+      "label": "view",
+      "is_target": false
+     },
+     {
+      "robot": "robot_P1001f1175",
+      "object": "P1001f1175-obj-3",
+      "label": "pole",
+      "is_target": true
+     }
+    ]
+   }
+  },
+  {
+   "case_id": "case_009",
+   "kind": "positive",
+   "group": null,
+   "outcome": "correct route",
+   "links_made": 2,
+   "links_true": 2,
+   "linkable_pairs": 3,
+   "linkable_pairs_found": 2,
+   "route_hops": [
+    {
+     "robot": "robot_P1001f2657",
+     "object": "robot_P1001f2657-view",
+     "label": "view",
+     "is_target": false,
+     "ok": true
+    },
+    {
+     "robot": "robot_P1001f2645",
+     "object": "robot_P1001f2645-view",
+     "label": "view",
+     "is_target": false,
+     "ok": true
+    },
+    {
+     "robot": "robot_P1001f2645",
+     "object": "P1001f2645-obj-2",
+     "label": "pole",
+     "is_target": true,
+     "ok": true
+    }
+   ],
+   "links": [
+    {
+     "robots": [
+      "robot_P1001f2645",
+      "robot_P1001f2657"
+     ],
+     "objects": [
+      "robot_P1001f2645-view",
+      "robot_P1001f2657-view"
+     ],
+     "label": "view",
+     "confidence": 0.802,
+     "true": true,
+     "view_overlap": 0.7
+    },
+    {
+     "robots": [
+      "robot_P1001f2657",
+      "robot_P1001f2663"
+     ],
+     "objects": [
+      "robot_P1001f2657-view",
+      "robot_P1001f2663-view"
+     ],
+     "label": "view",
+     "confidence": 0.854,
+     "true": true,
+     "view_overlap": 0.95
+    }
+   ],
+   "run": {
+    "data_sent": {
+     "total_kb": 250.9,
+     "pictures_kb": 247.3
+    },
+    "objects": {
+     "robot_P1001f2663": [
+      {
+       "object_id": "P1001f2663-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "wood"
+       },
+       "description": "brown house made of wood",
+       "confidence": 0.797,
+       "bbox": [
+        179,
+        0,
+        639,
+        356
+       ]
+      },
+      {
+       "object_id": "P1001f2663-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.598,
+       "bbox": [
+        0,
+        189,
+        227,
+        331
+       ]
+      }
+     ],
+     "robot_P1001f2645": [
+      {
+       "object_id": "P1001f2645-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.767,
+       "bbox": [
+        292,
+        0,
+        639,
+        416
+       ]
+      },
+      {
+       "object_id": "P1001f2645-obj-2",
+       "label": "pole",
+       "attributes": {
+        "color": "blue",
+        "material": "metal"
+       },
+       "description": "blue pole made of metal",
+       "confidence": 0.704,
+       "bbox": [
+        354,
+        60,
+        386,
+        358
+       ]
+      },
+      {
+       "object_id": "P1001f2645-obj-3",
+       "label": "fence",
+       "attributes": {
+        "color": "gray",
+        "material": "wood"
+       },
+       "description": "gray fence made of wood",
+       "confidence": 0.569,
+       "bbox": [
+        357,
+        211,
+        639,
+        421
+       ]
+      },
+      {
+       "object_id": "P1001f2645-obj-4",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "greenery"
+       },
+       "description": "green hedge made of greenery",
+       "confidence": 0.514,
+       "bbox": [
+        242,
+        293,
+        317,
+        328
+       ]
+      },
+      {
+       "object_id": "P1001f2645-obj-5",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "brick"
+       },
+       "description": "blue house made of brick",
+       "confidence": 0.503,
+       "bbox": [
+        98,
+        229,
+        296,
+        318
+       ]
+      }
+     ],
+     "robot_P1001f0490": [
+      {
+       "object_id": "P1001f0490-obj-1",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "bushes"
+       },
+       "description": "green hedge made of bushes",
+       "confidence": 0.732,
+       "bbox": [
+        310,
+        270,
+        639,
+        335
+       ]
+      },
+      {
+       "object_id": "P1001f0490-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "brick"
+       },
+       "description": "white house made of brick",
+       "confidence": 0.482,
+       "bbox": [
+        0,
+        186,
+        104,
+        312
+       ]
+      },
+      {
+       "object_id": "P1001f0490-obj-3",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.472,
+       "bbox": [
+        375,
+        209,
+        576,
+        280
+       ]
+      }
+     ],
+     "robot_P1001f2657": [
+      {
+       "object_id": "P1001f2657-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "wood"
+       },
+       "description": "brown house made of wood",
+       "confidence": 0.829,
+       "bbox": [
+        242,
+        1,
+        639,
+        360
+       ]
+      },
+      {
+       "object_id": "P1001f2657-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.591,
+       "bbox": [
+        13,
+        207,
+        262,
+        317
+       ]
+      }
+     ]
+    },
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f2645",
+       "robot_P1001f2657"
+      ],
+      "objects": [
+       "robot_P1001f2645-view",
+       "robot_P1001f2657-view"
+      ],
+      "label": "view",
+      "confidence": 0.802
+     },
+     {
+      "robots": [
+       "robot_P1001f2657",
+       "robot_P1001f2663"
+      ],
+      "objects": [
+       "robot_P1001f2657-view",
+       "robot_P1001f2663-view"
+      ],
+      "label": "view",
+      "confidence": 0.854
+     }
+    ],
+    "target_hits": {
+     "robot_P1001f2645": {
+      "object": "P1001f2645-obj-2",
+      "confidence": 0.422
+     }
+    },
+    "route": [
+     {
+      "robot": "robot_P1001f2657",
+      "object": "robot_P1001f2657-view",
+      "label": "view",
+      "is_target": false
+     },
+     {
+      "robot": "robot_P1001f2645",
+      "object": "robot_P1001f2645-view",
+      "label": "view",
+      "is_target": false
+     },
+     {
+      "robot": "robot_P1001f2645",
+      "object": "P1001f2645-obj-2",
+      "label": "pole",
+      "is_target": true
+     }
+    ]
+   }
+  },
+  {
+   "case_id": "case_010",
+   "kind": "positive",
+   "group": null,
+   "outcome": "missed (no route)",
+   "links_made": 1,
+   "links_true": 1,
+   "linkable_pairs": 1,
+   "linkable_pairs_found": 1,
+   "route_hops": [],
+   "links": [
+    {
+     "robots": [
+      "robot_P1003f1213",
+      "robot_P1003f1218"
+     ],
+     "objects": [
+      "robot_P1003f1213-view",
+      "robot_P1003f1218-view"
+     ],
+     "label": "view",
+     "confidence": 0.915,
+     "true": true,
+     "view_overlap": 0.94
+    }
+   ],
+   "run": {
+    "data_sent": {
+     "total_kb": 182.5,
+     "pictures_kb": 179.5
+    },
+    "objects": {
+     "robot_P1003f1213": [
+      {
+       "object_id": "P1003f1213-obj-1",
+       "label": "street lamp",
+       "attributes": {
+        "color": "black",
+        "material": "metal"
+       },
+       "description": "black street lamp made of metal",
+       "confidence": 0.676,
+       "bbox": [
+        355,
+        128,
+        396,
+        328
+       ]
+      },
+      {
+       "object_id": "P1003f1213-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "plants"
+       },
+       "description": "green hedge made of plants",
+       "confidence": 0.672,
+       "bbox": [
+        47,
+        285,
+        201,
+        336
+       ]
+      },
+      {
+       "object_id": "P1003f1213-obj-3",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.575,
+       "bbox": [
+        533,
+        244,
+        639,
+        335
+       ]
+      },
+      {
+       "object_id": "P1003f1213-obj-4",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.56,
+       "bbox": [
+        0,
+        189,
+        43,
+        332
+       ]
+      },
+      {
+       "object_id": "P1003f1213-obj-5",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.486,
+       "bbox": [
+        398,
+        267,
+        492,
+        325
+       ]
+      }
+     ],
+     "robot_P1003f1218": [
+      {
+       "object_id": "P1003f1218-obj-1",
+       "label": "car",
+       "attributes": {
+        "color": "blue",
+        "material": "plastic"
+       },
+       "description": "blue car made of plastic",
+       "confidence": 0.832,
+       "bbox": [
+        162,
+        298,
+        235,
+        336
+       ]
+      },
+      {
+       "object_id": "P1003f1218-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "vine"
+       },
+       "description": "green hedge made of vine",
+       "confidence": 0.725,
+       "bbox": [
+        0,
+        279,
+        184,
+        339
+       ]
+      },
+      {
+       "object_id": "P1003f1218-obj-3",
+       "label": "pole",
+       "attributes": {
+        "color": "blue",
+        "material": "metal"
+       },
+       "description": "blue pole made of metal",
+       "confidence": 0.566,
+       "bbox": [
+        364,
+        102,
+        406,
+        329
+       ]
+      },
+      {
+       "object_id": "P1003f1218-obj-4",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.526,
+       "bbox": [
+        554,
+        248,
+        639,
+        334
+       ]
+      },
+      {
+       "object_id": "P1003f1218-obj-5",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.494,
+       "bbox": [
+        401,
+        264,
+        504,
+        325
+       ]
+      },
+      {
+       "object_id": "P1003f1218-obj-6",
+       "label": "house",
+       "attributes": {
+        "color": "black",
+        "material": "wood"
+       },
+       "description": "black house made of wood",
+       "confidence": 0.473,
+       "bbox": [
+        465,
+        257,
+        571,
+        327
+       ]
+      }
+     ],
+     "robot_P1001f2098": [
+      {
+       "object_id": "P1001f2098-obj-1",
+       "label": "chimney",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue chimney made of wood",
+       "confidence": 0.707,
+       "bbox": [
+        324,
+        0,
+        639,
+        589
+       ]
+      },
+      {
+       "object_id": "P1001f2098-obj-2",
+       "label": "fence",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white fence made of wood",
+       "confidence": 0.466,
+       "bbox": [
+        1,
+        283,
+        352,
+        348
+       ]
+      },
+      {
+       "object_id": "P1001f2098-obj-3",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.459,
+       "bbox": [
+        0,
+        269,
+        150,
+        343
+       ]
+      }
+     ]
+    },
+    "links": [
+     {
+      "robots": [
+       "robot_P1003f1213",
+       "robot_P1003f1218"
+      ],
+      "objects": [
+       "robot_P1003f1213-view",
+       "robot_P1003f1218-view"
+      ],
+      "label": "view",
+      "confidence": 0.915
+     }
+    ],
+    "target_hits": {},
+    "route": null
+   }
+  },
+  {
+   "case_id": "case_011",
+   "kind": "positive",
+   "group": null,
+   "outcome": "missed (no route)",
+   "links_made": 0,
+   "links_true": 0,
+   "linkable_pairs": 1,
+   "linkable_pairs_found": 0,
+   "route_hops": [],
+   "links": [],
+   "run": {
+    "data_sent": {
+     "total_kb": 233.8,
+     "pictures_kb": 231.1
+    },
+    "objects": {
+     "robot_P1001f1042": [
+      {
+       "object_id": "P1001f1042-obj-1",
+       "label": "car",
+       "attributes": {
+        "color": "black",
+        "material": "metal"
+       },
+       "description": "black car made of metal",
+       "confidence": 0.723,
+       "bbox": [
+        148,
+        272,
+        280,
+        359
+       ]
+      },
+      {
+       "object_id": "P1001f1042-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.717,
+       "bbox": [
+        404,
+        202,
+        550,
+        311
+       ]
+      },
+      {
+       "object_id": "P1001f1042-obj-3",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "wood"
+       },
+       "description": "brown house made of wood",
+       "confidence": 0.524,
+       "bbox": [
+        0,
+        232,
+        171,
+        306
+       ]
+      }
+     ],
+     "robot_P1001f2393": [
+      {
+       "object_id": "P1001f2393-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.53,
+       "bbox": [
+        349,
+        229,
+        634,
+        331
+       ]
+      },
+      {
+       "object_id": "P1001f2393-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "bamboo"
+       },
+       "description": "green hedge made of bamboo",
+       "confidence": 0.495,
+       "bbox": [
+        1,
+        281,
+        74,
+        368
+       ]
+      }
+     ],
+     "robot_P1001f0477": [
+      {
+       "object_id": "P1001f0477-obj-1",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "bushes"
+       },
+       "description": "green hedge made of bushes",
+       "confidence": 0.719,
+       "bbox": [
+        302,
+        276,
+        639,
+        334
+       ]
+      },
+      {
+       "object_id": "P1001f0477-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.564,
+       "bbox": [
+        364,
+        218,
+        625,
+        288
+       ]
+      },
+      {
+       "object_id": "P1001f0477-obj-3",
+       "label": "road sign",
+       "attributes": {
+        "color": "white",
+        "material": "metal"
+       },
+       "description": "white road sign made of metal",
+       "confidence": 0.473,
+       "bbox": [
+        17,
+        324,
+        639,
+        626
+       ]
+      }
+     ],
+     "robot_P1003f1108": [
+      {
+       "object_id": "P1003f1108-obj-1",
+       "label": "car",
+       "attributes": {
+        "color": "blue",
+        "material": "plastic"
+       },
+       "description": "blue car made of plastic",
+       "confidence": 0.68,
+       "bbox": [
+        348,
+        297,
+        405,
+        332
+       ]
+      },
+      {
+       "object_id": "P1003f1108-obj-2",
+       "label": "pole",
+       "attributes": {
+        "color": "black",
+        "material": "wood"
+       },
+       "description": "black pole made of wood",
+       "confidence": 0.586,
+       "bbox": [
+        377,
+        20,
+        434,
+        331
+       ]
+      },
+      {
+       "object_id": "P1003f1108-obj-3",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.472,
+       "bbox": [
+        0,
+        213,
+        125,
+        329
+       ]
+      },
+      {
+       "object_id": "P1003f1108-obj-4",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "plants"
+       },
+       "description": "green hedge made of plants",
+       "confidence": 0.455,
+       "bbox": [
+        118,
+        296,
+        237,
+        330
+       ]
+      }
+     ]
+    },
+    "links": [],
+    "target_hits": {
+     "robot_P1003f1108": {
+      "object": "P1003f1108-obj-2",
+      "confidence": 0.492
+     }
+    },
+    "route": null
+   }
+  },
+  {
+   "case_id": "case_012",
+   "kind": "positive",
+   "group": null,
+   "outcome": "correct route",
+   "links_made": 3,
+   "links_true": 3,
+   "linkable_pairs": 3,
+   "linkable_pairs_found": 3,
+   "route_hops": [
+    {
+     "robot": "robot_P1003f1279",
+     "object": "robot_P1003f1279-view",
+     "label": "view",
+     "is_target": false,
+     "ok": true
+    },
+    {
+     "robot": "robot_P1003f1279",
+     "object": "P1003f1279-obj-3",
+     "label": "fence",
+     "is_target": true,
+     "ok": true
+    }
+   ],
+   "links": [
+    {
+     "robots": [
+      "robot_P1003f1279",
+      "robot_P1003f1300"
+     ],
+     "objects": [
+      "robot_P1003f1279-view",
+      "robot_P1003f1300-view"
+     ],
+     "label": "view",
+     "confidence": 0.831,
+     "true": true,
+     "view_overlap": 0.92
+    },
+    {
+     "robots": [
+      "robot_P1003f1279",
+      "robot_P1003f1306"
+     ],
+     "objects": [
+      "robot_P1003f1279-view",
+      "robot_P1003f1306-view"
+     ],
+     "label": "view",
+     "confidence": 0.792,
+     "true": true,
+     "view_overlap": 0.72
+    },
+    {
+     "robots": [
+      "robot_P1003f1300",
+      "robot_P1003f1306"
+     ],
+     "objects": [
+      "robot_P1003f1300-view",
+      "robot_P1003f1306-view"
+     ],
+     "label": "view",
+     "confidence": 0.888,
+     "true": true,
+     "view_overlap": 0.95
+    }
+   ],
+   "run": {
+    "data_sent": {
+     "total_kb": 291.1,
+     "pictures_kb": 287.0
+    },
+    "objects": {
+     "robot_P1003f1306": [
+      {
+       "object_id": "P1003f1306-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "wood"
+       },
+       "description": "brown house made of wood",
+       "confidence": 0.82,
+       "bbox": [
+        481,
+        233,
+        639,
+        332
+       ]
+      },
+      {
+       "object_id": "P1003f1306-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "ivy"
+       },
+       "description": "green hedge made of ivy",
+       "confidence": 0.788,
+       "bbox": [
+        0,
+        240,
+        292,
+        357
+       ]
+      },
+      {
+       "object_id": "P1003f1306-obj-3",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.619,
+       "bbox": [
+        0,
+        207,
+        171,
+        284
+       ]
+      }
+     ],
+     "robot_P1003f1300": [
+      {
+       "object_id": "P1003f1300-obj-1",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "ivy"
+       },
+       "description": "green hedge made of ivy",
+       "confidence": 0.772,
+       "bbox": [
+        0,
+        238,
+        305,
+        355
+       ]
+      },
+      {
+       "object_id": "P1003f1300-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.761,
+       "bbox": [
+        486,
+        238,
+        640,
+        330
+       ]
+      },
+      {
+       "object_id": "P1003f1300-obj-3",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "wood stone"
+       },
+       "description": "brown house made of wood stone",
+       "confidence": 0.451,
+       "bbox": [
+        49,
+        218,
+        186,
+        281
+       ]
+      }
+     ],
+     "robot_P1003f1279": [
+      {
+       "object_id": "P1003f1279-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "wood"
+       },
+       "description": "brown house made of wood",
+       "confidence": 0.827,
+       "bbox": [
+        0,
+        223,
+        214,
+        333
+       ]
+      },
+      {
+       "object_id": "P1003f1279-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.773,
+       "bbox": [
+        459,
+        257,
+        640,
+        328
+       ]
+      },
+      {
+       "object_id": "P1003f1279-obj-3",
+       "label": "fence",
+       "attributes": {
+        "color": "white",
+        "material": "wood metal"
+       },
+       "description": "white fence made of wood metal",
+       "confidence": 0.62,
+       "bbox": [
+        13,
+        292,
+        156,
+        334
+       ]
+      },
+      {
+       "object_id": "P1003f1279-obj-4",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "holly"
+       },
+       "description": "green hedge made of holly",
+       "confidence": 0.457,
+       "bbox": [
+        185,
+        290,
+        312,
+        334
+       ]
+      },
+      {
+       "object_id": "P1003f1279-obj-5",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "conifer"
+       },
+       "description": "green hedge made of conifer",
+       "confidence": 0.451,
+       "bbox": [
+        580,
+        248,
+        632,
+        334
+       ]
+      }
+     ],
+     "robot_P1001f0022": [
+      {
+       "object_id": "P1001f0022-obj-1",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "lyme grass"
+       },
+       "description": "green hedge made of lyme grass",
+       "confidence": 0.808,
+       "bbox": [
+        0,
+        336,
+        639,
+        639
+       ]
+      },
+      {
+       "object_id": "P1001f0022-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "brick"
+       },
+       "description": "brown house made of brick",
+       "confidence": 0.806,
+       "bbox": [
+        0,
+        0,
+        376,
+        360
+       ]
+      },
+      {
+       "object_id": "P1001f0022-obj-3",
+       "label": "road sign",
+       "attributes": {
+        "color": "blue",
+        "material": "metal"
+       },
+       "description": "blue road sign made of metal",
+       "confidence": 0.508,
+       "bbox": [
+        220,
+        251,
+        258,
+        311
+       ]
+      }
+     ],
+     "robot_P1001f1375": [
+      {
+       "object_id": "P1001f1375-obj-1",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "plastic"
+       },
+       "description": "green hedge made of plastic",
+       "confidence": 0.771,
+       "bbox": [
+        1,
+        341,
+        468,
+        437
+       ]
+      },
+      {
+       "object_id": "P1001f1375-obj-2",
+       "label": "pole",
+       "attributes": {
+        "color": "blue",
+        "material": "metal"
+       },
+       "description": "blue pole made of metal",
+       "confidence": 0.457,
+       "bbox": [
+        406,
+        0,
+        480,
+        386
+       ]
+      }
+     ]
+    },
+    "links": [
+     {
+      "robots": [
+       "robot_P1003f1279",
+       "robot_P1003f1300"
+      ],
+      "objects": [
+       "robot_P1003f1279-view",
+       "robot_P1003f1300-view"
+      ],
+      "label": "view",
+      "confidence": 0.831
+     },
+     {
+      "robots": [
+       "robot_P1003f1279",
+       "robot_P1003f1306"
+      ],
+      "objects": [
+       "robot_P1003f1279-view",
+       "robot_P1003f1306-view"
+      ],
+      "label": "view",
+      "confidence": 0.792
+     },
+     {
+      "robots": [
+       "robot_P1003f1300",
+       "robot_P1003f1306"
+      ],
+      "objects": [
+       "robot_P1003f1300-view",
+       "robot_P1003f1306-view"
+      ],
+      "label": "view",
+      "confidence": 0.888
+     }
+    ],
+    "target_hits": {
+     "robot_P1003f1279": {
+      "object": "P1003f1279-obj-3",
+      "confidence": 0.353
+     }
+    },
+    "route": [
+     {
+      "robot": "robot_P1003f1279",
+      "object": "robot_P1003f1279-view",
+      "label": "view",
+      "is_target": false
+     },
+     {
+      "robot": "robot_P1003f1279",
+      "object": "P1003f1279-obj-3",
+      "label": "fence",
+      "is_target": true
+     }
+    ]
+   }
+  },
+  {
+   "case_id": "case_013",
+   "kind": "positive",
+   "group": null,
+   "outcome": "correct route",
+   "links_made": 3,
+   "links_true": 3,
+   "linkable_pairs": 3,
+   "linkable_pairs_found": 3,
+   "route_hops": [
+    {
+     "robot": "robot_P1001f1163",
+     "object": "robot_P1001f1163-view",
+     "label": "view",
+     "is_target": false,
+     "ok": true
+    },
+    {
+     "robot": "robot_P1001f1163",
+     "object": "P1001f1163-obj-4",
+     "label": "pole",
+     "is_target": true,
+     "ok": true
+    }
+   ],
+   "links": [
+    {
+     "robots": [
+      "robot_P1001f1163",
+      "robot_P1003f1165"
+     ],
+     "objects": [
+      "robot_P1001f1163-view",
+      "robot_P1003f1165-view"
+     ],
+     "label": "view",
+     "confidence": 0.756,
+     "true": true,
+     "view_overlap": 0.68
+    },
+    {
+     "robots": [
+      "robot_P1001f1163",
+      "robot_P1003f1171"
+     ],
+     "objects": [
+      "robot_P1001f1163-view",
+      "robot_P1003f1171-view"
+     ],
+     "label": "view",
+     "confidence": 0.778,
+     "true": true,
+     "view_overlap": 0.78
+    },
+    {
+     "robots": [
+      "robot_P1003f1165",
+      "robot_P1003f1171"
+     ],
+     "objects": [
+      "robot_P1003f1165-view",
+      "robot_P1003f1171-view"
+     ],
+     "label": "view",
+     "confidence": 0.909,
+     "true": true,
+     "view_overlap": 0.92
+    }
+   ],
+   "run": {
+    "data_sent": {
+     "total_kb": 313.7,
+     "pictures_kb": 309.7
+    },
+    "objects": {
+     "robot_P1003f1165": [
+      {
+       "object_id": "P1003f1165-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "gray",
+        "material": "wood"
+       },
+       "description": "gray house made of wood",
+       "confidence": 0.77,
+       "bbox": [
+        469,
+        158,
+        640,
+        330
+       ]
+      },
+      {
+       "object_id": "P1003f1165-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "plants"
+       },
+       "description": "green hedge made of plants",
+       "confidence": 0.536,
+       "bbox": [
+        0,
+        280,
+        155,
+        314
+       ]
+      }
+     ],
+     "robot_P1001f2721": [
+      {
+       "object_id": "P1001f2721-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood concrete"
+       },
+       "description": "white house made of wood concrete",
+       "confidence": 0.842,
+       "bbox": [
+        53,
+        203,
+        235,
+        279
+       ]
+      },
+      {
+       "object_id": "P1001f2721-obj-2",
+       "label": "chimney",
+       "attributes": {
+        "color": "black",
+        "material": "wood"
+       },
+       "description": "black chimney made of wood",
+       "confidence": 0.619,
+       "bbox": [
+        332,
+        0,
+        640,
+        541
+       ]
+      },
+      {
+       "object_id": "P1001f2721-obj-3",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "lime tree"
+       },
+       "description": "green hedge made of lime tree",
+       "confidence": 0.59,
+       "bbox": [
+        0,
+        255,
+        99,
+        344
+       ]
+      }
+     ],
+     "robot_P1003f1171": [
+      {
+       "object_id": "P1003f1171-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "gray",
+        "material": "wood"
+       },
+       "description": "gray house made of wood",
+       "confidence": 0.764,
+       "bbox": [
+        490,
+        161,
+        639,
+        324
+       ]
+      },
+      {
+       "object_id": "P1003f1171-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "wood"
+       },
+       "description": "brown house made of wood",
+       "confidence": 0.613,
+       "bbox": [
+        0,
+        201,
+        167,
+        325
+       ]
+      },
+      {
+       "object_id": "P1003f1171-obj-3",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "bushes"
+       },
+       "description": "green hedge made of bushes",
+       "confidence": 0.59,
+       "bbox": [
+        437,
+        285,
+        544,
+        333
+       ]
+      },
+      {
+       "object_id": "P1003f1171-obj-4",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "plastic"
+       },
+       "description": "green hedge made of plastic",
+       "confidence": 0.5,
+       "bbox": [
+        0,
+        281,
+        134,
+        316
+       ]
+      }
+     ],
+     "robot_P1001f1163": [
+      {
+       "object_id": "P1001f1163-obj-1",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "bushes"
+       },
+       "description": "green hedge made of bushes",
+       "confidence": 0.753,
+       "bbox": [
+        382,
+        237,
+        639,
+        361
+       ]
+      },
+      {
+       "object_id": "P1001f1163-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.688,
+       "bbox": [
+        494,
+        90,
+        639,
+        254
+       ]
+      },
+      {
+       "object_id": "P1001f1163-obj-3",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.521,
+       "bbox": [
+        335,
+        276,
+        392,
+        326
+       ]
+      },
+      {
+       "object_id": "P1001f1163-obj-4",
+       "label": "pole",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue pole made of wood",
+       "confidence": 0.503,
+       "bbox": [
+        457,
+        0,
+        498,
+        354
+       ]
+      }
+     ],
+     "robot_P1001f2110": [
+      {
+       "object_id": "P1001f2110-obj-1",
+       "label": "chimney",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue chimney made of wood",
+       "confidence": 0.676,
+       "bbox": [
+        354,
+        0,
+        639,
+        536
+       ]
+      },
+      {
+       "object_id": "P1001f2110-obj-2",
+       "label": "street lamp",
+       "attributes": {
+        "color": "black",
+        "material": "wood"
+       },
+       "description": "black street lamp made of wood",
+       "confidence": 0.502,
+       "bbox": [
+        0,
+        22,
+        48,
+        341
+       ]
+      },
+      {
+       "object_id": "P1001f2110-obj-3",
+       "label": "fence",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white fence made of wood",
+       "confidence": 0.49,
+       "bbox": [
+        1,
+        275,
+        387,
+        347
+       ]
+      }
+     ]
+    },
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f1163",
+       "robot_P1003f1165"
+      ],
+      "objects": [
+       "robot_P1001f1163-view",
+       "robot_P1003f1165-view"
+      ],
+      "label": "view",
+      "confidence": 0.756
+     },
+     {
+      "robots": [
+       "robot_P1001f1163",
+       "robot_P1003f1171"
+      ],
+      "objects": [
+       "robot_P1001f1163-view",
+       "robot_P1003f1171-view"
+      ],
+      "label": "view",
+      "confidence": 0.778
+     },
+     {
+      "robots": [
+       "robot_P1003f1165",
+       "robot_P1003f1171"
+      ],
+      "objects": [
+       "robot_P1003f1165-view",
+       "robot_P1003f1171-view"
+      ],
+      "label": "view",
+      "confidence": 0.909
+     }
+    ],
+    "target_hits": {
+     "robot_P1001f1163": {
+      "object": "P1001f1163-obj-4",
+      "confidence": 0.362
+     }
+    },
+    "route": [
+     {
+      "robot": "robot_P1001f1163",
+      "object": "robot_P1001f1163-view",
+      "label": "view",
+      "is_target": false
+     },
+     {
+      "robot": "robot_P1001f1163",
+      "object": "P1001f1163-obj-4",
+      "label": "pole",
+      "is_target": true
+     }
+    ]
+   }
+  },
+  {
+   "case_id": "case_014",
+   "kind": "positive",
+   "group": null,
+   "outcome": "missed (no route)",
+   "links_made": 0,
+   "links_true": 0,
+   "linkable_pairs": 3,
+   "linkable_pairs_found": 0,
+   "route_hops": [],
+   "links": [],
+   "run": {
+    "data_sent": {
+     "total_kb": 350.3,
+     "pictures_kb": 347.1
+    },
+    "objects": {
+     "robot_P1001f1979": [
+      {
+       "object_id": "P1001f1979-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.669,
+       "bbox": [
+        96,
+        249,
+        200,
+        304
+       ]
+      },
+      {
+       "object_id": "P1001f1979-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "wood"
+       },
+       "description": "brown house made of wood",
+       "confidence": 0.626,
+       "bbox": [
+        492,
+        178,
+        639,
+        324
+       ]
+      },
+      {
+       "object_id": "P1001f1979-obj-3",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "bamboo"
+       },
+       "description": "green hedge made of bamboo",
+       "confidence": 0.48,
+       "bbox": [
+        362,
+        290,
+        639,
+        440
+       ]
+      }
+     ],
+     "robot_P1001f2439": [
+      {
+       "object_id": "P1001f2439-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "wood"
+       },
+       "description": "brown house made of wood",
+       "confidence": 0.823,
+       "bbox": [
+        0,
+        0,
+        228,
+        343
+       ]
+      },
+      {
+       "object_id": "P1001f2439-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "bushes"
+       },
+       "description": "green hedge made of bushes",
+       "confidence": 0.451,
+       "bbox": [
+        1,
+        282,
+        294,
+        426
+       ]
+      }
+     ],
+     "robot_P1003f1478": [
+      {
+       "object_id": "P1003f1478-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.941,
+       "bbox": [
+        1,
+        168,
+        270,
+        334
+       ]
+      },
+      {
+       "object_id": "P1003f1478-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "conifer"
+       },
+       "description": "green hedge made of conifer",
+       "confidence": 0.692,
+       "bbox": [
+        384,
+        106,
+        599,
+        382
+       ]
+      },
+      {
+       "object_id": "P1003f1478-obj-3",
+       "label": "fence",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white fence made of wood",
+       "confidence": 0.672,
+       "bbox": [
+        0,
+        288,
+        120,
+        337
+       ]
+      }
+     ],
+     "robot_P1003f0245": [
+      {
+       "object_id": "P1003f0245-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.623,
+       "bbox": [
+        240,
+        282,
+        359,
+        319
+       ]
+      },
+      {
+       "object_id": "P1003f0245-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.453,
+       "bbox": [
+        484,
+        215,
+        569,
+        314
+       ]
+      }
+     ],
+     "robot_P1001f1932": [
+      {
+       "object_id": "P1001f1932-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "wood"
+       },
+       "description": "brown house made of wood",
+       "confidence": 0.842,
+       "bbox": [
+        418,
+        88,
+        639,
+        322
+       ]
+      },
+      {
+       "object_id": "P1001f1932-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "bushes"
+       },
+       "description": "green hedge made of bushes",
+       "confidence": 0.751,
+       "bbox": [
+        350,
+        294,
+        639,
+        413
+       ]
+      },
+      {
+       "object_id": "P1001f1932-obj-3",
+       "label": "pole",
+       "attributes": {
+        "color": "black",
+        "material": "metal"
+       },
+       "description": "black pole made of metal",
+       "confidence": 0.692,
+       "bbox": [
+        238,
+        0,
+        282,
+        447
+       ]
+      },
+      {
+       "object_id": "P1001f1932-obj-4",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.566,
+       "bbox": [
+        154,
+        269,
+        238,
+        313
+       ]
+      },
+      {
+       "object_id": "P1001f1932-obj-5",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.458,
+       "bbox": [
+        1,
+        253,
+        134,
+        340
+       ]
+      }
+     ]
+    },
+    "links": [],
+    "target_hits": {
+     "robot_P1001f1932": {
+      "object": "P1001f1932-obj-3",
+      "confidence": 0.588
+     }
+    },
+    "route": null
+   }
+  },
+  {
+   "case_id": "case_015",
+   "kind": "positive",
+   "group": null,
+   "outcome": "missed (no route)",
+   "links_made": 0,
+   "links_true": 0,
+   "linkable_pairs": 3,
+   "linkable_pairs_found": 0,
+   "route_hops": [],
+   "links": [],
+   "run": {
+    "data_sent": {
+     "total_kb": 315.5,
+     "pictures_kb": 313.6
+    },
+    "objects": {
+     "robot_P1001f0893": [
+      {
+       "object_id": "P1001f0893-obj-1",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "bushes"
+       },
+       "description": "green hedge made of bushes",
+       "confidence": 0.75,
+       "bbox": [
+        343,
+        148,
+        639,
+        424
+       ]
+      },
+      {
+       "object_id": "P1001f0893-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.524,
+       "bbox": [
+        85,
+        268,
+        160,
+        314
+       ]
+      },
+      {
+       "object_id": "P1001f0893-obj-3",
+       "label": "pole",
+       "attributes": {
+        "color": "gray",
+        "material": "wood"
+       },
+       "description": "gray pole made of wood",
+       "confidence": 0.453,
+       "bbox": [
+        400,
+        1,
+        470,
+        252
+       ]
+      }
+     ],
+     "robot_P1003f1034": [
+      {
+       "object_id": "P1003f1034-obj-1",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "trees"
+       },
+       "description": "green hedge made of trees",
+       "confidence": 0.544,
+       "bbox": [
+        416,
+        252,
+        639,
+        345
+       ]
+      },
+      {
+       "object_id": "P1003f1034-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "green brown",
+        "material": "wood"
+       },
+       "description": "green brown house made of wood",
+       "confidence": 0.476,
+       "bbox": [
+        1,
+        244,
+        103,
+        305
+       ]
+      }
+     ],
+     "robot_P1001f0170": [
+      {
+       "object_id": "P1001f0170-obj-1",
+       "label": "fence",
+       "attributes": {
+        "color": "black",
+        "material": "wood"
+       },
+       "description": "black fence made of wood",
+       "confidence": 0.512,
+       "bbox": [
+        394,
+        301,
+        639,
+        352
+       ]
+      }
+     ],
+     "robot_P1003f0852": [
+      {
+       "object_id": "P1003f0852-obj-1",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "hedges"
+       },
+       "description": "green hedge made of hedges",
+       "confidence": 0.759,
+       "bbox": [
+        0,
+        145,
+        248,
+        403
+       ]
+      },
+      {
+       "object_id": "P1003f0852-obj-2",
+       "label": "car",
+       "attributes": {
+        "color": "blue",
+        "material": "metal"
+       },
+       "description": "blue car made of metal",
+       "confidence": 0.729,
+       "bbox": [
+        419,
+        300,
+        490,
+        333
+       ]
+      }
+     ]
+    },
+    "links": [],
+    "target_hits": {
+     "robot_P1003f0852": {
+      "object": "P1003f0852-obj-2",
+      "confidence": 0.583
+     }
+    },
+    "route": null
+   }
+  },
+  {
+   "case_id": "case_016",
+   "kind": "positive",
+   "group": null,
+   "outcome": "correct route",
+   "links_made": 1,
+   "links_true": 1,
+   "linkable_pairs": 1,
+   "linkable_pairs_found": 1,
+   "route_hops": [
+    {
+     "robot": "robot_P1003f0317",
+     "object": "robot_P1003f0317-view",
+     "label": "view",
+     "is_target": false,
+     "ok": true
+    },
+    {
+     "robot": "robot_P1003f0317",
+     "object": "P1003f0317-obj-4",
+     "label": "car",
+     "is_target": true,
+     "ok": true
+    }
+   ],
+   "links": [
+    {
+     "robots": [
+      "robot_P1003f0317",
+      "robot_P1003f0325"
+     ],
+     "objects": [
+      "robot_P1003f0317-view",
+      "robot_P1003f0325-view"
+     ],
+     "label": "view",
+     "confidence": 0.864,
+     "true": true,
+     "view_overlap": 0.98
+    }
+   ],
+   "run": {
+    "data_sent": {
+     "total_kb": 197.2,
+     "pictures_kb": 194.5
+    },
+    "objects": {
+     "robot_P1003f0325": [
+      {
+       "object_id": "P1003f0325-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "gray",
+        "material": "brick"
+       },
+       "description": "gray house made of brick",
+       "confidence": 0.805,
+       "bbox": [
+        441,
+        164,
+        639,
+        335
+       ]
+      },
+      {
+       "object_id": "P1003f0325-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "wood"
+       },
+       "description": "brown house made of wood",
+       "confidence": 0.748,
+       "bbox": [
+        227,
+        269,
+        403,
+        308
+       ]
+      },
+      {
+       "object_id": "P1003f0325-obj-3",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.703,
+       "bbox": [
+        385,
+        259,
+        475,
+        311
+       ]
+      },
+      {
+       "object_id": "P1003f0325-obj-4",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.533,
+       "bbox": [
+        0,
+        266,
+        72,
+        312
+       ]
+      }
+     ],
+     "robot_P1003f0317": [
+      {
+       "object_id": "P1003f0317-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.806,
+       "bbox": [
+        442,
+        175,
+        639,
+        334
+       ]
+      },
+      {
+       "object_id": "P1003f0317-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "wood"
+       },
+       "description": "brown house made of wood",
+       "confidence": 0.77,
+       "bbox": [
+        242,
+        270,
+        410,
+        315
+       ]
+      },
+      {
+       "object_id": "P1003f0317-obj-3",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.658,
+       "bbox": [
+        394,
+        261,
+        480,
+        309
+       ]
+      },
+      {
+       "object_id": "P1003f0317-obj-4",
+       "label": "car",
+       "attributes": {
+        "color": "red",
+        "material": "legos"
+       },
+       "description": "red car made of legos",
+       "confidence": 0.637,
+       "bbox": [
+        0,
+        295,
+        40,
+        337
+       ]
+      }
+     ],
+     "robot_P1001f0802": [
+      {
+       "object_id": "P1001f0802-obj-1",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "hawthorn"
+       },
+       "description": "green hedge made of hawthorn",
+       "confidence": 0.663,
+       "bbox": [
+        344,
+        59,
+        639,
+        485
+       ]
+      }
+     ]
+    },
+    "links": [
+     {
+      "robots": [
+       "robot_P1003f0317",
+       "robot_P1003f0325"
+      ],
+      "objects": [
+       "robot_P1003f0317-view",
+       "robot_P1003f0325-view"
+      ],
+      "label": "view",
+      "confidence": 0.864
+     }
+    ],
+    "target_hits": {
+     "robot_P1003f0317": {
+      "object": "P1003f0317-obj-4",
+      "confidence": 0.452
+     }
+    },
+    "route": [
+     {
+      "robot": "robot_P1003f0317",
+      "object": "robot_P1003f0317-view",
+      "label": "view",
+      "is_target": false
+     },
+     {
+      "robot": "robot_P1003f0317",
+      "object": "P1003f0317-obj-4",
+      "label": "car",
+      "is_target": true
+     }
+    ]
+   }
+  },
+  {
+   "case_id": "case_017",
+   "kind": "positive",
+   "group": null,
+   "outcome": "correct route",
+   "links_made": 1,
+   "links_true": 1,
+   "linkable_pairs": 1,
+   "linkable_pairs_found": 1,
+   "route_hops": [
+    {
+     "robot": "robot_P1001f0232",
+     "object": "robot_P1001f0232-view",
+     "label": "view",
+     "is_target": false,
+     "ok": true
+    },
+    {
+     "robot": "robot_P1001f0232",
+     "object": "P1001f0232-obj-1",
+     "label": "fence",
+     "is_target": true,
+     "ok": true
+    }
+   ],
+   "links": [
+    {
+     "robots": [
+      "robot_P1001f0232",
+      "robot_P1001f0252"
+     ],
+     "objects": [
+      "robot_P1001f0232-view",
+      "robot_P1001f0252-view"
+     ],
+     "label": "view",
+     "confidence": 0.872,
+     "true": true,
+     "view_overlap": 0.81
+    }
+   ],
+   "run": {
+    "data_sent": {
+     "total_kb": 166.0,
+     "pictures_kb": 162.2
+    },
+    "objects": {
+     "robot_P1001f0252": [
+      {
+       "object_id": "P1001f0252-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "brick"
+       },
+       "description": "blue house made of brick",
+       "confidence": 0.897,
+       "bbox": [
+        233,
+        224,
+        391,
+        327
+       ]
+      },
+      {
+       "object_id": "P1001f0252-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "ivy"
+       },
+       "description": "green hedge made of ivy",
+       "confidence": 0.57,
+       "bbox": [
+        342,
+        248,
+        639,
+        335
+       ]
+      },
+      {
+       "object_id": "P1001f0252-obj-3",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "bushes"
+       },
+       "description": "green hedge made of bushes",
+       "confidence": 0.549,
+       "bbox": [
+        1,
+        280,
+        264,
+        330
+       ]
+      },
+      {
+       "object_id": "P1001f0252-obj-4",
+       "label": "pole",
+       "attributes": {
+        "color": "brown",
+        "material": "wood"
+       },
+       "description": "brown pole made of wood",
+       "confidence": 0.471,
+       "bbox": [
+        449,
+        48,
+        507,
+        335
+       ]
+      }
+     ],
+     "robot_P1001f0232": [
+      {
+       "object_id": "P1001f0232-obj-1",
+       "label": "fence",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white fence made of wood",
+       "confidence": 0.856,
+       "bbox": [
+        1,
+        291,
+        345,
+        350
+       ]
+      },
+      {
+       "object_id": "P1001f0232-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.623,
+       "bbox": [
+        608,
+        242,
+        640,
+        280
+       ]
+      },
+      {
+       "object_id": "P1001f0232-obj-3",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "bushes"
+       },
+       "description": "green hedge made of bushes",
+       "confidence": 0.599,
+       "bbox": [
+        361,
+        273,
+        639,
+        332
+       ]
+      },
+      {
+       "object_id": "P1001f0232-obj-4",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.585,
+       "bbox": [
+        298,
+        239,
+        393,
+        289
+       ]
+      },
+      {
+       "object_id": "P1001f0232-obj-5",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "wood"
+       },
+       "description": "green hedge made of wood",
+       "confidence": 0.481,
+       "bbox": [
+        0,
+        58,
+        289,
+        302
+       ]
+      },
+      {
+       "object_id": "P1001f0232-obj-6",
+       "label": "pole",
+       "attributes": {
+        "color": "brown",
+        "material": "wood"
+       },
+       "description": "brown pole made of wood",
+       "confidence": 0.468,
+       "bbox": [
+        439,
+        133,
+        477,
+        331
+       ]
+      }
+     ],
+     "robot_P1003f1126": [
+      {
+       "object_id": "P1003f1126-obj-1",
+       "label": "car",
+       "attributes": {
+        "color": "blue",
+        "material": "metal"
+       },
+       "description": "blue car made of metal",
+       "confidence": 0.652,
+       "bbox": [
+        354,
+        287,
+        450,
+        337
+       ]
+      },
+      {
+       "object_id": "P1003f1126-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "wood"
+       },
+       "description": "brown house made of wood",
+       "confidence": 0.573,
+       "bbox": [
+        434,
+        225,
+        577,
+        312
+       ]
+      },
+      {
+       "object_id": "P1003f1126-obj-3",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "plants"
+       },
+       "description": "green hedge made of plants",
+       "confidence": 0.536,
+       "bbox": [
+        49,
+        287,
+        228,
+        332
+       ]
+      },
+      {
+       "object_id": "P1003f1126-obj-4",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.464,
+       "bbox": [
+        1,
+        215,
+        209,
+        330
+       ]
+      },
+      {
+       "object_id": "P1003f1126-obj-5",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.455,
+       "bbox": [
+        123,
+        240,
+        208,
+        304
+       ]
+      }
+     ]
+    },
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f0232",
+       "robot_P1001f0252"
+      ],
+      "objects": [
+       "robot_P1001f0232-view",
+       "robot_P1001f0252-view"
+      ],
+      "label": "view",
+      "confidence": 0.872
+     }
+    ],
+    "target_hits": {
+     "robot_P1001f0232": {
+      "object": "P1001f0232-obj-1",
+      "confidence": 0.83
+     }
+    },
+    "route": [
+     {
+      "robot": "robot_P1001f0232",
+      "object": "robot_P1001f0232-view",
+      "label": "view",
+      "is_target": false
+     },
+     {
+      "robot": "robot_P1001f0232",
+      "object": "P1001f0232-obj-1",
+      "label": "fence",
+      "is_target": true
+     }
+    ]
+   }
+  },
+  {
+   "case_id": "case_018",
+   "kind": "positive",
+   "group": null,
+   "outcome": "missed (no route)",
+   "links_made": 0,
+   "links_true": 0,
+   "linkable_pairs": 1,
+   "linkable_pairs_found": 0,
+   "route_hops": [],
+   "links": [],
+   "run": {
+    "data_sent": {
+     "total_kb": 257.9,
+     "pictures_kb": 254.9
+    },
+    "objects": {
+     "robot_P1001f1628": [
+      {
+       "object_id": "P1001f1628-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.776,
+       "bbox": [
+        232,
+        261,
+        417,
+        333
+       ]
+      },
+      {
+       "object_id": "P1001f1628-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "bamboo"
+       },
+       "description": "green hedge made of bamboo",
+       "confidence": 0.69,
+       "bbox": [
+        1,
+        281,
+        242,
+        333
+       ]
+      },
+      {
+       "object_id": "P1001f1628-obj-3",
+       "label": "car",
+       "attributes": {
+        "color": "blue",
+        "material": "plastic"
+       },
+       "description": "blue car made of plastic",
+       "confidence": 0.569,
+       "bbox": [
+        426,
+        294,
+        578,
+        343
+       ]
+      }
+     ],
+     "robot_P1001f0282": [
+      {
+       "object_id": "P1001f0282-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "brick"
+       },
+       "description": "brown house made of brick",
+       "confidence": 0.902,
+       "bbox": [
+        0,
+        0,
+        328,
+        487
+       ]
+      },
+      {
+       "object_id": "P1001f0282-obj-2",
+       "label": "car",
+       "attributes": {
+        "color": "white",
+        "material": "plastic"
+       },
+       "description": "white car made of plastic",
+       "confidence": 0.814,
+       "bbox": [
+        421,
+        246,
+        640,
+        385
+       ]
+      },
+      {
+       "object_id": "P1001f0282-obj-3",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "grass"
+       },
+       "description": "green hedge made of grass",
+       "confidence": 0.484,
+       "bbox": [
+        351,
+        333,
+        639,
+        639
+       ]
+      }
+     ],
+     "robot_P1003f1108": [
+      {
+       "object_id": "P1003f1108-obj-1",
+       "label": "car",
+       "attributes": {
+        "color": "blue",
+        "material": "plastic"
+       },
+       "description": "blue car made of plastic",
+       "confidence": 0.68,
+       "bbox": [
+        348,
+        297,
+        405,
+        332
+       ]
+      },
+      {
+       "object_id": "P1003f1108-obj-2",
+       "label": "pole",
+       "attributes": {
+        "color": "black",
+        "material": "wood"
+       },
+       "description": "black pole made of wood",
+       "confidence": 0.586,
+       "bbox": [
+        377,
+        20,
+        434,
+        331
+       ]
+      },
+      {
+       "object_id": "P1003f1108-obj-3",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.472,
+       "bbox": [
+        0,
+        213,
+        125,
+        329
+       ]
+      },
+      {
+       "object_id": "P1003f1108-obj-4",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "plants"
+       },
+       "description": "green hedge made of plants",
+       "confidence": 0.455,
+       "bbox": [
+        118,
+        296,
+        237,
+        330
+       ]
+      }
+     ],
+     "robot_P1003f1356": [
+      {
+       "object_id": "P1003f1356-obj-1",
+       "label": "fence",
+       "attributes": {
+        "color": "brown",
+        "material": "wood"
+       },
+       "description": "brown fence made of wood",
+       "confidence": 0.891,
+       "bbox": [
+        0,
+        260,
+        253,
+        362
+       ]
+      },
+      {
+       "object_id": "P1003f1356-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.788,
+       "bbox": [
+        190,
+        266,
+        294,
+        326
+       ]
+      },
+      {
+       "object_id": "P1003f1356-obj-3",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "bushes"
+       },
+       "description": "green hedge made of bushes",
+       "confidence": 0.699,
+       "bbox": [
+        287,
+        288,
+        520,
+        328
+       ]
+      },
+      {
+       "object_id": "P1003f1356-obj-4",
+       "label": "pole",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue pole made of wood",
+       "confidence": 0.579,
+       "bbox": [
+        519,
+        55,
+        572,
+        331
+       ]
+      }
+     ]
+    },
+    "links": [],
+    "target_hits": {
+     "robot_P1003f1356": {
+      "object": "P1003f1356-obj-1",
+      "confidence": 0.864
+     }
+    },
+    "route": null
+   }
+  },
+  {
+   "case_id": "case_019",
+   "kind": "positive",
+   "group": null,
+   "outcome": "correct route",
+   "links_made": 3,
+   "links_true": 3,
+   "linkable_pairs": 3,
+   "linkable_pairs_found": 3,
+   "route_hops": [
+    {
+     "robot": "robot_P1003f0623",
+     "object": "robot_P1003f0623-view",
+     "label": "view",
+     "is_target": false,
+     "ok": true
+    },
+    {
+     "robot": "robot_P1003f0623",
+     "object": "P1003f0623-obj-1",
+     "label": "car",
+     "is_target": true,
+     "ok": true
+    }
+   ],
+   "links": [
+    {
+     "robots": [
+      "robot_P1003f0606",
+      "robot_P1003f0623"
+     ],
+     "objects": [
+      "robot_P1003f0606-view",
+      "robot_P1003f0623-view"
+     ],
+     "label": "view",
+     "confidence": 0.835,
+     "true": true,
+     "view_overlap": 0.93
+    },
+    {
+     "robots": [
+      "robot_P1003f0606",
+      "robot_P1003f0647"
+     ],
+     "objects": [
+      "robot_P1003f0606-view",
+      "robot_P1003f0647-view"
+     ],
+     "label": "view",
+     "confidence": 0.813,
+     "true": true,
+     "view_overlap": 0.93
+    },
+    {
+     "robots": [
+      "robot_P1003f0623",
+      "robot_P1003f0647"
+     ],
+     "objects": [
+      "robot_P1003f0623-view",
+      "robot_P1003f0647-view"
+     ],
+     "label": "view",
+     "confidence": 0.854,
+     "true": true,
+     "view_overlap": 0.94
+    }
+   ],
+   "run": {
+    "data_sent": {
+     "total_kb": 303.5,
+     "pictures_kb": 299.3
+    },
+    "objects": {
+     "robot_P1003f0606": [
+      {
+       "object_id": "P1003f0606-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "green",
+        "material": "thatched roof"
+       },
+       "description": "green house made of thatched roof",
+       "confidence": 0.641,
+       "bbox": [
+        118,
+        226,
+        358,
+        296
+       ]
+      },
+      {
+       "object_id": "P1003f0606-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "vines"
+       },
+       "description": "green hedge made of vines",
+       "confidence": 0.531,
+       "bbox": [
+        0,
+        256,
+        469,
+        347
+       ]
+      }
+     ],
+     "robot_P1001f0209": [
+      {
+       "object_id": "P1001f0209-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.856,
+       "bbox": [
+        0,
+        186,
+        247,
+        316
+       ]
+      },
+      {
+       "object_id": "P1001f0209-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "wood"
+       },
+       "description": "brown house made of wood",
+       "confidence": 0.802,
+       "bbox": [
+        399,
+        243,
+        542,
+        322
+       ]
+      },
+      {
+       "object_id": "P1001f0209-obj-3",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "vines"
+       },
+       "description": "green hedge made of vines",
+       "confidence": 0.523,
+       "bbox": [
+        470,
+        278,
+        639,
+        327
+       ]
+      }
+     ],
+     "robot_P1003f0647": [
+      {
+       "object_id": "P1003f0647-obj-1",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "ivy"
+       },
+       "description": "green hedge made of ivy",
+       "confidence": 0.776,
+       "bbox": [
+        0,
+        238,
+        444,
+        354
+       ]
+      },
+      {
+       "object_id": "P1003f0647-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "wood stone"
+       },
+       "description": "brown house made of wood stone",
+       "confidence": 0.573,
+       "bbox": [
+        20,
+        200,
+        320,
+        290
+       ]
+      },
+      {
+       "object_id": "P1003f0647-obj-3",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.537,
+       "bbox": [
+        332,
+        262,
+        435,
+        303
+       ]
+      },
+      {
+       "object_id": "P1003f0647-obj-4",
+       "label": "street lamp",
+       "attributes": {
+        "color": "gray",
+        "material": "wood"
+       },
+       "description": "gray street lamp made of wood",
+       "confidence": 0.483,
+       "bbox": [
+        365,
+        83,
+        407,
+        329
+       ]
+      }
+     ],
+     "robot_P1001f0554": [
+      {
+       "object_id": "P1001f0554-obj-1",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "hedges"
+       },
+       "description": "green hedge made of hedges",
+       "confidence": 0.819,
+       "bbox": [
+        385,
+        209,
+        639,
+        345
+       ]
+      },
+      {
+       "object_id": "P1001f0554-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "brick"
+       },
+       "description": "blue house made of brick",
+       "confidence": 0.679,
+       "bbox": [
+        467,
+        151,
+        640,
+        234
+       ]
+      },
+      {
+       "object_id": "P1001f0554-obj-3",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.523,
+       "bbox": [
+        1,
+        213,
+        152,
+        311
+       ]
+      }
+     ],
+     "robot_P1003f0623": [
+      {
+       "object_id": "P1003f0623-obj-1",
+       "label": "car",
+       "attributes": {
+        "color": "white",
+        "material": "plastic"
+       },
+       "description": "white car made of plastic",
+       "confidence": 0.726,
+       "bbox": [
+        553,
+        300,
+        622,
+        333
+       ]
+      },
+      {
+       "object_id": "P1003f0623-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "ivy"
+       },
+       "description": "green hedge made of ivy",
+       "confidence": 0.616,
+       "bbox": [
+        0,
+        251,
+        418,
+        351
+       ]
+      },
+      {
+       "object_id": "P1003f0623-obj-3",
+       "label": "street lamp",
+       "attributes": {
+        "color": "white",
+        "material": "metal"
+       },
+       "description": "white street lamp made of metal",
+       "confidence": 0.592,
+       "bbox": [
+        342,
+        113,
+        374,
+        329
+       ]
+      },
+      {
+       "object_id": "P1003f0623-obj-4",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "thatched roof"
+       },
+       "description": "brown house made of thatched roof",
+       "confidence": 0.563,
+       "bbox": [
+        1,
+        209,
+        303,
+        293
+       ]
+      },
+      {
+       "object_id": "P1003f0623-obj-5",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.479,
+       "bbox": [
+        313,
+        264,
+        410,
+        306
+       ]
+      }
+     ]
+    },
+    "links": [
+     {
+      "robots": [
+       "robot_P1003f0606",
+       "robot_P1003f0623"
+      ],
+      "objects": [
+       "robot_P1003f0606-view",
+       "robot_P1003f0623-view"
+      ],
+      "label": "view",
+      "confidence": 0.835
+     },
+     {
+      "robots": [
+       "robot_P1003f0606",
+       "robot_P1003f0647"
+      ],
+      "objects": [
+       "robot_P1003f0606-view",
+       "robot_P1003f0647-view"
+      ],
+      "label": "view",
+      "confidence": 0.813
+     },
+     {
+      "robots": [
+       "robot_P1003f0623",
+       "robot_P1003f0647"
+      ],
+      "objects": [
+       "robot_P1003f0623-view",
+       "robot_P1003f0647-view"
+      ],
+      "label": "view",
+      "confidence": 0.854
+     }
+    ],
+    "target_hits": {
+     "robot_P1003f0623": {
+      "object": "P1003f0623-obj-1",
+      "confidence": 0.588
+     }
+    },
+    "route": [
+     {
+      "robot": "robot_P1003f0623",
+      "object": "robot_P1003f0623-view",
+      "label": "view",
+      "is_target": false
+     },
+     {
+      "robot": "robot_P1003f0623",
+      "object": "P1003f0623-obj-1",
+      "label": "car",
+      "is_target": true
+     }
+    ]
+   }
+  },
+  {
+   "case_id": "case_020",
+   "kind": "positive",
+   "group": null,
+   "outcome": "missed (no route)",
+   "links_made": 1,
+   "links_true": 1,
+   "linkable_pairs": 6,
+   "linkable_pairs_found": 1,
+   "route_hops": [],
+   "links": [
+    {
+     "robots": [
+      "robot_P1001f1852",
+      "robot_P1001f1863"
+     ],
+     "objects": [
+      "robot_P1001f1852-view",
+      "robot_P1001f1863-view"
+     ],
+     "label": "view",
+     "confidence": 0.913,
+     "true": true,
+     "view_overlap": 0.91
+    }
+   ],
+   "run": {
+    "data_sent": {
+     "total_kb": 423.2,
+     "pictures_kb": 418.1
+    },
+    "objects": {
+     "robot_P1001f2021": [
+      {
+       "object_id": "P1001f2021-obj-1",
+       "label": "car",
+       "attributes": {
+        "color": "red",
+        "material": "plastic"
+       },
+       "description": "red car made of plastic",
+       "confidence": 0.775,
+       "bbox": [
+        450,
+        254,
+        635,
+        341
+       ]
+      },
+      {
+       "object_id": "P1001f2021-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.753,
+       "bbox": [
+        0,
+        221,
+        142,
+        294
+       ]
+      },
+      {
+       "object_id": "P1001f2021-obj-3",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "pine needles"
+       },
+       "description": "green hedge made of pine needles",
+       "confidence": 0.567,
+       "bbox": [
+        462,
+        207,
+        639,
+        466
+       ]
+      },
+      {
+       "object_id": "P1001f2021-obj-4",
+       "label": "pole",
+       "attributes": {
+        "color": "blue",
+        "material": "metal"
+       },
+       "description": "blue pole made of metal",
+       "confidence": 0.487,
+       "bbox": [
+        130,
+        149,
+        164,
+        324
+       ]
+      }
+     ],
+     "robot_P1001f2372": [
+      {
+       "object_id": "P1001f2372-obj-1",
+       "label": "car",
+       "attributes": {
+        "color": "red",
+        "material": "metal"
+       },
+       "description": "red car made of metal",
+       "confidence": 0.853,
+       "bbox": [
+        0,
+        169,
+        202,
+        379
+       ]
+      },
+      {
+       "object_id": "P1001f2372-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "bushes"
+       },
+       "description": "green hedge made of bushes",
+       "confidence": 0.635,
+       "bbox": [
+        404,
+        289,
+        596,
+        327
+       ]
+      },
+      {
+       "object_id": "P1001f2372-obj-3",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.543,
+       "bbox": [
+        538,
+        226,
+        616,
+        277
+       ]
+      },
+      {
+       "object_id": "P1001f2372-obj-4",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.504,
+       "bbox": [
+        248,
+        252,
+        365,
+        324
+       ]
+      }
+     ],
+     "robot_P1001f0705": [
+      {
+       "object_id": "P1001f0705-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.823,
+       "bbox": [
+        560,
+        116,
+        639,
+        317
+       ]
+      },
+      {
+       "object_id": "P1001f0705-obj-2",
+       "label": "car",
+       "attributes": {
+        "color": "white",
+        "material": "metal"
+       },
+       "description": "white car made of metal",
+       "confidence": 0.697,
+       "bbox": [
+        0,
+        136,
+        210,
+        417
+       ]
+      },
+      {
+       "object_id": "P1001f0705-obj-3",
+       "label": "car",
+       "attributes": {
+        "color": "blue",
+        "material": "metal"
+       },
+       "description": "blue car made of metal",
+       "confidence": 0.599,
+       "bbox": [
+        392,
+        292,
+        494,
+        327
+       ]
+      },
+      {
+       "object_id": "P1001f0705-obj-4",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "grass"
+       },
+       "description": "green hedge made of grass",
+       "confidence": 0.565,
+       "bbox": [
+        386,
+        313,
+        639,
+        436
+       ]
+      },
+      {
+       "object_id": "P1001f0705-obj-5",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.487,
+       "bbox": [
+        415,
+        271,
+        547,
+        309
+       ]
+      }
+     ],
+     "robot_P1001f1863": [
+      {
+       "object_id": "P1001f1863-obj-1",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "plastic"
+       },
+       "description": "green hedge made of plastic",
+       "confidence": 0.661,
+       "bbox": [
+        0,
+        397,
+        640,
+        639
+       ]
+      },
+      {
+       "object_id": "P1001f1863-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.605,
+       "bbox": [
+        349,
+        210,
+        639,
+        331
+       ]
+      },
+      {
+       "object_id": "P1001f1863-obj-3",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.539,
+       "bbox": [
+        157,
+        271,
+        231,
+        309
+       ]
+      },
+      {
+       "object_id": "P1001f1863-obj-4",
+       "label": "pole",
+       "attributes": {
+        "color": "black",
+        "material": "wood"
+       },
+       "description": "black pole made of wood",
+       "confidence": 0.463,
+       "bbox": [
+        268,
+        61,
+        318,
+        330
+       ]
+      },
+      {
+       "object_id": "P1001f1863-obj-5",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.452,
+       "bbox": [
+        15,
+        262,
+        151,
+        328
+       ]
+      }
+     ],
+     "robot_P1003f0782": [
+      {
+       "object_id": "P1003f0782-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.866,
+       "bbox": [
+        436,
+        258,
+        640,
+        328
+       ]
+      },
+      {
+       "object_id": "P1003f0782-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "ivy"
+       },
+       "description": "green hedge made of ivy",
+       "confidence": 0.775,
+       "bbox": [
+        0,
+        59,
+        306,
+        475
+       ]
+      }
+     ],
+     "robot_P1001f1852": [
+      {
+       "object_id": "P1001f1852-obj-1",
+       "label": "fence",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue fence made of wood",
+       "confidence": 0.738,
+       "bbox": [
+        333,
+        301,
+        639,
+        335
+       ]
+      },
+      {
+       "object_id": "P1001f1852-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.707,
+       "bbox": [
+        335,
+        227,
+        636,
+        333
+       ]
+      },
+      {
+       "object_id": "P1001f1852-obj-3",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.525,
+       "bbox": [
+        151,
+        274,
+        226,
+        312
+       ]
+      },
+      {
+       "object_id": "P1001f1852-obj-4",
+       "label": "street lamp",
+       "attributes": {
+        "color": "black",
+        "material": "metal"
+       },
+       "description": "black street lamp made of metal",
+       "confidence": 0.472,
+       "bbox": [
+        269,
+        99,
+        311,
+        333
+       ]
+      },
+      {
+       "object_id": "P1001f1852-obj-5",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "bamboo"
+       },
+       "description": "green hedge made of bamboo",
+       "confidence": 0.464,
+       "bbox": [
+        0,
+        288,
+        42,
+        333
+       ]
+      }
+     ]
+    },
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f1852",
+       "robot_P1001f1863"
+      ],
+      "objects": [
+       "robot_P1001f1852-view",
+       "robot_P1001f1863-view"
+      ],
+      "label": "view",
+      "confidence": 0.913
+     }
+    ],
+    "target_hits": {
+     "robot_P1001f1852": {
+      "object": "P1001f1852-obj-1",
+      "confidence": 0.48
+     }
+    },
+    "route": null
+   }
+  },
+  {
+   "case_id": "case_021",
+   "kind": "negative",
+   "group": null,
+   "outcome": "correct (no route)",
+   "links_made": 0,
+   "links_true": 0,
+   "linkable_pairs": 0,
+   "linkable_pairs_found": 0,
+   "route_hops": [],
+   "links": [],
+   "run": {
+    "data_sent": {
+     "total_kb": 248.5,
+     "pictures_kb": 246.3
+    },
+    "objects": {
+     "robot_P1003f0102": [
+      {
+       "object_id": "P1003f0102-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.733,
+       "bbox": [
+        254,
+        246,
+        440,
+        335
+       ]
+      },
+      {
+       "object_id": "P1003f0102-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "conifer"
+       },
+       "description": "green hedge made of conifer",
+       "confidence": 0.645,
+       "bbox": [
+        1,
+        252,
+        324,
+        388
+       ]
+      }
+     ],
+     "robot_P1001f2279": [
+      {
+       "object_id": "P1001f2279-obj-1",
+       "label": "fence",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue fence made of wood",
+       "confidence": 0.843,
+       "bbox": [
+        262,
+        292,
+        639,
+        353
+       ]
+      },
+      {
+       "object_id": "P1001f2279-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.458,
+       "bbox": [
+        456,
+        235,
+        639,
+        349
+       ]
+      }
+     ],
+     "robot_P1001f0993": [
+      {
+       "object_id": "P1001f0993-obj-1",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "plastic"
+       },
+       "description": "green hedge made of plastic",
+       "confidence": 0.599,
+       "bbox": [
+        49,
+        298,
+        194,
+        330
+       ]
+      },
+      {
+       "object_id": "P1001f0993-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "gray",
+        "material": "wood"
+       },
+       "description": "gray house made of wood",
+       "confidence": 0.46,
+       "bbox": [
+        0,
+        239,
+        92,
+        329
+       ]
+      }
+     ],
+     "robot_P1001f1402": [
+      {
+       "object_id": "P1001f1402-obj-1",
+       "label": "chimney",
+       "attributes": {
+        "color": "black",
+        "material": "brick"
+       },
+       "description": "black chimney made of brick",
+       "confidence": 0.525,
+       "bbox": [
+        218,
+        0,
+        639,
+        376
+       ]
+      }
+     ],
+     "robot_P1003f0606": [
+      {
+       "object_id": "P1003f0606-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "green",
+        "material": "thatched roof"
+       },
+       "description": "green house made of thatched roof",
+       "confidence": 0.641,
+       "bbox": [
+        118,
+        226,
+        358,
+        296
+       ]
+      },
+      {
+       "object_id": "P1003f0606-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "vines"
+       },
+       "description": "green hedge made of vines",
+       "confidence": 0.531,
+       "bbox": [
+        0,
+        256,
+        469,
+        347
+       ]
+      }
+     ]
+    },
+    "links": [],
+    "target_hits": {
+     "robot_P1001f2279": {
+      "object": "P1001f2279-obj-1",
+      "confidence": 0.767
+     }
+    },
+    "route": null
+   }
+  },
+  {
+   "case_id": "case_022",
+   "kind": "negative",
+   "group": null,
+   "outcome": "correct (no route)",
+   "links_made": 0,
+   "links_true": 0,
+   "linkable_pairs": 0,
+   "linkable_pairs_found": 0,
+   "route_hops": [],
+   "links": [],
+   "run": {
+    "data_sent": {
+     "total_kb": 274.2,
+     "pictures_kb": 271.4
+    },
+    "objects": {
+     "robot_P1001f0146": [
+      {
+       "object_id": "P1001f0146-obj-1",
+       "label": "bench",
+       "attributes": {
+        "color": "brown",
+        "material": "wood"
+       },
+       "description": "brown bench made of wood",
+       "confidence": 0.706,
+       "bbox": [
+        521,
+        246,
+        589,
+        295
+       ]
+      },
+      {
+       "object_id": "P1001f0146-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.565,
+       "bbox": [
+        388,
+        0,
+        640,
+        305
+       ]
+      },
+      {
+       "object_id": "P1001f0146-obj-3",
+       "label": "road sign",
+       "attributes": {
+        "color": "red white",
+        "material": "metal"
+       },
+       "description": "red white road sign made of metal",
+       "confidence": 0.467,
+       "bbox": [
+        521,
+        246,
+        558,
+        294
+       ]
+      }
+     ],
+     "robot_P1001f1885": [
+      {
+       "object_id": "P1001f1885-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.578,
+       "bbox": [
+        383,
+        209,
+        638,
+        332
+       ]
+      },
+      {
+       "object_id": "P1001f1885-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.543,
+       "bbox": [
+        172,
+        267,
+        247,
+        305
+       ]
+      },
+      {
+       "object_id": "P1001f1885-obj-3",
+       "label": "fence",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue fence made of wood",
+       "confidence": 0.537,
+       "bbox": [
+        383,
+        281,
+        639,
+        335
+       ]
+      },
+      {
+       "object_id": "P1001f1885-obj-4",
+       "label": "pole",
+       "attributes": {
+        "color": "black",
+        "material": "metal"
+       },
+       "description": "black pole made of metal",
+       "confidence": 0.504,
+       "bbox": [
+        276,
+        1,
+        343,
+        332
+       ]
+      }
+     ],
+     "robot_P1001f1295": [
+      {
+       "object_id": "P1001f1295-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.769,
+       "bbox": [
+        387,
+        202,
+        639,
+        349
+       ]
+      },
+      {
+       "object_id": "P1001f1295-obj-2",
+       "label": "fence",
+       "attributes": {
+        "color": "blue",
+        "material": "plastic"
+       },
+       "description": "blue fence made of plastic",
+       "confidence": 0.693,
+       "bbox": [
+        381,
+        293,
+        639,
+        352
+       ]
+      },
+      {
+       "object_id": "P1001f1295-obj-3",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.594,
+       "bbox": [
+        0,
+        246,
+        141,
+        327
+       ]
+      }
+     ],
+     "robot_P1001f0930": [
+      {
+       "object_id": "P1001f0930-obj-1",
+       "label": "road sign",
+       "attributes": {
+        "color": "blue",
+        "material": "metal"
+       },
+       "description": "blue road sign made of metal",
+       "confidence": 0.633,
+       "bbox": [
+        227,
+        263,
+        259,
+        295
+       ]
+      },
+      {
+       "object_id": "P1001f0930-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "gray",
+        "material": "wood"
+       },
+       "description": "gray house made of wood",
+       "confidence": 0.529,
+       "bbox": [
+        0,
+        239,
+        97,
+        314
+       ]
+      },
+      {
+       "object_id": "P1001f0930-obj-3",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "hawthorn"
+       },
+       "description": "green hedge made of hawthorn",
+       "confidence": 0.472,
+       "bbox": [
+        387,
+        75,
+        639,
+        442
+       ]
+      }
+     ]
+    },
+    "links": [],
+    "target_hits": {
+     "robot_P1001f1885": {
+      "object": "P1001f1885-obj-4",
+      "confidence": 0.484
+     }
+    },
+    "route": null
+   }
+  },
+  {
+   "case_id": "case_023",
+   "kind": "negative",
+   "group": null,
+   "outcome": "correct (no route)",
+   "links_made": 0,
+   "links_true": 0,
+   "linkable_pairs": 0,
+   "linkable_pairs_found": 0,
+   "route_hops": [],
+   "links": [],
+   "run": {
+    "data_sent": {
+     "total_kb": 264.0,
+     "pictures_kb": 261.3
+    },
+    "objects": {
+     "robot_P1003f0118": [
+      {
+       "object_id": "P1003f0118-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "brick"
+       },
+       "description": "blue house made of brick",
+       "confidence": 0.825,
+       "bbox": [
+        0,
+        225,
+        273,
+        331
+       ]
+      },
+      {
+       "object_id": "P1003f0118-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "plastic"
+       },
+       "description": "green hedge made of plastic",
+       "confidence": 0.624,
+       "bbox": [
+        443,
+        294,
+        638,
+        329
+       ]
+      },
+      {
+       "object_id": "P1003f0118-obj-3",
+       "label": "street lamp",
+       "attributes": {
+        "color": "black",
+        "material": "metal"
+       },
+       "description": "black street lamp made of metal",
+       "confidence": 0.575,
+       "bbox": [
+        51,
+        0,
+        143,
+        541
+       ]
+      }
+     ],
+     "robot_P1001f1683": [
+      {
+       "object_id": "P1001f1683-obj-1",
+       "label": "fence",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white fence made of wood",
+       "confidence": 0.835,
+       "bbox": [
+        414,
+        219,
+        639,
+        415
+       ]
+      },
+      {
+       "object_id": "P1001f1683-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "plants"
+       },
+       "description": "green hedge made of plants",
+       "confidence": 0.494,
+       "bbox": [
+        0,
+        292,
+        136,
+        329
+       ]
+      },
+      {
+       "object_id": "P1001f1683-obj-3",
+       "label": "street lamp",
+       "attributes": {
+        "color": "white",
+        "material": "metal"
+       },
+       "description": "white street lamp made of metal",
+       "confidence": 0.464,
+       "bbox": [
+        336,
+        142,
+        376,
+        325
+       ]
+      }
+     ],
+     "robot_P1003f1421": [
+      {
+       "object_id": "P1003f1421-obj-1",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "trees"
+       },
+       "description": "green hedge made of trees",
+       "confidence": 0.782,
+       "bbox": [
+        415,
+        84,
+        639,
+        365
+       ]
+      },
+      {
+       "object_id": "P1003f1421-obj-2",
+       "label": "road sign",
+       "attributes": {
+        "color": "black",
+        "material": "metal"
+       },
+       "description": "black road sign made of metal",
+       "confidence": 0.573,
+       "bbox": [
+        320,
+        370,
+        639,
+        568
+       ]
+      },
+      {
+       "object_id": "P1003f1421-obj-3",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "brick"
+       },
+       "description": "brown house made of brick",
+       "confidence": 0.551,
+       "bbox": [
+        1,
+        151,
+        395,
+        343
+       ]
+      }
+     ],
+     "robot_P1001f0113": [
+      {
+       "object_id": "P1001f0113-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.722,
+       "bbox": [
+        1,
+        0,
+        481,
+        313
+       ]
+      },
+      {
+       "object_id": "P1001f0113-obj-2",
+       "label": "trash can",
+       "attributes": {
+        "color": "blue",
+        "material": "plastic"
+       },
+       "description": "blue trash can made of plastic",
+       "confidence": 0.565,
+       "bbox": [
+        70,
+        253,
+        103,
+        314
+       ]
+      },
+      {
+       "object_id": "P1001f0113-obj-3",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "plastic"
+       },
+       "description": "green hedge made of plastic",
+       "confidence": 0.499,
+       "bbox": [
+        68,
+        257,
+        442,
+        338
+       ]
+      }
+     ]
+    },
+    "links": [],
+    "target_hits": {
+     "robot_P1001f1683": {
+      "object": "P1001f1683-obj-1",
+      "confidence": 0.785
+     }
+    },
+    "route": null
+   }
+  },
+  {
+   "case_id": "case_024",
+   "kind": "negative",
+   "group": null,
+   "outcome": "correct (no route)",
+   "links_made": 0,
+   "links_true": 0,
+   "linkable_pairs": 0,
+   "linkable_pairs_found": 0,
+   "route_hops": [],
+   "links": [],
+   "run": {
+    "data_sent": {
+     "total_kb": 283.8,
+     "pictures_kb": 280.0
+    },
+    "objects": {
+     "robot_P1003f0237": [
+      {
+       "object_id": "P1003f0237-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.664,
+       "bbox": [
+        316,
+        277,
+        431,
+        317
+       ]
+      },
+      {
+       "object_id": "P1003f0237-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "gray",
+        "material": "wood"
+       },
+       "description": "gray house made of wood",
+       "confidence": 0.529,
+       "bbox": [
+        569,
+        198,
+        640,
+        318
+       ]
+      },
+      {
+       "object_id": "P1003f0237-obj-3",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "bamboo"
+       },
+       "description": "green hedge made of bamboo",
+       "confidence": 0.506,
+       "bbox": [
+        0,
+        276,
+        216,
+        338
+       ]
+      },
+      {
+       "object_id": "P1003f0237-obj-4",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "conifer"
+       },
+       "description": "green hedge made of conifer",
+       "confidence": 0.472,
+       "bbox": [
+        497,
+        97,
+        600,
+        318
+       ]
+      }
+     ],
+     "robot_P1001f0768": [
+      {
+       "object_id": "P1001f0768-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.783,
+       "bbox": [
+        422,
+        240,
+        640,
+        303
+       ]
+      },
+      {
+       "object_id": "P1001f0768-obj-2",
+       "label": "car",
+       "attributes": {
+        "color": "black",
+        "material": "plastic"
+       },
+       "description": "black car made of plastic",
+       "confidence": 0.702,
+       "bbox": [
+        593,
+        273,
+        640,
+        339
+       ]
+      },
+      {
+       "object_id": "P1001f0768-obj-3",
+       "label": "house",
+       "attributes": {
+        "color": "gray",
+        "material": "wood"
+       },
+       "description": "gray house made of wood",
+       "confidence": 0.518,
+       "bbox": [
+        0,
+        208,
+        96,
+        314
+       ]
+      },
+      {
+       "object_id": "P1001f0768-obj-4",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "buxus sempervirens"
+       },
+       "description": "green hedge made of buxus sempervirens",
+       "confidence": 0.499,
+       "bbox": [
+        343,
+        259,
+        445,
+        349
+       ]
+      },
+      {
+       "object_id": "P1001f0768-obj-5",
+       "label": "pole",
+       "attributes": {
+        "color": "gray",
+        "material": "wood"
+       },
+       "description": "gray pole made of wood",
+       "confidence": 0.482,
+       "bbox": [
+        262,
+        34,
+        317,
+        333
+       ]
+      }
+     ],
+     "robot_P1001f0809": [
+      {
+       "object_id": "P1001f0809-obj-1",
+       "label": "pole",
+       "attributes": {
+        "color": "black",
+        "material": "wood"
+       },
+       "description": "black pole made of wood",
+       "confidence": 0.668,
+       "bbox": [
+        135,
+        1,
+        168,
+        395
+       ]
+      },
+      {
+       "object_id": "P1001f0809-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "conifer"
+       },
+       "description": "green hedge made of conifer",
+       "confidence": 0.647,
+       "bbox": [
+        1,
+        356,
+        397,
+        639
+       ]
+      },
+      {
+       "object_id": "P1001f0809-obj-3",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "wood"
+       },
+       "description": "brown house made of wood",
+       "confidence": 0.587,
+       "bbox": [
+        1,
+        194,
+        125,
+        316
+       ]
+      },
+      {
+       "object_id": "P1001f0809-obj-4",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "hawthorn"
+       },
+       "description": "green hedge made of hawthorn",
+       "confidence": 0.557,
+       "bbox": [
+        346,
+        21,
+        639,
+        465
+       ]
+      }
+     ],
+     "robot_P1003f1295": [
+      {
+       "object_id": "P1003f1295-obj-1",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "ivy"
+       },
+       "description": "green hedge made of ivy",
+       "confidence": 0.79,
+       "bbox": [
+        51,
+        262,
+        306,
+        350
+       ]
+      },
+      {
+       "object_id": "P1003f1295-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.722,
+       "bbox": [
+        472,
+        244,
+        639,
+        329
+       ]
+      },
+      {
+       "object_id": "P1003f1295-obj-3",
+       "label": "fence",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white fence made of wood",
+       "confidence": 0.56,
+       "bbox": [
+        0,
+        288,
+        64,
+        337
+       ]
+      },
+      {
+       "object_id": "P1003f1295-obj-4",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "wood"
+       },
+       "description": "brown house made of wood",
+       "confidence": 0.51,
+       "bbox": [
+        0,
+        174,
+        108,
+        324
+       ]
+      },
+      {
+       "object_id": "P1003f1295-obj-5",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "wood"
+       },
+       "description": "brown house made of wood",
+       "confidence": 0.457,
+       "bbox": [
+        77,
+        227,
+        194,
+        284
+       ]
+      }
+     ]
+    },
+    "links": [],
+    "target_hits": {
+     "robot_P1001f0768": {
+      "object": "P1001f0768-obj-2",
+      "confidence": 0.414
+     }
+    },
+    "route": null
+   }
+  },
+  {
+   "case_id": "case_025",
+   "kind": "negative",
+   "group": null,
+   "outcome": "correct (no route)",
+   "links_made": 0,
+   "links_true": 0,
+   "linkable_pairs": 0,
+   "linkable_pairs_found": 0,
+   "route_hops": [],
+   "links": [],
+   "run": {
+    "data_sent": {
+     "total_kb": 210.7,
+     "pictures_kb": 207.6
+    },
+    "objects": {
+     "robot_P1001f1051": [
+      {
+       "object_id": "P1001f1051-obj-1",
+       "label": "car",
+       "attributes": {
+        "color": "blue",
+        "material": "plastic"
+       },
+       "description": "blue car made of plastic",
+       "confidence": 0.65,
+       "bbox": [
+        26,
+        247,
+        268,
+        374
+       ]
+      }
+     ],
+     "robot_P1001f2709": [
+      {
+       "object_id": "P1001f2709-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood stone"
+       },
+       "description": "white house made of wood stone",
+       "confidence": 0.834,
+       "bbox": [
+        127,
+        219,
+        268,
+        291
+       ]
+      },
+      {
+       "object_id": "P1001f2709-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "holly"
+       },
+       "description": "green hedge made of holly",
+       "confidence": 0.763,
+       "bbox": [
+        0,
+        252,
+        193,
+        343
+       ]
+      },
+      {
+       "object_id": "P1001f2709-obj-3",
+       "label": "fence",
+       "attributes": {
+        "color": "black",
+        "material": "wood"
+       },
+       "description": "black fence made of wood",
+       "confidence": 0.716,
+       "bbox": [
+        353,
+        0,
+        639,
+        470
+       ]
+      }
+     ],
+     "robot_P1003f1295": [
+      {
+       "object_id": "P1003f1295-obj-1",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "ivy"
+       },
+       "description": "green hedge made of ivy",
+       "confidence": 0.79,
+       "bbox": [
+        51,
+        262,
+        306,
+        350
+       ]
+      },
+      {
+       "object_id": "P1003f1295-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.722,
+       "bbox": [
+        472,
+        244,
+        639,
+        329
+       ]
+      },
+      {
+       "object_id": "P1003f1295-obj-3",
+       "label": "fence",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white fence made of wood",
+       "confidence": 0.56,
+       "bbox": [
+        0,
+        288,
+        64,
+        337
+       ]
+      },
+      {
+       "object_id": "P1003f1295-obj-4",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "wood"
+       },
+       "description": "brown house made of wood",
+       "confidence": 0.51,
+       "bbox": [
+        0,
+        174,
+        108,
+        324
+       ]
+      },
+      {
+       "object_id": "P1003f1295-obj-5",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "wood"
+       },
+       "description": "brown house made of wood",
+       "confidence": 0.457,
+       "bbox": [
+        77,
+        227,
+        194,
+        284
+       ]
+      }
+     ],
+     "robot_P1001f2645": [
+      {
+       "object_id": "P1001f2645-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.767,
+       "bbox": [
+        292,
+        0,
+        639,
+        416
+       ]
+      },
+      {
+       "object_id": "P1001f2645-obj-2",
+       "label": "pole",
+       "attributes": {
+        "color": "blue",
+        "material": "metal"
+       },
+       "description": "blue pole made of metal",
+       "confidence": 0.704,
+       "bbox": [
+        354,
+        60,
+        386,
+        358
+       ]
+      },
+      {
+       "object_id": "P1001f2645-obj-3",
+       "label": "fence",
+       "attributes": {
+        "color": "gray",
+        "material": "wood"
+       },
+       "description": "gray fence made of wood",
+       "confidence": 0.569,
+       "bbox": [
+        357,
+        211,
+        639,
+        421
+       ]
+      },
+      {
+       "object_id": "P1001f2645-obj-4",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "greenery"
+       },
+       "description": "green hedge made of greenery",
+       "confidence": 0.514,
+       "bbox": [
+        242,
+        293,
+        317,
+        328
+       ]
+      },
+      {
+       "object_id": "P1001f2645-obj-5",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "brick"
+       },
+       "description": "blue house made of brick",
+       "confidence": 0.503,
+       "bbox": [
+        98,
+        229,
+        296,
+        318
+       ]
+      }
+     ]
+    },
+    "links": [],
+    "target_hits": {
+     "robot_P1001f2645": {
+      "object": "P1001f2645-obj-2",
+      "confidence": 0.422
+     }
+    },
+    "route": null
+   }
+  },
+  {
+   "case_id": "case_026",
+   "kind": "negative",
+   "group": null,
+   "outcome": "correct (no route)",
+   "links_made": 1,
+   "links_true": 1,
+   "linkable_pairs": 1,
+   "linkable_pairs_found": 1,
+   "route_hops": [],
+   "links": [
+    {
+     "robots": [
+      "robot_P1003f0280",
+      "robot_P1003f0310"
+     ],
+     "objects": [
+      "robot_P1003f0280-view",
+      "robot_P1003f0310-view"
+     ],
+     "label": "view",
+     "confidence": 0.796,
+     "true": true,
+     "view_overlap": 0.92
+    }
+   ],
+   "run": {
+    "data_sent": {
+     "total_kb": 308.0,
+     "pictures_kb": 304.2
+    },
+    "objects": {
+     "robot_P1003f0310": [
+      {
+       "object_id": "P1003f0310-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.773,
+       "bbox": [
+        493,
+        179,
+        640,
+        333
+       ]
+      },
+      {
+       "object_id": "P1003f0310-obj-2",
+       "label": "car",
+       "attributes": {
+        "color": "red",
+        "material": "plastic"
+       },
+       "description": "red car made of plastic",
+       "confidence": 0.763,
+       "bbox": [
+        27,
+        299,
+        105,
+        335
+       ]
+      },
+      {
+       "object_id": "P1003f0310-obj-3",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "wood"
+       },
+       "description": "brown house made of wood",
+       "confidence": 0.726,
+       "bbox": [
+        268,
+        272,
+        432,
+        311
+       ]
+      },
+      {
+       "object_id": "P1003f0310-obj-4",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.681,
+       "bbox": [
+        415,
+        260,
+        501,
+        307
+       ]
+      },
+      {
+       "object_id": "P1003f0310-obj-5",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.506,
+       "bbox": [
+        15,
+        266,
+        72,
+        299
+       ]
+      },
+      {
+       "object_id": "P1003f0310-obj-6",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.462,
+       "bbox": [
+        81,
+        274,
+        132,
+        310
+       ]
+      }
+     ],
+     "robot_P1003f1507": [
+      {
+       "object_id": "P1003f1507-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.771,
+       "bbox": [
+        0,
+        10,
+        89,
+        338
+       ]
+      },
+      {
+       "object_id": "P1003f1507-obj-2",
+       "label": "car",
+       "attributes": {
+        "color": "blue",
+        "material": "plastic"
+       },
+       "description": "blue car made of plastic",
+       "confidence": 0.742,
+       "bbox": [
+        188,
+        290,
+        309,
+        342
+       ]
+      },
+      {
+       "object_id": "P1003f1507-obj-3",
+       "label": "fence",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white fence made of wood",
+       "confidence": 0.594,
+       "bbox": [
+        0,
+        291,
+        216,
+        344
+       ]
+      }
+     ],
+     "robot_P1001f0924": [
+      {
+       "object_id": "P1001f0924-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.536,
+       "bbox": [
+        0,
+        243,
+        101,
+        309
+       ]
+      },
+      {
+       "object_id": "P1001f0924-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.456,
+       "bbox": [
+        82,
+        266,
+        191,
+        327
+       ]
+      }
+     ],
+     "robot_P1001f1462": [
+      {
+       "object_id": "P1001f1462-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "green",
+        "material": "wood"
+       },
+       "description": "green house made of wood",
+       "confidence": 0.811,
+       "bbox": [
+        239,
+        222,
+        521,
+        287
+       ]
+      },
+      {
+       "object_id": "P1001f1462-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "brick"
+       },
+       "description": "blue house made of brick",
+       "confidence": 0.645,
+       "bbox": [
+        0,
+        0,
+        228,
+        413
+       ]
+      },
+      {
+       "object_id": "P1001f1462-obj-3",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "hedges"
+       },
+       "description": "green hedge made of hedges",
+       "confidence": 0.622,
+       "bbox": [
+        165,
+        261,
+        638,
+        344
+       ]
+      }
+     ],
+     "robot_P1003f0280": [
+      {
+       "object_id": "P1003f0280-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "wood"
+       },
+       "description": "brown house made of wood",
+       "confidence": 0.715,
+       "bbox": [
+        329,
+        278,
+        479,
+        316
+       ]
+      },
+      {
+       "object_id": "P1003f0280-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "bamboo"
+       },
+       "description": "green hedge made of bamboo",
+       "confidence": 0.662,
+       "bbox": [
+        0,
+        285,
+        200,
+        337
+       ]
+      },
+      {
+       "object_id": "P1003f0280-obj-3",
+       "label": "pole",
+       "attributes": {
+        "color": "gray",
+        "material": "wood"
+       },
+       "description": "gray pole made of wood",
+       "confidence": 0.59,
+       "bbox": [
+        122,
+        113,
+        165,
+        330
+       ]
+      },
+      {
+       "object_id": "P1003f0280-obj-4",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.532,
+       "bbox": [
+        520,
+        198,
+        640,
+        315
+       ]
+      }
+     ]
+    },
+    "links": [
+     {
+      "robots": [
+       "robot_P1003f0280",
+       "robot_P1003f0310"
+      ],
+      "objects": [
+       "robot_P1003f0280-view",
+       "robot_P1003f0310-view"
+      ],
+      "label": "view",
+      "confidence": 0.796
+     }
+    ],
+    "target_hits": {
+     "robot_P1003f1507": {
+      "object": "P1003f1507-obj-3",
+      "confidence": 0.558
+     }
+    },
+    "route": null
+   }
+  },
+  {
+   "case_id": "case_027",
+   "kind": "negative",
+   "group": null,
+   "outcome": "correct (no route)",
+   "links_made": 0,
+   "links_true": 0,
+   "linkable_pairs": 0,
+   "linkable_pairs_found": 0,
+   "route_hops": [],
+   "links": [],
+   "run": {
+    "data_sent": {
+     "total_kb": 306.5,
+     "pictures_kb": 303.1
+    },
+    "objects": {
+     "robot_P1003f0137": [
+      {
+       "object_id": "P1003f0137-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "brick"
+       },
+       "description": "blue house made of brick",
+       "confidence": 0.672,
+       "bbox": [
+        355,
+        190,
+        639,
+        332
+       ]
+      },
+      {
+       "object_id": "P1003f0137-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "grass"
+       },
+       "description": "green hedge made of grass",
+       "confidence": 0.47,
+       "bbox": [
+        0,
+        370,
+        491,
+        639
+       ]
+      }
+     ],
+     "robot_P1001f1808": [
+      {
+       "object_id": "P1001f1808-obj-1",
+       "label": "fence",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white fence made of wood",
+       "confidence": 0.898,
+       "bbox": [
+        380,
+        228,
+        639,
+        415
+       ]
+      },
+      {
+       "object_id": "P1001f1808-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.612,
+       "bbox": [
+        203,
+        281,
+        252,
+        316
+       ]
+      }
+     ],
+     "robot_P1001f2721": [
+      {
+       "object_id": "P1001f2721-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood concrete"
+       },
+       "description": "white house made of wood concrete",
+       "confidence": 0.842,
+       "bbox": [
+        53,
+        203,
+        235,
+        279
+       ]
+      },
+      {
+       "object_id": "P1001f2721-obj-2",
+       "label": "chimney",
+       "attributes": {
+        "color": "black",
+        "material": "wood"
+       },
+       "description": "black chimney made of wood",
+       "confidence": 0.619,
+       "bbox": [
+        332,
+        0,
+        640,
+        541
+       ]
+      },
+      {
+       "object_id": "P1001f2721-obj-3",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "lime tree"
+       },
+       "description": "green hedge made of lime tree",
+       "confidence": 0.59,
+       "bbox": [
+        0,
+        255,
+        99,
+        344
+       ]
+      }
+     ],
+     "robot_P1001f0543": [
+      {
+       "object_id": "P1001f0543-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.832,
+       "bbox": [
+        444,
+        167,
+        639,
+        250
+       ]
+      },
+      {
+       "object_id": "P1001f0543-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "hedges"
+       },
+       "description": "green hedge made of hedges",
+       "confidence": 0.793,
+       "bbox": [
+        363,
+        233,
+        639,
+        339
+       ]
+      },
+      {
+       "object_id": "P1001f0543-obj-3",
+       "label": "street lamp",
+       "attributes": {
+        "color": "black",
+        "material": "metal"
+       },
+       "description": "black street lamp made of metal",
+       "confidence": 0.723,
+       "bbox": [
+        237,
+        1,
+        318,
+        341
+       ]
+      },
+      {
+       "object_id": "P1001f0543-obj-4",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "brick"
+       },
+       "description": "brown house made of brick",
+       "confidence": 0.461,
+       "bbox": [
+        18,
+        221,
+        108,
+        309
+       ]
+      }
+     ],
+     "robot_P1001f2645": [
+      {
+       "object_id": "P1001f2645-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.767,
+       "bbox": [
+        292,
+        0,
+        639,
+        416
+       ]
+      },
+      {
+       "object_id": "P1001f2645-obj-2",
+       "label": "pole",
+       "attributes": {
+        "color": "blue",
+        "material": "metal"
+       },
+       "description": "blue pole made of metal",
+       "confidence": 0.704,
+       "bbox": [
+        354,
+        60,
+        386,
+        358
+       ]
+      },
+      {
+       "object_id": "P1001f2645-obj-3",
+       "label": "fence",
+       "attributes": {
+        "color": "gray",
+        "material": "wood"
+       },
+       "description": "gray fence made of wood",
+       "confidence": 0.569,
+       "bbox": [
+        357,
+        211,
+        639,
+        421
+       ]
+      },
+      {
+       "object_id": "P1001f2645-obj-4",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "greenery"
+       },
+       "description": "green hedge made of greenery",
+       "confidence": 0.514,
+       "bbox": [
+        242,
+        293,
+        317,
+        328
+       ]
+      },
+      {
+       "object_id": "P1001f2645-obj-5",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "brick"
+       },
+       "description": "blue house made of brick",
+       "confidence": 0.503,
+       "bbox": [
+        98,
+        229,
+        296,
+        318
+       ]
+      }
+     ]
+    },
+    "links": [],
+    "target_hits": {
+     "robot_P1001f2645": {
+      "object": "P1001f2645-obj-2",
+      "confidence": 0.422
+     }
+    },
+    "route": null
+   }
+  },
+  {
+   "case_id": "case_028",
+   "kind": "negative",
+   "group": null,
+   "outcome": "correct (no route)",
+   "links_made": 0,
+   "links_true": 0,
+   "linkable_pairs": 0,
+   "linkable_pairs_found": 0,
+   "route_hops": [],
+   "links": [],
+   "run": {
+    "data_sent": {
+     "total_kb": 242.3,
+     "pictures_kb": 239.6
+    },
+    "objects": {
+     "robot_P1003f0526": [
+      {
+       "object_id": "P1003f0526-obj-1",
+       "label": "car",
+       "attributes": {
+        "color": "red",
+        "material": "plastic"
+       },
+       "description": "red car made of plastic",
+       "confidence": 0.756,
+       "bbox": [
+        0,
+        261,
+        153,
+        345
+       ]
+      },
+      {
+       "object_id": "P1003f0526-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood straw"
+       },
+       "description": "white house made of wood straw",
+       "confidence": 0.665,
+       "bbox": [
+        160,
+        239,
+        370,
+        296
+       ]
+      },
+      {
+       "object_id": "P1003f0526-obj-3",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.634,
+       "bbox": [
+        91,
+        249,
+        168,
+        283
+       ]
+      },
+      {
+       "object_id": "P1003f0526-obj-4",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "stone"
+       },
+       "description": "white house made of stone",
+       "confidence": 0.49,
+       "bbox": [
+        376,
+        261,
+        468,
+        301
+       ]
+      }
+     ],
+     "robot_P1001f0759": [
+      {
+       "object_id": "P1001f0759-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "gray",
+        "material": "wood stone"
+       },
+       "description": "gray house made of wood stone",
+       "confidence": 0.749,
+       "bbox": [
+        413,
+        246,
+        637,
+        305
+       ]
+      },
+      {
+       "object_id": "P1001f0759-obj-2",
+       "label": "car",
+       "attributes": {
+        "color": "black",
+        "material": "plastic"
+       },
+       "description": "black car made of plastic",
+       "confidence": 0.696,
+       "bbox": [
+        518,
+        251,
+        640,
+        338
+       ]
+      },
+      {
+       "object_id": "P1001f0759-obj-3",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "bamboo"
+       },
+       "description": "green hedge made of bamboo",
+       "confidence": 0.566,
+       "bbox": [
+        349,
+        273,
+        416,
+        343
+       ]
+      },
+      {
+       "object_id": "P1001f0759-obj-4",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.49,
+       "bbox": [
+        1,
+        211,
+        112,
+        313
+       ]
+      },
+      {
+       "object_id": "P1001f0759-obj-5",
+       "label": "pole",
+       "attributes": {
+        "color": "brown",
+        "material": "wood"
+       },
+       "description": "brown pole made of wood",
+       "confidence": 0.464,
+       "bbox": [
+        269,
+        72,
+        319,
+        331
+       ]
+      }
+     ],
+     "robot_P1001f1652": [
+      {
+       "object_id": "P1001f1652-obj-1",
+       "label": "car",
+       "attributes": {
+        "color": "blue",
+        "material": "plastic"
+       },
+       "description": "blue car made of plastic",
+       "confidence": 0.694,
+       "bbox": [
+        37,
+        294,
+        225,
+        350
+       ]
+      },
+      {
+       "object_id": "P1001f1652-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.615,
+       "bbox": [
+        0,
+        261,
+        37,
+        340
+       ]
+      }
+     ],
+     "robot_P1003f0077": [
+      {
+       "object_id": "P1003f0077-obj-1",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "bushes"
+       },
+       "description": "green hedge made of bushes",
+       "confidence": 0.451,
+       "bbox": [
+        0,
+        242,
+        162,
+        332
+       ]
+      }
+     ]
+    },
+    "links": [],
+    "target_hits": {
+     "robot_P1001f0759": {
+      "object": "P1001f0759-obj-5",
+      "confidence": 0.408
+     }
+    },
+    "route": null
+   }
+  },
+  {
+   "case_id": "case_029",
+   "kind": "negative",
+   "group": null,
+   "outcome": "correct (no route)",
+   "links_made": 0,
+   "links_true": 0,
+   "linkable_pairs": 0,
+   "linkable_pairs_found": 0,
+   "route_hops": [],
+   "links": [],
+   "run": {
+    "data_sent": {
+     "total_kb": 319.7,
+     "pictures_kb": 316.6
+    },
+    "objects": {
+     "robot_P1001f1676": [
+      {
+       "object_id": "P1001f1676-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.581,
+       "bbox": [
+        385,
+        193,
+        640,
+        422
+       ]
+      },
+      {
+       "object_id": "P1001f1676-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "bamboo"
+       },
+       "description": "green hedge made of bamboo",
+       "confidence": 0.552,
+       "bbox": [
+        1,
+        295,
+        140,
+        328
+       ]
+      }
+     ],
+     "robot_P1001f1402": [
+      {
+       "object_id": "P1001f1402-obj-1",
+       "label": "chimney",
+       "attributes": {
+        "color": "black",
+        "material": "brick"
+       },
+       "description": "black chimney made of brick",
+       "confidence": 0.525,
+       "bbox": [
+        218,
+        0,
+        639,
+        376
+       ]
+      }
+     ],
+     "robot_P1001f0665": [
+      {
+       "object_id": "P1001f0665-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.824,
+       "bbox": [
+        520,
+        107,
+        639,
+        319
+       ]
+      },
+      {
+       "object_id": "P1001f0665-obj-2",
+       "label": "car",
+       "attributes": {
+        "color": "blue",
+        "material": "plastic"
+       },
+       "description": "blue car made of plastic",
+       "confidence": 0.661,
+       "bbox": [
+        11,
+        251,
+        269,
+        372
+       ]
+      },
+      {
+       "object_id": "P1001f0665-obj-3",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.578,
+       "bbox": [
+        400,
+        275,
+        518,
+        311
+       ]
+      }
+     ],
+     "robot_P1001f1382": [
+      {
+       "object_id": "P1001f1382-obj-1",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "seaweed"
+       },
+       "description": "green hedge made of seaweed",
+       "confidence": 0.862,
+       "bbox": [
+        0,
+        345,
+        640,
+        639
+       ]
+      },
+      {
+       "object_id": "P1001f1382-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.576,
+       "bbox": [
+        41,
+        1,
+        639,
+        358
+       ]
+      }
+     ],
+     "robot_P1001f2517": [
+      {
+       "object_id": "P1001f2517-obj-1",
+       "label": "fence",
+       "attributes": {
+        "color": "blue yellow",
+        "material": "wood"
+       },
+       "description": "blue yellow fence made of wood",
+       "confidence": 0.786,
+       "bbox": [
+        1,
+        259,
+        187,
+        398
+       ]
+      },
+      {
+       "object_id": "P1001f2517-obj-2",
+       "label": "car",
+       "attributes": {
+        "color": "red",
+        "material": "plastic"
+       },
+       "description": "red car made of plastic",
+       "confidence": 0.775,
+       "bbox": [
+        244,
+        293,
+        326,
+        340
+       ]
+      },
+      {
+       "object_id": "P1001f2517-obj-3",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.705,
+       "bbox": [
+        516,
+        238,
+        640,
+        336
+       ]
+      },
+      {
+       "object_id": "P1001f2517-obj-4",
+       "label": "pole",
+       "attributes": {
+        "color": "gray",
+        "material": "wood"
+       },
+       "description": "gray pole made of wood",
+       "confidence": 0.611,
+       "bbox": [
+        390,
+        0,
+        523,
+        639
+       ]
+      },
+      {
+       "object_id": "P1001f2517-obj-5",
+       "label": "car",
+       "attributes": {
+        "color": "blue",
+        "material": "plastic"
+       },
+       "description": "blue car made of plastic",
+       "confidence": 0.549,
+       "bbox": [
+        586,
+        303,
+        640,
+        349
+       ]
+      },
+      {
+       "object_id": "P1001f2517-obj-6",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "plastic"
+       },
+       "description": "green hedge made of plastic",
+       "confidence": 0.474,
+       "bbox": [
+        506,
+        283,
+        557,
+        333
+       ]
+      }
+     ]
+    },
+    "links": [],
+    "target_hits": {
+     "robot_P1001f2517": {
+      "object": "P1001f2517-obj-1",
+      "confidence": 0.66
+     }
+    },
+    "route": null
+   }
+  },
+  {
+   "case_id": "case_030",
+   "kind": "negative",
+   "group": null,
+   "outcome": "correct (no route)",
+   "links_made": 0,
+   "links_true": 0,
+   "linkable_pairs": 0,
+   "linkable_pairs_found": 0,
+   "route_hops": [],
+   "links": [],
+   "run": {
+    "data_sent": {
+     "total_kb": 304.4,
+     "pictures_kb": 301.5
+    },
+    "objects": {
+     "robot_P1001f0887": [
+      {
+       "object_id": "P1001f0887-obj-1",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "hedges"
+       },
+       "description": "green hedge made of hedges",
+       "confidence": 0.738,
+       "bbox": [
+        341,
+        179,
+        639,
+        398
+       ]
+      },
+      {
+       "object_id": "P1001f0887-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.719,
+       "bbox": [
+        123,
+        267,
+        243,
+        320
+       ]
+      }
+     ],
+     "robot_P1001f0068": [
+      {
+       "object_id": "P1001f0068-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue house made of wood",
+       "confidence": 0.742,
+       "bbox": [
+        252,
+        26,
+        639,
+        356
+       ]
+      }
+     ],
+     "robot_P1003f1483": [
+      {
+       "object_id": "P1003f1483-obj-1",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.939,
+       "bbox": [
+        0,
+        141,
+        254,
+        337
+       ]
+      },
+      {
+       "object_id": "P1003f1483-obj-2",
+       "label": "bench",
+       "attributes": {
+        "color": "gray",
+        "material": "wood"
+       },
+       "description": "gray bench made of wood",
+       "confidence": 0.581,
+       "bbox": [
+        149,
+        398,
+        523,
+        639
+       ]
+      }
+     ],
+     "robot_P1001f1566": [
+      {
+       "object_id": "P1001f1566-obj-1",
+       "label": "fence",
+       "attributes": {
+        "color": "blue",
+        "material": "wood"
+       },
+       "description": "blue fence made of wood",
+       "confidence": 0.795,
+       "bbox": [
+        188,
+        274,
+        639,
+        359
+       ]
+      },
+      {
+       "object_id": "P1001f1566-obj-2",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.763,
+       "bbox": [
+        0,
+        0,
+        151,
+        476
+       ]
+      },
+      {
+       "object_id": "P1001f1566-obj-3",
+       "label": "house",
+       "attributes": {
+        "color": "blue white",
+        "material": "wood"
+       },
+       "description": "blue white house made of wood",
+       "confidence": 0.47,
+       "bbox": [
+        94,
+        187,
+        166,
+        333
+       ]
+      }
+     ],
+     "robot_P1003f0623": [
+      {
+       "object_id": "P1003f0623-obj-1",
+       "label": "car",
+       "attributes": {
+        "color": "white",
+        "material": "plastic"
+       },
+       "description": "white car made of plastic",
+       "confidence": 0.726,
+       "bbox": [
+        553,
+        300,
+        622,
+        333
+       ]
+      },
+      {
+       "object_id": "P1003f0623-obj-2",
+       "label": "hedge",
+       "attributes": {
+        "color": "green",
+        "material": "ivy"
+       },
+       "description": "green hedge made of ivy",
+       "confidence": 0.616,
+       "bbox": [
+        0,
+        251,
+        418,
+        351
+       ]
+      },
+      {
+       "object_id": "P1003f0623-obj-3",
+       "label": "street lamp",
+       "attributes": {
+        "color": "white",
+        "material": "metal"
+       },
+       "description": "white street lamp made of metal",
+       "confidence": 0.592,
+       "bbox": [
+        342,
+        113,
+        374,
+        329
+       ]
+      },
+      {
+       "object_id": "P1003f0623-obj-4",
+       "label": "house",
+       "attributes": {
+        "color": "brown",
+        "material": "thatched roof"
+       },
+       "description": "brown house made of thatched roof",
+       "confidence": 0.563,
+       "bbox": [
+        1,
+        209,
+        303,
+        293
+       ]
+      },
+      {
+       "object_id": "P1003f0623-obj-5",
+       "label": "house",
+       "attributes": {
+        "color": "white",
+        "material": "wood"
+       },
+       "description": "white house made of wood",
+       "confidence": 0.479,
+       "bbox": [
+        313,
+        264,
+        410,
+        306
+       ]
+      }
+     ]
+    },
+    "links": [],
+    "target_hits": {
+     "robot_P1001f1566": {
+      "object": "P1001f1566-obj-1",
+      "confidence": 0.747
+     }
+    },
+    "route": null
+   }
+  }
+ ]
+}

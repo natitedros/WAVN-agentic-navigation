@@ -1,0 +1,39 @@
+  msg-324  robot_P1003f0606 -> path_finder homing_request         target="a car"
+                [path_finder] robot_P1003f0606 wants to reach "a car". Asking all 5 robots what they see.
+  msg-325  path_finder -> all         observation_request    
+  msg-326  robot_P1003f0606 -> path_finder observation_report     "green house made of thatched roof", "green hedge made of vines"
+  msg-327  robot_P1001f0209 -> path_finder observation_report     "blue house made of wood", "brown house made of wood", "green hedge made of vines"
+  msg-328  robot_P1003f0647 -> path_finder observation_report     "green hedge made of ivy", "brown house made of wood stone", "white house made of wood", "gray street lamp made of wood"
+  msg-329  robot_P1001f0554 -> path_finder observation_report     "green hedge made of hedges", "blue house made of brick", "blue house made of wood"
+  msg-330  robot_P1003f0623 -> path_finder observation_report     "white car made of plastic", "green hedge made of ivy", "white street lamp made of metal", "brown house made of thatched roof", "white house made of wood"
+                [path_finder] All reports in. Looking for the target and for shared landmarks.
+                [path_finder] robot_P1003f0623 saw 1 object(s) of the target's kind (car). Asking robot_P1003f0623 whether one of them is the target.
+                [path_finder] Asking 5 robots for their photos.
+  msg-331  path_finder -> robot_P1003f0623 clarification_question Is one of these "a car"?  options=['P1003f0623-obj-1']
+  msg-332  path_finder -> robot_P1001f0209 photo_request          
+  msg-333  path_finder -> robot_P1001f0554 photo_request          
+  msg-334  path_finder -> robot_P1003f0606 photo_request          
+  msg-335  path_finder -> robot_P1003f0623 photo_request          
+  msg-336  path_finder -> robot_P1003f0647 photo_request          
+  msg-337  robot_P1003f0623 -> path_finder clarification_answer   picked=P1003f0623-obj-1 (0.81)
+                [path_finder] robot_P1003f0623 confirms P1003f0623-obj-1 is the target: "white car made of plastic" (confidence 0.59)
+  msg-338  robot_P1001f0209 -> path_finder photo_report           
+  msg-339  robot_P1001f0554 -> path_finder photo_report           
+  msg-340  robot_P1003f0606 -> path_finder photo_report           
+  msg-341  robot_P1003f0623 -> path_finder photo_report           
+  msg-342  robot_P1003f0647 -> path_finder photo_report           
+                [path_finder] Photos robot_P1001f0209 <-> robot_P1001f0554: 11 matching points. No link.
+                [path_finder] Photos robot_P1001f0209 <-> robot_P1003f0606: 0 matching points. No link.
+                [path_finder] Photos robot_P1001f0209 <-> robot_P1003f0623: 14 matching points. No link.
+                [path_finder] Photos robot_P1001f0209 <-> robot_P1003f0647: 10 matching points. No link.
+                [path_finder] Photos robot_P1001f0554 <-> robot_P1003f0606: 0 matching points. No link.
+                [path_finder] Photos robot_P1001f0554 <-> robot_P1003f0623: 10 matching points. No link.
+                [path_finder] Photos robot_P1001f0554 <-> robot_P1003f0647: 11 matching points. No link.
+                [path_finder] Photos robot_P1003f0606 <-> robot_P1003f0623: 101 matching points. Link (confidence 0.83).
+                [path_finder] Photos robot_P1003f0606 <-> robot_P1003f0647: 87 matching points. Link (confidence 0.81).
+                [path_finder] Photos robot_P1003f0623 <-> robot_P1003f0647: 117 matching points. Link (confidence 0.85).
+                [path_finder] Most trustworthy chain: robot_P1003f0606 -> robot_P1003f0623 -> target (overall confidence 0.49)
+  msg-343  path_finder -> robot_P1003f0606 route_instruction      robot_P1003f0623:"what robot_P1003f0623 sees" -> robot_P1003f0623:"white car made of plastic"
+  msg-344  robot_P1003f0606 -> path_finder progress_update        hop 1: reached
+  msg-345  robot_P1003f0606 -> path_finder progress_update        hop 2: reached
+                [path_finder] robot_P1003f0606 reached the target. Task done.

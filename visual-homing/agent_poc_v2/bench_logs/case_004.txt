@@ -1,0 +1,26 @@
+  msg-058  robot_P1001f1736 -> path_finder homing_request         target="a fence"
+                [path_finder] robot_P1001f1736 wants to reach "a fence". Asking all 3 robots what they see.
+  msg-059  path_finder -> all         observation_request    
+  msg-060  robot_P1001f1736 -> path_finder observation_report     "brown house made of wood", "black street lamp made of wood", "green hedge made of plants"
+  msg-061  robot_P1003f1403 -> path_finder observation_report     "brown house made of wood", "green hedge made of hedges", "green hedge made of fluorescent material"
+  msg-062  robot_P1001f1761 -> path_finder observation_report     "blue car made of metal", "blue house made of wood", "blue house made of wood", "blue fence made of wood", "green hedge made of plastic"
+                [path_finder] All reports in. Looking for the target and for shared landmarks.
+                [path_finder] robot_P1001f1761 saw 1 object(s) of the target's kind (fence). Asking robot_P1001f1761 whether one of them is the target.
+                [path_finder] Asking 3 robots for their photos.
+  msg-063  path_finder -> robot_P1001f1761 clarification_question Is one of these "a fence"?  options=['P1001f1761-obj-4']
+  msg-064  path_finder -> robot_P1001f1736 photo_request          
+  msg-065  path_finder -> robot_P1001f1761 photo_request          
+  msg-066  path_finder -> robot_P1003f1403 photo_request          
+  msg-067  robot_P1001f1761 -> path_finder clarification_answer   picked=P1001f1761-obj-4 (0.85)
+                [path_finder] robot_P1001f1761 confirms P1001f1761-obj-4 is the target: "blue fence made of wood" (confidence 0.44)
+  msg-068  robot_P1001f1736 -> path_finder photo_report           
+  msg-069  robot_P1001f1761 -> path_finder photo_report           
+  msg-070  robot_P1003f1403 -> path_finder photo_report           
+                [path_finder] Photos robot_P1001f1736 <-> robot_P1001f1761: 134 matching points. Link (confidence 0.87).
+                [path_finder] Photos robot_P1001f1736 <-> robot_P1003f1403: 10 matching points. No link.
+                [path_finder] Photos robot_P1001f1761 <-> robot_P1003f1403: 11 matching points. No link.
+                [path_finder] Most trustworthy chain: robot_P1001f1736 -> robot_P1001f1761 -> target (overall confidence 0.39)
+  msg-071  path_finder -> robot_P1001f1736 route_instruction      robot_P1001f1761:"what robot_P1001f1761 sees" -> robot_P1001f1761:"blue fence made of wood"
+  msg-072  robot_P1001f1736 -> path_finder progress_update        hop 1: reached
+  msg-073  robot_P1001f1736 -> path_finder progress_update        hop 2: reached
+                [path_finder] robot_P1001f1736 reached the target. Task done.

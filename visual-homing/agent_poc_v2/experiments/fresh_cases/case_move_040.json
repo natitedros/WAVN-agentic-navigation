@@ -1,0 +1,105 @@
+{
+ "group": "move",
+ "kind": "positive",
+ "expected": "route",
+ "robots": {
+  "robot_P1003f1385": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001385_lcam_front.png",
+  "robot_P1003f1397": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001397_lcam_front.png",
+  "robot_P1003f1265": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001265_lcam_front.png",
+  "robot_P1003f1511": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001511_lcam_front.png",
+  "robot_P1003f1153": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001153_lcam_front.png",
+  "robot_P1003f1469": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001469_lcam_front.png"
+ },
+ "frames": {
+  "robot_P1003f1385": "P1003f1385",
+  "robot_P1003f1397": "P1003f1397",
+  "robot_P1003f1265": "P1003f1265",
+  "robot_P1003f1511": "P1003f1511",
+  "robot_P1003f1153": "P1003f1153",
+  "robot_P1003f1469": "P1003f1469"
+ },
+ "requester": "robot_P1003f1385",
+ "target_uid": "obj-463",
+ "target_label": "fence",
+ "target_description": "fence",
+ "target_xyz": [
+  -35.7,
+  -119.74,
+  0.3
+ ],
+ "true_chain": [
+  "robot_P1003f1385",
+  "robot_P1003f1469",
+  "robot_P1003f1511"
+ ],
+ "moves_needed": [
+  {
+   "robot": "robot_P1003f1469",
+   "to_frame": "P1003f1441",
+   "metres": 4.0,
+   "links": [
+    "robot_P1003f1385",
+    "robot_P1003f1469"
+   ]
+  },
+  {
+   "robot": "robot_P1003f1511",
+   "to_frame": "P1003f1497",
+   "metres": 7.0,
+   "links": [
+    "robot_P1003f1469",
+    "robot_P1003f1511"
+   ]
+  }
+ ],
+ "can_move_to": {
+  "robot_P1003f1385": {
+   "P1003f1380": 2.1,
+   "P1003f1391": 2.4,
+   "P1003f1375": 4.2,
+   "P1003f1397": 4.6,
+   "P1003f1370": 6.6,
+   "P1003f1403": 6.8
+  },
+  "robot_P1003f1397": {
+   "P1003f1403": 2.2,
+   "P1003f1391": 2.2,
+   "P1003f1409": 4.4,
+   "P1003f1385": 4.6,
+   "P1003f1380": 6.6,
+   "P1003f1415": 6.8
+  },
+  "robot_P1003f1265": {
+   "P1003f1261": 2.0,
+   "P1003f1269": 2.1,
+   "P1003f1274": 4.3,
+   "P1003f1256": 4.3,
+   "P1003f1279": 6.6,
+   "P1003f1251": 6.6
+  },
+  "robot_P1003f1511": {
+   "P1003f1507": 2.1,
+   "P1003f1516": 2.5,
+   "P1003f1502": 4.5,
+   "P1003f1521": 4.9,
+   "P1003f1497": 7.0,
+   "P1003f1526": 7.4
+  },
+  "robot_P1003f1153": {
+   "P1003f1147": 2.0,
+   "P1003f1159": 2.1,
+   "P1003f1140": 4.2,
+   "P1003f1165": 4.3,
+   "P1003f1133": 6.5,
+   "P1003f1171": 6.8
+  },
+  "robot_P1003f1469": {
+   "P1003f1473": 2.1,
+   "P1003f1441": 4.0,
+   "P1003f1478": 4.6,
+   "P1003f1437": 6.0,
+   "P1003f1483": 7.2
+  }
+ },
+ "case_id": "case_move_040"
+}

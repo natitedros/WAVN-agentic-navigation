@@ -1,0 +1,4712 @@
+{
+ "A baseline": {
+  "summary": {
+   "cases": 30,
+   "links_made": 57,
+   "links_true": 18,
+   "link_precision": 0.316,
+   "link_recall": 0.275,
+   "route_success": "2/20",
+   "wrong_routes": "5/20",
+   "missed_routes": "13/20",
+   "false_routes_on_negatives": "4/10"
+  },
+  "old_summary": {
+   "cases": 30,
+   "link_precision": 0.175,
+   "link_recall": 0.25,
+   "route_success": "1/20",
+   "wrong_routes": "6/20",
+   "false_routes_on_negatives": "4/10"
+  },
+  "cases": [
+   {
+    "case_id": "case_001",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 3,
+    "links_true": 3,
+    "linkable_pairs": 4,
+    "linkable_pairs_found": 3,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f1344",
+       "robot_P1003f1274"
+      ],
+      "objects": [
+       "P1001f1344-obj-2",
+       "P1003f1274-obj-3"
+      ],
+      "label": "hedge",
+      "confidence": 0.253,
+      "true": true,
+      "shared_surface": [
+       0.15,
+       0.72
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1003f1274",
+       "robot_P1001f1270"
+      ],
+      "objects": [
+       "P1003f1274-obj-1",
+       "P1001f1270-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.296,
+      "true": true,
+      "shared_surface": [
+       0.57,
+       0.58
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1003f1274",
+       "robot_P1001f1353"
+      ],
+      "objects": [
+       "P1003f1274-obj-2",
+       "P1001f1353-obj-2"
+      ],
+      "label": "house",
+      "confidence": 0.29,
+      "true": true,
+      "shared_surface": [
+       0.56,
+       0.76
+      ]
+     }
+    ],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_002",
+    "kind": "positive",
+    "group": null,
+    "outcome": "WRONG route",
+    "links_made": 5,
+    "links_true": 3,
+    "linkable_pairs": 3,
+    "linkable_pairs_found": 1,
+    "route_hops": [
+     {
+      "robot": "robot_P1001f1628",
+      "object": "P1001f1628-obj-1",
+      "label": "house",
+      "is_target": false,
+      "ok": false
+     },
+     {
+      "robot": "robot_P1001f1628",
+      "object": "P1001f1628-obj-3",
+      "label": "car",
+      "is_target": true,
+      "ok": true
+     }
+    ],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f1628",
+       "robot_P1003f1360"
+      ],
+      "objects": [
+       "P1001f1628-obj-1",
+       "P1003f1360-obj-2"
+      ],
+      "label": "house",
+      "confidence": 0.776,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f1628",
+       "robot_P1003f1375"
+      ],
+      "objects": [
+       "P1001f1628-obj-1",
+       "P1003f1375-obj-2"
+      ],
+      "label": "house",
+      "confidence": 0.776,
+      "true": false,
+      "shared_surface": [
+       0.01,
+       0.01
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1003f1360",
+       "robot_P1003f1375"
+      ],
+      "objects": [
+       "P1003f1360-obj-1",
+       "P1003f1375-obj-1"
+      ],
+      "label": "fence",
+      "confidence": 0.871,
+      "true": true,
+      "shared_surface": [
+       0.11,
+       0.75
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1003f1360",
+       "robot_P1003f1375"
+      ],
+      "objects": [
+       "P1003f1360-obj-2",
+       "P1003f1375-obj-2"
+      ],
+      "label": "house",
+      "confidence": 0.777,
+      "true": true,
+      "shared_surface": [
+       0.61,
+       0.71
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1003f1360",
+       "robot_P1003f1375"
+      ],
+      "objects": [
+       "P1003f1360-obj-3",
+       "P1003f1375-obj-3"
+      ],
+      "label": "hedge",
+      "confidence": 0.736,
+      "true": true,
+      "shared_surface": [
+       0.51,
+       0.8
+      ]
+     }
+    ],
+    "old_outcome": "WRONG route"
+   },
+   {
+    "case_id": "case_003",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 4,
+    "links_true": 1,
+    "linkable_pairs": 4,
+    "linkable_pairs_found": 1,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f0930",
+       "robot_P1003f1171"
+      ],
+      "objects": [
+       "P1001f0930-obj-2",
+       "P1003f1171-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.265,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f1121",
+       "robot_P1003f1198"
+      ],
+      "objects": [
+       "P1001f1121-obj-2",
+       "P1003f1198-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.351,
+      "true": true,
+      "shared_surface": [
+       0.6,
+       0.95
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1003f1171",
+       "robot_P1003f1198"
+      ],
+      "objects": [
+       "P1003f1171-obj-4",
+       "P1003f1198-obj-2"
+      ],
+      "label": "hedge",
+      "confidence": 0.25,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1003f1171",
+       "robot_P1003f1370"
+      ],
+      "objects": [
+       "P1003f1171-obj-3",
+       "P1003f1370-obj-3"
+      ],
+      "label": "hedge",
+      "confidence": 0.295,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_004",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 1,
+    "links_true": 0,
+    "linkable_pairs": 1,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f1736",
+       "robot_P1003f1403"
+      ],
+      "objects": [
+       "P1001f1736-obj-1",
+       "P1003f1403-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.772,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_005",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 1,
+    "links_true": 0,
+    "linkable_pairs": 1,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f0214",
+       "robot_P1003f1415"
+      ],
+      "objects": [
+       "P1001f0214-obj-2",
+       "P1003f1415-obj-1"
+      ],
+      "label": "hedge",
+      "confidence": 0.57,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_006",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 1,
+    "links_true": 0,
+    "linkable_pairs": 3,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f2372",
+       "robot_P1003f0782"
+      ],
+      "objects": [
+       "P1001f2372-obj-3",
+       "P1003f0782-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.272,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_007",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 1,
+    "links_true": 0,
+    "linkable_pairs": 4,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1003f0897",
+       "robot_P1003f1019"
+      ],
+      "objects": [
+       "P1003f0897-obj-2",
+       "P1003f1019-obj-2"
+      ],
+      "label": "hedge",
+      "confidence": 0.508,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_008",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 1,
+    "links_true": 0,
+    "linkable_pairs": 1,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f1175",
+       "robot_P1001f1414"
+      ],
+      "objects": [
+       "P1001f1175-obj-1",
+       "P1001f1414-obj-4"
+      ],
+      "label": "house",
+      "confidence": 0.451,
+      "true": false,
+      "shared_surface": [
+       0.06,
+       0.16
+      ]
+     }
+    ],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_009",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 2,
+    "links_true": 2,
+    "linkable_pairs": 3,
+    "linkable_pairs_found": 1,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f2657",
+       "robot_P1001f2663"
+      ],
+      "objects": [
+       "P1001f2657-obj-1",
+       "P1001f2663-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.399,
+      "true": true,
+      "shared_surface": [
+       0.43,
+       0.93
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f2657",
+       "robot_P1001f2663"
+      ],
+      "objects": [
+       "P1001f2657-obj-2",
+       "P1001f2663-obj-2"
+      ],
+      "label": "house",
+      "confidence": 0.295,
+      "true": true,
+      "shared_surface": [
+       0.6,
+       0.77
+      ]
+     }
+    ],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_010",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 1,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_011",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 3,
+    "links_true": 0,
+    "linkable_pairs": 1,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f0477",
+       "robot_P1001f1042"
+      ],
+      "objects": [
+       "P1001f0477-obj-2",
+       "P1001f1042-obj-2"
+      ],
+      "label": "house",
+      "confidence": 0.282,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f0477",
+       "robot_P1001f2393"
+      ],
+      "objects": [
+       "P1001f0477-obj-2",
+       "P1001f2393-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.53,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f1042",
+       "robot_P1001f2393"
+      ],
+      "objects": [
+       "P1001f1042-obj-2",
+       "P1001f2393-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.265,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_012",
+    "kind": "positive",
+    "group": null,
+    "outcome": "WRONG route",
+    "links_made": 3,
+    "links_true": 2,
+    "linkable_pairs": 3,
+    "linkable_pairs_found": 2,
+    "route_hops": [
+     {
+      "robot": "robot_P1003f1279",
+      "object": "P1003f1279-obj-1",
+      "label": "house",
+      "is_target": false,
+      "ok": false
+     },
+     {
+      "robot": "robot_P1003f1279",
+      "object": "P1003f1279-obj-3",
+      "label": "fence",
+      "is_target": true,
+      "ok": true
+     }
+    ],
+    "links": [
+     {
+      "robots": [
+       "robot_P1003f1279",
+       "robot_P1003f1300"
+      ],
+      "objects": [
+       "P1003f1279-obj-2",
+       "P1003f1300-obj-2"
+      ],
+      "label": "house",
+      "confidence": 0.381,
+      "true": true,
+      "shared_surface": [
+       0.41,
+       0.81
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1003f1279",
+       "robot_P1003f1306"
+      ],
+      "objects": [
+       "P1003f1279-obj-1",
+       "P1003f1306-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.41,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1003f1300",
+       "robot_P1003f1306"
+      ],
+      "objects": [
+       "P1003f1300-obj-1",
+       "P1003f1306-obj-2"
+      ],
+      "label": "hedge",
+      "confidence": 0.772,
+      "true": true,
+      "shared_surface": [
+       0.4,
+       0.85
+      ]
+     }
+    ],
+    "old_outcome": "WRONG route"
+   },
+   {
+    "case_id": "case_013",
+    "kind": "positive",
+    "group": null,
+    "outcome": "correct route",
+    "links_made": 2,
+    "links_true": 2,
+    "linkable_pairs": 3,
+    "linkable_pairs_found": 2,
+    "route_hops": [
+     {
+      "robot": "robot_P1003f1171",
+      "object": "P1003f1171-obj-1",
+      "label": "house",
+      "is_target": false,
+      "ok": true
+     },
+     {
+      "robot": "robot_P1001f1163",
+      "object": "P1001f1163-obj-1",
+      "label": "hedge",
+      "is_target": false,
+      "ok": true
+     },
+     {
+      "robot": "robot_P1001f1163",
+      "object": "P1001f1163-obj-4",
+      "label": "pole",
+      "is_target": true,
+      "ok": true
+     }
+    ],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f1163",
+       "robot_P1003f1171"
+      ],
+      "objects": [
+       "P1001f1163-obj-1",
+       "P1003f1171-obj-3"
+      ],
+      "label": "hedge",
+      "confidence": 0.295,
+      "true": true,
+      "shared_surface": [
+       0.67,
+       0.77
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1003f1165",
+       "robot_P1003f1171"
+      ],
+      "objects": [
+       "P1003f1165-obj-1",
+       "P1003f1171-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.382,
+      "true": true,
+      "shared_surface": [
+       0.58,
+       0.9
+      ]
+     }
+    ],
+    "old_outcome": "correct route"
+   },
+   {
+    "case_id": "case_014",
+    "kind": "positive",
+    "group": null,
+    "outcome": "WRONG route",
+    "links_made": 3,
+    "links_true": 2,
+    "linkable_pairs": 3,
+    "linkable_pairs_found": 1,
+    "route_hops": [
+     {
+      "robot": "robot_P1001f2439",
+      "object": "P1001f2439-obj-1",
+      "label": "house",
+      "is_target": false,
+      "ok": false
+     },
+     {
+      "robot": "robot_P1001f1932",
+      "object": "P1001f1932-obj-2",
+      "label": "hedge",
+      "is_target": false,
+      "ok": true
+     },
+     {
+      "robot": "robot_P1001f1932",
+      "object": "P1001f1932-obj-3",
+      "label": "pole",
+      "is_target": true,
+      "ok": true
+     }
+    ],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f1932",
+       "robot_P1001f2439"
+      ],
+      "objects": [
+       "P1001f1932-obj-1",
+       "P1001f2439-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.274,
+      "true": true,
+      "shared_surface": [
+       0.38,
+       0.45
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f1932",
+       "robot_P1001f2439"
+      ],
+      "objects": [
+       "P1001f1932-obj-2",
+       "P1001f2439-obj-2"
+      ],
+      "label": "hedge",
+      "confidence": 0.451,
+      "true": true,
+      "shared_surface": [
+       0.18,
+       0.46
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f1979",
+       "robot_P1001f2439"
+      ],
+      "objects": [
+       "P1001f1979-obj-2",
+       "P1001f2439-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.313,
+      "true": false,
+      "shared_surface": [
+       0.03,
+       0.11
+      ]
+     }
+    ],
+    "old_outcome": "WRONG route"
+   },
+   {
+    "case_id": "case_015",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 3,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_016",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 1,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_017",
+    "kind": "positive",
+    "group": null,
+    "outcome": "correct route",
+    "links_made": 2,
+    "links_true": 1,
+    "linkable_pairs": 1,
+    "linkable_pairs_found": 1,
+    "route_hops": [
+     {
+      "robot": "robot_P1001f0232",
+      "object": "P1001f0232-obj-6",
+      "label": "pole",
+      "is_target": false,
+      "ok": true
+     },
+     {
+      "robot": "robot_P1001f0232",
+      "object": "P1001f0232-obj-1",
+      "label": "fence",
+      "is_target": true,
+      "ok": true
+     }
+    ],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f0232",
+       "robot_P1001f0252"
+      ],
+      "objects": [
+       "P1001f0232-obj-3",
+       "P1001f0252-obj-3"
+      ],
+      "label": "hedge",
+      "confidence": 0.275,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f0232",
+       "robot_P1001f0252"
+      ],
+      "objects": [
+       "P1001f0232-obj-6",
+       "P1001f0252-obj-4"
+      ],
+      "label": "pole",
+      "confidence": 0.468,
+      "true": true,
+      "shared_surface": [
+       0.56,
+       0.64
+      ]
+     }
+    ],
+    "old_outcome": "WRONG route"
+   },
+   {
+    "case_id": "case_018",
+    "kind": "positive",
+    "group": null,
+    "outcome": "WRONG route",
+    "links_made": 2,
+    "links_true": 0,
+    "linkable_pairs": 1,
+    "linkable_pairs_found": 0,
+    "route_hops": [
+     {
+      "robot": "robot_P1003f1356",
+      "object": "P1003f1356-obj-2",
+      "label": "house",
+      "is_target": false,
+      "ok": false
+     },
+     {
+      "robot": "robot_P1003f1356",
+      "object": "P1003f1356-obj-1",
+      "label": "fence",
+      "is_target": true,
+      "ok": true
+     }
+    ],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f1628",
+       "robot_P1003f1108"
+      ],
+      "objects": [
+       "P1001f1628-obj-3",
+       "P1003f1108-obj-1"
+      ],
+      "label": "car",
+      "confidence": 0.569,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f1628",
+       "robot_P1003f1356"
+      ],
+      "objects": [
+       "P1001f1628-obj-1",
+       "P1003f1356-obj-2"
+      ],
+      "label": "house",
+      "confidence": 0.776,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "WRONG route"
+   },
+   {
+    "case_id": "case_019",
+    "kind": "positive",
+    "group": null,
+    "outcome": "WRONG route",
+    "links_made": 4,
+    "links_true": 1,
+    "linkable_pairs": 3,
+    "linkable_pairs_found": 1,
+    "route_hops": [
+     {
+      "robot": "robot_P1001f0209",
+      "object": "P1001f0209-obj-3",
+      "label": "hedge",
+      "is_target": false,
+      "ok": false
+     },
+     {
+      "robot": "robot_P1003f0647",
+      "object": "P1003f0647-obj-2",
+      "label": "house",
+      "is_target": false,
+      "ok": false
+     },
+     {
+      "robot": "robot_P1003f0623",
+      "object": "P1003f0623-obj-2",
+      "label": "hedge",
+      "is_target": false,
+      "ok": true
+     },
+     {
+      "robot": "robot_P1003f0623",
+      "object": "P1003f0623-obj-1",
+      "label": "car",
+      "is_target": true,
+      "ok": true
+     }
+    ],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f0209",
+       "robot_P1001f0554"
+      ],
+      "objects": [
+       "P1001f0209-obj-1",
+       "P1001f0554-obj-3"
+      ],
+      "label": "house",
+      "confidence": 0.262,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f0209",
+       "robot_P1003f0606"
+      ],
+      "objects": [
+       "P1001f0209-obj-3",
+       "P1003f0606-obj-2"
+      ],
+      "label": "hedge",
+      "confidence": 0.523,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f0209",
+       "robot_P1003f0647"
+      ],
+      "objects": [
+       "P1001f0209-obj-2",
+       "P1003f0647-obj-2"
+      ],
+      "label": "house",
+      "confidence": 0.286,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1003f0623",
+       "robot_P1003f0647"
+      ],
+      "objects": [
+       "P1003f0623-obj-2",
+       "P1003f0647-obj-1"
+      ],
+      "label": "hedge",
+      "confidence": 0.616,
+      "true": true,
+      "shared_surface": [
+       0.57,
+       0.76
+      ]
+     }
+    ],
+    "old_outcome": "WRONG route"
+   },
+   {
+    "case_id": "case_020",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 5,
+    "links_true": 1,
+    "linkable_pairs": 6,
+    "linkable_pairs_found": 1,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f2021",
+       "robot_P1001f2372"
+      ],
+      "objects": [
+       "P1001f2021-obj-2",
+       "P1001f2372-obj-3"
+      ],
+      "label": "house",
+      "confidence": 0.272,
+      "true": true,
+      "shared_surface": [
+       0.34,
+       0.68
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f2021",
+       "robot_P1003f0782"
+      ],
+      "objects": [
+       "P1001f2021-obj-2",
+       "P1003f0782-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.753,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f2372",
+       "robot_P1003f0782"
+      ],
+      "objects": [
+       "P1001f2372-obj-3",
+       "P1003f0782-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.272,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f0705",
+       "robot_P1001f1852"
+      ],
+      "objects": [
+       "P1001f0705-obj-1",
+       "P1001f1852-obj-2"
+      ],
+      "label": "house",
+      "confidence": 0.311,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f1852",
+       "robot_P1001f0705"
+      ],
+      "objects": [
+       "P1001f1852-obj-2",
+       "P1001f0705-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.272,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_021",
+    "kind": "negative",
+    "group": null,
+    "outcome": "FALSE route",
+    "links_made": 1,
+    "links_true": 0,
+    "linkable_pairs": 0,
+    "linkable_pairs_found": 0,
+    "route_hops": [
+     {
+      "robot": "robot_P1001f2279",
+      "object": "P1001f2279-obj-2",
+      "label": "house",
+      "is_target": false,
+      "ok": false
+     },
+     {
+      "robot": "robot_P1001f2279",
+      "object": "P1001f2279-obj-1",
+      "label": "fence",
+      "is_target": true,
+      "ok": true
+     }
+    ],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f2279",
+       "robot_P1003f0102"
+      ],
+      "objects": [
+       "P1001f2279-obj-2",
+       "P1003f0102-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.458,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "FALSE route"
+   },
+   {
+    "case_id": "case_022",
+    "kind": "negative",
+    "group": null,
+    "outcome": "correct (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 0,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "correct (no route)"
+   },
+   {
+    "case_id": "case_023",
+    "kind": "negative",
+    "group": null,
+    "outcome": "correct (no route)",
+    "links_made": 1,
+    "links_true": 0,
+    "linkable_pairs": 0,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f0113",
+       "robot_P1003f0118"
+      ],
+      "objects": [
+       "P1001f0113-obj-3",
+       "P1003f0118-obj-2"
+      ],
+      "label": "hedge",
+      "confidence": 0.499,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "correct (no route)"
+   },
+   {
+    "case_id": "case_024",
+    "kind": "negative",
+    "group": null,
+    "outcome": "FALSE route",
+    "links_made": 1,
+    "links_true": 0,
+    "linkable_pairs": 0,
+    "linkable_pairs_found": 0,
+    "route_hops": [
+     {
+      "robot": "robot_P1001f0768",
+      "object": "P1001f0768-obj-3",
+      "label": "house",
+      "is_target": false,
+      "ok": false
+     },
+     {
+      "robot": "robot_P1001f0768",
+      "object": "P1001f0768-obj-2",
+      "label": "car",
+      "is_target": true,
+      "ok": true
+     }
+    ],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f0768",
+       "robot_P1003f0237"
+      ],
+      "objects": [
+       "P1001f0768-obj-3",
+       "P1003f0237-obj-2"
+      ],
+      "label": "house",
+      "confidence": 0.259,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "FALSE route"
+   },
+   {
+    "case_id": "case_025",
+    "kind": "negative",
+    "group": null,
+    "outcome": "correct (no route)",
+    "links_made": 1,
+    "links_true": 0,
+    "linkable_pairs": 0,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f2645",
+       "robot_P1001f2709"
+      ],
+      "objects": [
+       "P1001f2645-obj-1",
+       "P1001f2709-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.384,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "correct (no route)"
+   },
+   {
+    "case_id": "case_026",
+    "kind": "negative",
+    "group": null,
+    "outcome": "correct (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 1,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "correct (no route)"
+   },
+   {
+    "case_id": "case_027",
+    "kind": "negative",
+    "group": null,
+    "outcome": "FALSE route",
+    "links_made": 4,
+    "links_true": 0,
+    "linkable_pairs": 0,
+    "linkable_pairs_found": 0,
+    "route_hops": [
+     {
+      "robot": "robot_P1001f2645",
+      "object": "P1001f2645-obj-5",
+      "label": "house",
+      "is_target": false,
+      "ok": false
+     },
+     {
+      "robot": "robot_P1001f2645",
+      "object": "P1001f2645-obj-2",
+      "label": "pole",
+      "is_target": true,
+      "ok": true
+     }
+    ],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f1808",
+       "robot_P1001f2645"
+      ],
+      "objects": [
+       "P1001f1808-obj-2",
+       "P1001f2645-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.306,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f1808",
+       "robot_P1001f2721"
+      ],
+      "objects": [
+       "P1001f1808-obj-2",
+       "P1001f2721-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.612,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f2645",
+       "robot_P1001f2721"
+      ],
+      "objects": [
+       "P1001f2645-obj-1",
+       "P1001f2721-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.384,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f2645",
+       "robot_P1003f0137"
+      ],
+      "objects": [
+       "P1001f2645-obj-5",
+       "P1003f0137-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.252,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.02
+      ]
+     }
+    ],
+    "old_outcome": "FALSE route"
+   },
+   {
+    "case_id": "case_028",
+    "kind": "negative",
+    "group": null,
+    "outcome": "correct (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 0,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "correct (no route)"
+   },
+   {
+    "case_id": "case_029",
+    "kind": "negative",
+    "group": null,
+    "outcome": "correct (no route)",
+    "links_made": 3,
+    "links_true": 0,
+    "linkable_pairs": 0,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f0665",
+       "robot_P1001f2517"
+      ],
+      "objects": [
+       "P1001f0665-obj-2",
+       "P1001f2517-obj-5"
+      ],
+      "label": "car",
+      "confidence": 0.275,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f1382",
+       "robot_P1001f2517"
+      ],
+      "objects": [
+       "P1001f1382-obj-2",
+       "P1001f2517-obj-3"
+      ],
+      "label": "house",
+      "confidence": 0.576,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f2517",
+       "robot_P1001f0665"
+      ],
+      "objects": [
+       "P1001f2517-obj-3",
+       "P1001f0665-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.293,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "correct (no route)"
+   },
+   {
+    "case_id": "case_030",
+    "kind": "negative",
+    "group": null,
+    "outcome": "FALSE route",
+    "links_made": 3,
+    "links_true": 0,
+    "linkable_pairs": 0,
+    "linkable_pairs_found": 0,
+    "route_hops": [
+     {
+      "robot": "robot_P1001f1566",
+      "object": "P1001f1566-obj-2",
+      "label": "house",
+      "is_target": false,
+      "ok": false
+     },
+     {
+      "robot": "robot_P1001f1566",
+      "object": "P1001f1566-obj-1",
+      "label": "fence",
+      "is_target": true,
+      "ok": true
+     }
+    ],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f0887",
+       "robot_P1003f1483"
+      ],
+      "objects": [
+       "P1001f0887-obj-2",
+       "P1003f1483-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.719,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f0887",
+       "robot_P1001f1566"
+      ],
+      "objects": [
+       "P1001f0887-obj-2",
+       "P1001f1566-obj-2"
+      ],
+      "label": "house",
+      "confidence": 0.28,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1003f1483",
+       "robot_P1001f1566"
+      ],
+      "objects": [
+       "P1003f1483-obj-1",
+       "P1001f1566-obj-2"
+      ],
+      "label": "house",
+      "confidence": 0.298,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "FALSE route"
+   }
+  ]
+ },
+ "B scene": {
+  "summary": {
+   "cases": 30,
+   "links_made": 19,
+   "links_true": 6,
+   "link_precision": 0.316,
+   "link_recall": 0.078,
+   "route_success": "1/20",
+   "wrong_routes": "2/20",
+   "missed_routes": "17/20",
+   "false_routes_on_negatives": "0/10"
+  },
+  "old_summary": {
+   "cases": 30,
+   "link_precision": 0.053,
+   "link_recall": 0.0,
+   "route_success": "0/20",
+   "wrong_routes": "3/20",
+   "false_routes_on_negatives": "0/10"
+  },
+  "cases": [
+   {
+    "case_id": "case_001",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 1,
+    "links_true": 1,
+    "linkable_pairs": 4,
+    "linkable_pairs_found": 1,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f1344",
+       "robot_P1003f1274"
+      ],
+      "objects": [
+       "P1001f1344-obj-2",
+       "P1003f1274-obj-3"
+      ],
+      "label": "hedge",
+      "confidence": 0.253,
+      "true": true,
+      "shared_surface": [
+       0.15,
+       0.72
+      ]
+     }
+    ],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_002",
+    "kind": "positive",
+    "group": null,
+    "outcome": "WRONG route",
+    "links_made": 5,
+    "links_true": 3,
+    "linkable_pairs": 3,
+    "linkable_pairs_found": 1,
+    "route_hops": [
+     {
+      "robot": "robot_P1001f1628",
+      "object": "P1001f1628-obj-1",
+      "label": "house",
+      "is_target": false,
+      "ok": false
+     },
+     {
+      "robot": "robot_P1001f1628",
+      "object": "P1001f1628-obj-3",
+      "label": "car",
+      "is_target": true,
+      "ok": true
+     }
+    ],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f1628",
+       "robot_P1003f1360"
+      ],
+      "objects": [
+       "P1001f1628-obj-1",
+       "P1003f1360-obj-2"
+      ],
+      "label": "house",
+      "confidence": 0.517,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f1628",
+       "robot_P1003f1375"
+      ],
+      "objects": [
+       "P1001f1628-obj-1",
+       "P1003f1375-obj-2"
+      ],
+      "label": "house",
+      "confidence": 0.517,
+      "true": false,
+      "shared_surface": [
+       0.01,
+       0.01
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1003f1360",
+       "robot_P1003f1375"
+      ],
+      "objects": [
+       "P1003f1360-obj-1",
+       "P1003f1375-obj-1"
+      ],
+      "label": "fence",
+      "confidence": 0.871,
+      "true": true,
+      "shared_surface": [
+       0.11,
+       0.75
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1003f1360",
+       "robot_P1003f1375"
+      ],
+      "objects": [
+       "P1003f1360-obj-2",
+       "P1003f1375-obj-2"
+      ],
+      "label": "house",
+      "confidence": 0.518,
+      "true": true,
+      "shared_surface": [
+       0.61,
+       0.71
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1003f1360",
+       "robot_P1003f1375"
+      ],
+      "objects": [
+       "P1003f1360-obj-3",
+       "P1003f1375-obj-3"
+      ],
+      "label": "hedge",
+      "confidence": 0.491,
+      "true": true,
+      "shared_surface": [
+       0.51,
+       0.8
+      ]
+     }
+    ],
+    "old_outcome": "WRONG route"
+   },
+   {
+    "case_id": "case_003",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 4,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_004",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 1,
+    "links_true": 0,
+    "linkable_pairs": 1,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f1736",
+       "robot_P1003f1403"
+      ],
+      "objects": [
+       "P1001f1736-obj-1",
+       "P1003f1403-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.515,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_005",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 1,
+    "links_true": 0,
+    "linkable_pairs": 1,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f0214",
+       "robot_P1003f1415"
+      ],
+      "objects": [
+       "P1001f0214-obj-2",
+       "P1003f1415-obj-1"
+      ],
+      "label": "hedge",
+      "confidence": 0.38,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_006",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 3,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_007",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 1,
+    "links_true": 0,
+    "linkable_pairs": 4,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1003f0897",
+       "robot_P1003f1019"
+      ],
+      "objects": [
+       "P1003f0897-obj-2",
+       "P1003f1019-obj-2"
+      ],
+      "label": "hedge",
+      "confidence": 0.254,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_008",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 1,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_009",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 3,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_010",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 1,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_011",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 1,
+    "links_true": 0,
+    "linkable_pairs": 1,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f0477",
+       "robot_P1001f2393"
+      ],
+      "objects": [
+       "P1001f0477-obj-2",
+       "P1001f2393-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.265,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_012",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 1,
+    "links_true": 1,
+    "linkable_pairs": 3,
+    "linkable_pairs_found": 1,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1003f1300",
+       "robot_P1003f1306"
+      ],
+      "objects": [
+       "P1003f1300-obj-1",
+       "P1003f1306-obj-2"
+      ],
+      "label": "hedge",
+      "confidence": 0.309,
+      "true": true,
+      "shared_surface": [
+       0.4,
+       0.85
+      ]
+     }
+    ],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_013",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 3,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_014",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 3,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_015",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 3,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_016",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 1,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_017",
+    "kind": "positive",
+    "group": null,
+    "outcome": "correct route",
+    "links_made": 1,
+    "links_true": 1,
+    "linkable_pairs": 1,
+    "linkable_pairs_found": 1,
+    "route_hops": [
+     {
+      "robot": "robot_P1001f0232",
+      "object": "P1001f0232-obj-6",
+      "label": "pole",
+      "is_target": false,
+      "ok": true
+     },
+     {
+      "robot": "robot_P1001f0232",
+      "object": "P1001f0232-obj-1",
+      "label": "fence",
+      "is_target": true,
+      "ok": true
+     }
+    ],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f0232",
+       "robot_P1001f0252"
+      ],
+      "objects": [
+       "P1001f0232-obj-6",
+       "P1001f0252-obj-4"
+      ],
+      "label": "pole",
+      "confidence": 0.468,
+      "true": true,
+      "shared_surface": [
+       0.56,
+       0.64
+      ]
+     }
+    ],
+    "old_outcome": "WRONG route"
+   },
+   {
+    "case_id": "case_018",
+    "kind": "positive",
+    "group": null,
+    "outcome": "WRONG route",
+    "links_made": 2,
+    "links_true": 0,
+    "linkable_pairs": 1,
+    "linkable_pairs_found": 0,
+    "route_hops": [
+     {
+      "robot": "robot_P1003f1356",
+      "object": "P1003f1356-obj-2",
+      "label": "house",
+      "is_target": false,
+      "ok": false
+     },
+     {
+      "robot": "robot_P1003f1356",
+      "object": "P1003f1356-obj-1",
+      "label": "fence",
+      "is_target": true,
+      "ok": true
+     }
+    ],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f1628",
+       "robot_P1003f1108"
+      ],
+      "objects": [
+       "P1001f1628-obj-3",
+       "P1003f1108-obj-1"
+      ],
+      "label": "car",
+      "confidence": 0.379,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f1628",
+       "robot_P1003f1356"
+      ],
+      "objects": [
+       "P1001f1628-obj-1",
+       "P1003f1356-obj-2"
+      ],
+      "label": "house",
+      "confidence": 0.388,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "WRONG route"
+   },
+   {
+    "case_id": "case_019",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 3,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_020",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 1,
+    "links_true": 0,
+    "linkable_pairs": 6,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f2021",
+       "robot_P1003f0782"
+      ],
+      "objects": [
+       "P1001f2021-obj-2",
+       "P1003f0782-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.251,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_021",
+    "kind": "negative",
+    "group": null,
+    "outcome": "correct (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 0,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "correct (no route)"
+   },
+   {
+    "case_id": "case_022",
+    "kind": "negative",
+    "group": null,
+    "outcome": "correct (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 0,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "correct (no route)"
+   },
+   {
+    "case_id": "case_023",
+    "kind": "negative",
+    "group": null,
+    "outcome": "correct (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 0,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "correct (no route)"
+   },
+   {
+    "case_id": "case_024",
+    "kind": "negative",
+    "group": null,
+    "outcome": "correct (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 0,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "correct (no route)"
+   },
+   {
+    "case_id": "case_025",
+    "kind": "negative",
+    "group": null,
+    "outcome": "correct (no route)",
+    "links_made": 1,
+    "links_true": 0,
+    "linkable_pairs": 0,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f2645",
+       "robot_P1001f2709"
+      ],
+      "objects": [
+       "P1001f2645-obj-1",
+       "P1001f2709-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.256,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "correct (no route)"
+   },
+   {
+    "case_id": "case_026",
+    "kind": "negative",
+    "group": null,
+    "outcome": "correct (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 1,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "correct (no route)"
+   },
+   {
+    "case_id": "case_027",
+    "kind": "negative",
+    "group": null,
+    "outcome": "correct (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 0,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "correct (no route)"
+   },
+   {
+    "case_id": "case_028",
+    "kind": "negative",
+    "group": null,
+    "outcome": "correct (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 0,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "correct (no route)"
+   },
+   {
+    "case_id": "case_029",
+    "kind": "negative",
+    "group": null,
+    "outcome": "correct (no route)",
+    "links_made": 2,
+    "links_true": 0,
+    "linkable_pairs": 0,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f0665",
+       "robot_P1001f2517"
+      ],
+      "objects": [
+       "P1001f0665-obj-2",
+       "P1001f2517-obj-5"
+      ],
+      "label": "car",
+      "confidence": 0.275,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f1382",
+       "robot_P1001f2517"
+      ],
+      "objects": [
+       "P1001f1382-obj-2",
+       "P1001f2517-obj-3"
+      ],
+      "label": "house",
+      "confidence": 0.288,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "correct (no route)"
+   },
+   {
+    "case_id": "case_030",
+    "kind": "negative",
+    "group": null,
+    "outcome": "correct (no route)",
+    "links_made": 1,
+    "links_true": 0,
+    "linkable_pairs": 0,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f0887",
+       "robot_P1003f1483"
+      ],
+      "objects": [
+       "P1001f0887-obj-2",
+       "P1003f1483-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.288,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "correct (no route)"
+   }
+  ]
+ },
+ "C scene+context": {
+  "summary": {
+   "cases": 30,
+   "links_made": 19,
+   "links_true": 9,
+   "link_precision": 0.474,
+   "link_recall": 0.137,
+   "route_success": "2/20",
+   "wrong_routes": "2/20",
+   "missed_routes": "16/20",
+   "false_routes_on_negatives": "0/10"
+  },
+  "old_summary": {
+   "cases": 30,
+   "link_precision": 0.158,
+   "link_recall": 0.056,
+   "route_success": "0/20",
+   "wrong_routes": "4/20",
+   "false_routes_on_negatives": "0/10"
+  },
+  "cases": [
+   {
+    "case_id": "case_001",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 1,
+    "links_true": 1,
+    "linkable_pairs": 4,
+    "linkable_pairs_found": 1,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f1344",
+       "robot_P1003f1274"
+      ],
+      "objects": [
+       "P1001f1344-obj-2",
+       "P1003f1274-obj-3"
+      ],
+      "label": "hedge",
+      "confidence": 0.253,
+      "true": true,
+      "shared_surface": [
+       0.15,
+       0.72
+      ]
+     }
+    ],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_002",
+    "kind": "positive",
+    "group": null,
+    "outcome": "WRONG route",
+    "links_made": 5,
+    "links_true": 3,
+    "linkable_pairs": 3,
+    "linkable_pairs_found": 1,
+    "route_hops": [
+     {
+      "robot": "robot_P1003f1375",
+      "object": "P1003f1375-obj-1",
+      "label": "fence",
+      "is_target": false,
+      "ok": true
+     },
+     {
+      "robot": "robot_P1001f1628",
+      "object": "P1001f1628-obj-1",
+      "label": "house",
+      "is_target": false,
+      "ok": false
+     },
+     {
+      "robot": "robot_P1001f1628",
+      "object": "P1001f1628-obj-3",
+      "label": "car",
+      "is_target": true,
+      "ok": true
+     }
+    ],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f1628",
+       "robot_P1003f1360"
+      ],
+      "objects": [
+       "P1001f1628-obj-1",
+       "P1003f1360-obj-2"
+      ],
+      "label": "house",
+      "confidence": 0.388,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f1628",
+       "robot_P1003f1375"
+      ],
+      "objects": [
+       "P1001f1628-obj-1",
+       "P1003f1375-obj-2"
+      ],
+      "label": "house",
+      "confidence": 0.431,
+      "true": false,
+      "shared_surface": [
+       0.01,
+       0.01
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1003f1360",
+       "robot_P1003f1375"
+      ],
+      "objects": [
+       "P1003f1360-obj-1",
+       "P1003f1375-obj-1"
+      ],
+      "label": "fence",
+      "confidence": 1.0,
+      "true": true,
+      "shared_surface": [
+       0.11,
+       0.75
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1003f1360",
+       "robot_P1003f1375"
+      ],
+      "objects": [
+       "P1003f1360-obj-2",
+       "P1003f1375-obj-2"
+      ],
+      "label": "house",
+      "confidence": 0.604,
+      "true": true,
+      "shared_surface": [
+       0.61,
+       0.71
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1003f1360",
+       "robot_P1003f1375"
+      ],
+      "objects": [
+       "P1003f1360-obj-3",
+       "P1003f1375-obj-3"
+      ],
+      "label": "hedge",
+      "confidence": 0.572,
+      "true": true,
+      "shared_surface": [
+       0.51,
+       0.8
+      ]
+     }
+    ],
+    "old_outcome": "WRONG route"
+   },
+   {
+    "case_id": "case_003",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 4,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_004",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 1,
+    "links_true": 0,
+    "linkable_pairs": 1,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f1736",
+       "robot_P1003f1403"
+      ],
+      "objects": [
+       "P1001f1736-obj-1",
+       "P1003f1403-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.515,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_005",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 1,
+    "links_true": 0,
+    "linkable_pairs": 1,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f0214",
+       "robot_P1003f1415"
+      ],
+      "objects": [
+       "P1001f0214-obj-2",
+       "P1003f1415-obj-1"
+      ],
+      "label": "hedge",
+      "confidence": 0.38,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_006",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 3,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_007",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 1,
+    "links_true": 0,
+    "linkable_pairs": 4,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1003f0897",
+       "robot_P1003f1019"
+      ],
+      "objects": [
+       "P1003f0897-obj-2",
+       "P1003f1019-obj-2"
+      ],
+      "label": "hedge",
+      "confidence": 0.254,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_008",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 1,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_009",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 1,
+    "links_true": 1,
+    "linkable_pairs": 3,
+    "linkable_pairs_found": 1,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f2657",
+       "robot_P1001f2663"
+      ],
+      "objects": [
+       "P1001f2657-obj-1",
+       "P1001f2663-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.299,
+      "true": true,
+      "shared_surface": [
+       0.43,
+       0.93
+      ]
+     }
+    ],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_010",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 1,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_011",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 1,
+    "links_true": 0,
+    "linkable_pairs": 1,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f0477",
+       "robot_P1001f2393"
+      ],
+      "objects": [
+       "P1001f0477-obj-2",
+       "P1001f2393-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.265,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_012",
+    "kind": "positive",
+    "group": null,
+    "outcome": "correct route",
+    "links_made": 2,
+    "links_true": 2,
+    "linkable_pairs": 3,
+    "linkable_pairs_found": 2,
+    "route_hops": [
+     {
+      "robot": "robot_P1003f1300",
+      "object": "P1003f1300-obj-1",
+      "label": "hedge",
+      "is_target": false,
+      "ok": true
+     },
+     {
+      "robot": "robot_P1003f1279",
+      "object": "P1003f1279-obj-2",
+      "label": "house",
+      "is_target": false,
+      "ok": true
+     },
+     {
+      "robot": "robot_P1003f1279",
+      "object": "P1003f1279-obj-3",
+      "label": "fence",
+      "is_target": true,
+      "ok": true
+     }
+    ],
+    "links": [
+     {
+      "robots": [
+       "robot_P1003f1279",
+       "robot_P1003f1300"
+      ],
+      "objects": [
+       "P1003f1279-obj-2",
+       "P1003f1300-obj-2"
+      ],
+      "label": "house",
+      "confidence": 0.285,
+      "true": true,
+      "shared_surface": [
+       0.41,
+       0.81
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1003f1300",
+       "robot_P1003f1306"
+      ],
+      "objects": [
+       "P1003f1300-obj-1",
+       "P1003f1306-obj-2"
+      ],
+      "label": "hedge",
+      "confidence": 0.463,
+      "true": true,
+      "shared_surface": [
+       0.4,
+       0.85
+      ]
+     }
+    ],
+    "old_outcome": "WRONG route"
+   },
+   {
+    "case_id": "case_013",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 3,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_014",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 3,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_015",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 3,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_016",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 1,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_017",
+    "kind": "positive",
+    "group": null,
+    "outcome": "correct route",
+    "links_made": 1,
+    "links_true": 1,
+    "linkable_pairs": 1,
+    "linkable_pairs_found": 1,
+    "route_hops": [
+     {
+      "robot": "robot_P1001f0232",
+      "object": "P1001f0232-obj-6",
+      "label": "pole",
+      "is_target": false,
+      "ok": true
+     },
+     {
+      "robot": "robot_P1001f0232",
+      "object": "P1001f0232-obj-1",
+      "label": "fence",
+      "is_target": true,
+      "ok": true
+     }
+    ],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f0232",
+       "robot_P1001f0252"
+      ],
+      "objects": [
+       "P1001f0232-obj-6",
+       "P1001f0252-obj-4"
+      ],
+      "label": "pole",
+      "confidence": 0.702,
+      "true": true,
+      "shared_surface": [
+       0.56,
+       0.64
+      ]
+     }
+    ],
+    "old_outcome": "WRONG route"
+   },
+   {
+    "case_id": "case_018",
+    "kind": "positive",
+    "group": null,
+    "outcome": "WRONG route",
+    "links_made": 2,
+    "links_true": 0,
+    "linkable_pairs": 1,
+    "linkable_pairs_found": 0,
+    "route_hops": [
+     {
+      "robot": "robot_P1003f1356",
+      "object": "P1003f1356-obj-2",
+      "label": "house",
+      "is_target": false,
+      "ok": false
+     },
+     {
+      "robot": "robot_P1003f1356",
+      "object": "P1003f1356-obj-1",
+      "label": "fence",
+      "is_target": true,
+      "ok": true
+     }
+    ],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f1628",
+       "robot_P1003f1108"
+      ],
+      "objects": [
+       "P1001f1628-obj-3",
+       "P1003f1108-obj-1"
+      ],
+      "label": "car",
+      "confidence": 0.443,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f1628",
+       "robot_P1003f1356"
+      ],
+      "objects": [
+       "P1001f1628-obj-1",
+       "P1003f1356-obj-2"
+      ],
+      "label": "house",
+      "confidence": 0.291,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "WRONG route"
+   },
+   {
+    "case_id": "case_019",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 2,
+    "links_true": 1,
+    "linkable_pairs": 3,
+    "linkable_pairs_found": 1,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f0209",
+       "robot_P1003f0606"
+      ],
+      "objects": [
+       "P1001f0209-obj-3",
+       "P1003f0606-obj-2"
+      ],
+      "label": "hedge",
+      "confidence": 0.314,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1003f0623",
+       "robot_P1003f0647"
+      ],
+      "objects": [
+       "P1003f0623-obj-2",
+       "P1003f0647-obj-1"
+      ],
+      "label": "hedge",
+      "confidence": 0.37,
+      "true": true,
+      "shared_surface": [
+       0.57,
+       0.76
+      ]
+     }
+    ],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_020",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 6,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_021",
+    "kind": "negative",
+    "group": null,
+    "outcome": "correct (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 0,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "correct (no route)"
+   },
+   {
+    "case_id": "case_022",
+    "kind": "negative",
+    "group": null,
+    "outcome": "correct (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 0,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "correct (no route)"
+   },
+   {
+    "case_id": "case_023",
+    "kind": "negative",
+    "group": null,
+    "outcome": "correct (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 0,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "correct (no route)"
+   },
+   {
+    "case_id": "case_024",
+    "kind": "negative",
+    "group": null,
+    "outcome": "correct (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 0,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "correct (no route)"
+   },
+   {
+    "case_id": "case_025",
+    "kind": "negative",
+    "group": null,
+    "outcome": "correct (no route)",
+    "links_made": 1,
+    "links_true": 0,
+    "linkable_pairs": 0,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f2645",
+       "robot_P1001f2709"
+      ],
+      "objects": [
+       "P1001f2645-obj-1",
+       "P1001f2709-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.298,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "correct (no route)"
+   },
+   {
+    "case_id": "case_026",
+    "kind": "negative",
+    "group": null,
+    "outcome": "correct (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 1,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "correct (no route)"
+   },
+   {
+    "case_id": "case_027",
+    "kind": "negative",
+    "group": null,
+    "outcome": "correct (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 0,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "correct (no route)"
+   },
+   {
+    "case_id": "case_028",
+    "kind": "negative",
+    "group": null,
+    "outcome": "correct (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 0,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "correct (no route)"
+   },
+   {
+    "case_id": "case_029",
+    "kind": "negative",
+    "group": null,
+    "outcome": "correct (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 0,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "correct (no route)"
+   },
+   {
+    "case_id": "case_030",
+    "kind": "negative",
+    "group": null,
+    "outcome": "correct (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 0,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "correct (no route)"
+   }
+  ]
+ },
+ "D context": {
+  "summary": {
+   "cases": 30,
+   "links_made": 51,
+   "links_true": 17,
+   "link_precision": 0.333,
+   "link_recall": 0.255,
+   "route_success": "2/20",
+   "wrong_routes": "7/20",
+   "missed_routes": "11/20",
+   "false_routes_on_negatives": "1/10"
+  },
+  "old_summary": {
+   "cases": 30,
+   "link_precision": 0.157,
+   "link_recall": 0.167,
+   "route_success": "3/20",
+   "wrong_routes": "6/20",
+   "false_routes_on_negatives": "1/10"
+  },
+  "cases": [
+   {
+    "case_id": "case_001",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 4,
+    "links_true": 2,
+    "linkable_pairs": 4,
+    "linkable_pairs_found": 2,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f1344",
+       "robot_P1003f1274"
+      ],
+      "objects": [
+       "P1001f1344-obj-1",
+       "P1003f1274-obj-2"
+      ],
+      "label": "house",
+      "confidence": 0.359,
+      "true": false,
+      "shared_surface": [
+       0.03,
+       0.12
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f1344",
+       "robot_P1003f1274"
+      ],
+      "objects": [
+       "P1001f1344-obj-2",
+       "P1003f1274-obj-3"
+      ],
+      "label": "hedge",
+      "confidence": 0.253,
+      "true": true,
+      "shared_surface": [
+       0.15,
+       0.72
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f1344",
+       "robot_P1003f1274"
+      ],
+      "objects": [
+       "P1001f1344-obj-3",
+       "P1003f1274-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.266,
+      "true": false,
+      "shared_surface": [
+       0.03,
+       0.43
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1003f1274",
+       "robot_P1001f1353"
+      ],
+      "objects": [
+       "P1003f1274-obj-2",
+       "P1001f1353-obj-2"
+      ],
+      "label": "house",
+      "confidence": 0.29,
+      "true": true,
+      "shared_surface": [
+       0.56,
+       0.76
+      ]
+     }
+    ],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_002",
+    "kind": "positive",
+    "group": null,
+    "outcome": "WRONG route",
+    "links_made": 5,
+    "links_true": 3,
+    "linkable_pairs": 3,
+    "linkable_pairs_found": 1,
+    "route_hops": [
+     {
+      "robot": "robot_P1003f1375",
+      "object": "P1003f1375-obj-1",
+      "label": "fence",
+      "is_target": false,
+      "ok": true
+     },
+     {
+      "robot": "robot_P1001f1628",
+      "object": "P1001f1628-obj-1",
+      "label": "house",
+      "is_target": false,
+      "ok": false
+     },
+     {
+      "robot": "robot_P1001f1628",
+      "object": "P1001f1628-obj-3",
+      "label": "car",
+      "is_target": true,
+      "ok": true
+     }
+    ],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f1628",
+       "robot_P1003f1360"
+      ],
+      "objects": [
+       "P1001f1628-obj-1",
+       "P1003f1360-obj-2"
+      ],
+      "label": "house",
+      "confidence": 0.582,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f1628",
+       "robot_P1003f1375"
+      ],
+      "objects": [
+       "P1001f1628-obj-1",
+       "P1003f1375-obj-2"
+      ],
+      "label": "house",
+      "confidence": 0.647,
+      "true": false,
+      "shared_surface": [
+       0.01,
+       0.01
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1003f1360",
+       "robot_P1003f1375"
+      ],
+      "objects": [
+       "P1003f1360-obj-1",
+       "P1003f1375-obj-1"
+      ],
+      "label": "fence",
+      "confidence": 1.0,
+      "true": true,
+      "shared_surface": [
+       0.11,
+       0.75
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1003f1360",
+       "robot_P1003f1375"
+      ],
+      "objects": [
+       "P1003f1360-obj-2",
+       "P1003f1375-obj-2"
+      ],
+      "label": "house",
+      "confidence": 0.906,
+      "true": true,
+      "shared_surface": [
+       0.61,
+       0.71
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1003f1360",
+       "robot_P1003f1375"
+      ],
+      "objects": [
+       "P1003f1360-obj-3",
+       "P1003f1375-obj-3"
+      ],
+      "label": "hedge",
+      "confidence": 0.859,
+      "true": true,
+      "shared_surface": [
+       0.51,
+       0.8
+      ]
+     }
+    ],
+    "old_outcome": "WRONG route"
+   },
+   {
+    "case_id": "case_003",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 2,
+    "links_true": 1,
+    "linkable_pairs": 4,
+    "linkable_pairs_found": 1,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f1121",
+       "robot_P1003f1198"
+      ],
+      "objects": [
+       "P1001f1121-obj-2",
+       "P1003f1198-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.351,
+      "true": true,
+      "shared_surface": [
+       0.6,
+       0.95
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1003f1171",
+       "robot_P1003f1198"
+      ],
+      "objects": [
+       "P1003f1171-obj-4",
+       "P1003f1198-obj-2"
+      ],
+      "label": "hedge",
+      "confidence": 0.25,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_004",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 1,
+    "links_true": 0,
+    "linkable_pairs": 1,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f1736",
+       "robot_P1003f1403"
+      ],
+      "objects": [
+       "P1001f1736-obj-1",
+       "P1003f1403-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.772,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_005",
+    "kind": "positive",
+    "group": null,
+    "outcome": "WRONG route",
+    "links_made": 2,
+    "links_true": 0,
+    "linkable_pairs": 1,
+    "linkable_pairs_found": 0,
+    "route_hops": [
+     {
+      "robot": "robot_P1001f0214",
+      "object": "P1001f0214-obj-1",
+      "label": "house",
+      "is_target": false,
+      "ok": false
+     },
+     {
+      "robot": "robot_P1001f0214",
+      "object": "P1001f0214-obj-4",
+      "label": "fence",
+      "is_target": true,
+      "ok": true
+     }
+    ],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f0194",
+       "robot_P1001f0214"
+      ],
+      "objects": [
+       "P1001f0194-obj-1",
+       "P1001f0214-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.283,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f0214",
+       "robot_P1003f1415"
+      ],
+      "objects": [
+       "P1001f0214-obj-2",
+       "P1003f1415-obj-1"
+      ],
+      "label": "hedge",
+      "confidence": 0.57,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "correct route"
+   },
+   {
+    "case_id": "case_006",
+    "kind": "positive",
+    "group": null,
+    "outcome": "WRONG route",
+    "links_made": 1,
+    "links_true": 0,
+    "linkable_pairs": 3,
+    "linkable_pairs_found": 0,
+    "route_hops": [
+     {
+      "robot": "robot_P1001f1852",
+      "object": "P1001f1852-obj-3",
+      "label": "house",
+      "is_target": false,
+      "ok": false
+     },
+     {
+      "robot": "robot_P1001f1852",
+      "object": "P1001f1852-obj-1",
+      "label": "fence",
+      "is_target": true,
+      "ok": true
+     }
+    ],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f1852",
+       "robot_P1001f2372"
+      ],
+      "objects": [
+       "P1001f1852-obj-3",
+       "P1001f2372-obj-4"
+      ],
+      "label": "house",
+      "confidence": 0.252,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "correct route"
+   },
+   {
+    "case_id": "case_007",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 2,
+    "links_true": 1,
+    "linkable_pairs": 4,
+    "linkable_pairs_found": 1,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f0838",
+       "robot_P1003f0864"
+      ],
+      "objects": [
+       "P1001f0838-obj-1",
+       "P1003f0864-obj-2"
+      ],
+      "label": "car",
+      "confidence": 0.369,
+      "true": true,
+      "shared_surface": [
+       0.41,
+       0.45
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1003f0897",
+       "robot_P1003f1019"
+      ],
+      "objects": [
+       "P1003f0897-obj-2",
+       "P1003f1019-obj-2"
+      ],
+      "label": "hedge",
+      "confidence": 0.508,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_008",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 1,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_009",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 2,
+    "links_true": 2,
+    "linkable_pairs": 3,
+    "linkable_pairs_found": 1,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f2657",
+       "robot_P1001f2663"
+      ],
+      "objects": [
+       "P1001f2657-obj-1",
+       "P1001f2663-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.598,
+      "true": true,
+      "shared_surface": [
+       0.43,
+       0.93
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f2657",
+       "robot_P1001f2663"
+      ],
+      "objects": [
+       "P1001f2657-obj-2",
+       "P1001f2663-obj-2"
+      ],
+      "label": "house",
+      "confidence": 0.443,
+      "true": true,
+      "shared_surface": [
+       0.6,
+       0.77
+      ]
+     }
+    ],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_010",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 1,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_011",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 1,
+    "links_true": 0,
+    "linkable_pairs": 1,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f0477",
+       "robot_P1001f2393"
+      ],
+      "objects": [
+       "P1001f0477-obj-2",
+       "P1001f2393-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.53,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_012",
+    "kind": "positive",
+    "group": null,
+    "outcome": "correct route",
+    "links_made": 5,
+    "links_true": 2,
+    "linkable_pairs": 3,
+    "linkable_pairs_found": 2,
+    "route_hops": [
+     {
+      "robot": "robot_P1003f1300",
+      "object": "P1003f1300-obj-1",
+      "label": "hedge",
+      "is_target": false,
+      "ok": true
+     },
+     {
+      "robot": "robot_P1003f1279",
+      "object": "P1003f1279-obj-2",
+      "label": "house",
+      "is_target": false,
+      "ok": true
+     },
+     {
+      "robot": "robot_P1003f1279",
+      "object": "P1003f1279-obj-3",
+      "label": "fence",
+      "is_target": true,
+      "ok": true
+     }
+    ],
+    "links": [
+     {
+      "robots": [
+       "robot_P1003f1279",
+       "robot_P1003f1300"
+      ],
+      "objects": [
+       "P1003f1279-obj-1",
+       "P1003f1300-obj-3"
+      ],
+      "label": "house",
+      "confidence": 0.263,
+      "true": false,
+      "shared_surface": [
+       0.08,
+       0.48
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1003f1279",
+       "robot_P1003f1300"
+      ],
+      "objects": [
+       "P1003f1279-obj-2",
+       "P1003f1300-obj-2"
+      ],
+      "label": "house",
+      "confidence": 0.571,
+      "true": true,
+      "shared_surface": [
+       0.41,
+       0.81
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1003f1279",
+       "robot_P1003f1306"
+      ],
+      "objects": [
+       "P1003f1279-obj-1",
+       "P1003f1306-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.478,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1003f1300",
+       "robot_P1003f1306"
+      ],
+      "objects": [
+       "P1003f1300-obj-1",
+       "P1003f1306-obj-2"
+      ],
+      "label": "hedge",
+      "confidence": 1.0,
+      "true": true,
+      "shared_surface": [
+       0.4,
+       0.85
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1003f1300",
+       "robot_P1003f1306"
+      ],
+      "objects": [
+       "P1003f1300-obj-3",
+       "P1003f1306-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.338,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "WRONG route"
+   },
+   {
+    "case_id": "case_013",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 1,
+    "links_true": 1,
+    "linkable_pairs": 3,
+    "linkable_pairs_found": 1,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1003f1165",
+       "robot_P1003f1171"
+      ],
+      "objects": [
+       "P1003f1165-obj-1",
+       "P1003f1171-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.382,
+      "true": true,
+      "shared_surface": [
+       0.58,
+       0.9
+      ]
+     }
+    ],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_014",
+    "kind": "positive",
+    "group": null,
+    "outcome": "WRONG route",
+    "links_made": 2,
+    "links_true": 1,
+    "linkable_pairs": 3,
+    "linkable_pairs_found": 1,
+    "route_hops": [
+     {
+      "robot": "robot_P1001f2439",
+      "object": "P1001f2439-obj-1",
+      "label": "house",
+      "is_target": false,
+      "ok": false
+     },
+     {
+      "robot": "robot_P1001f1932",
+      "object": "P1001f1932-obj-2",
+      "label": "hedge",
+      "is_target": false,
+      "ok": true
+     },
+     {
+      "robot": "robot_P1001f1932",
+      "object": "P1001f1932-obj-3",
+      "label": "pole",
+      "is_target": true,
+      "ok": true
+     }
+    ],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f1932",
+       "robot_P1001f2439"
+      ],
+      "objects": [
+       "P1001f1932-obj-2",
+       "P1001f2439-obj-2"
+      ],
+      "label": "hedge",
+      "confidence": 0.451,
+      "true": true,
+      "shared_surface": [
+       0.18,
+       0.46
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f1979",
+       "robot_P1001f2439"
+      ],
+      "objects": [
+       "P1001f1979-obj-2",
+       "P1001f2439-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.313,
+      "true": false,
+      "shared_surface": [
+       0.03,
+       0.11
+      ]
+     }
+    ],
+    "old_outcome": "WRONG route"
+   },
+   {
+    "case_id": "case_015",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 3,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_016",
+    "kind": "positive",
+    "group": null,
+    "outcome": "missed (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 1,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "missed (no route)"
+   },
+   {
+    "case_id": "case_017",
+    "kind": "positive",
+    "group": null,
+    "outcome": "correct route",
+    "links_made": 2,
+    "links_true": 1,
+    "linkable_pairs": 1,
+    "linkable_pairs_found": 1,
+    "route_hops": [
+     {
+      "robot": "robot_P1001f0232",
+      "object": "P1001f0232-obj-6",
+      "label": "pole",
+      "is_target": false,
+      "ok": true
+     },
+     {
+      "robot": "robot_P1001f0232",
+      "object": "P1001f0232-obj-1",
+      "label": "fence",
+      "is_target": true,
+      "ok": true
+     }
+    ],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f0232",
+       "robot_P1001f0252"
+      ],
+      "objects": [
+       "P1001f0232-obj-3",
+       "P1001f0252-obj-3"
+      ],
+      "label": "hedge",
+      "confidence": 0.32,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f0232",
+       "robot_P1001f0252"
+      ],
+      "objects": [
+       "P1001f0232-obj-6",
+       "P1001f0252-obj-4"
+      ],
+      "label": "pole",
+      "confidence": 0.702,
+      "true": true,
+      "shared_surface": [
+       0.56,
+       0.64
+      ]
+     }
+    ],
+    "old_outcome": "WRONG route"
+   },
+   {
+    "case_id": "case_018",
+    "kind": "positive",
+    "group": null,
+    "outcome": "WRONG route",
+    "links_made": 2,
+    "links_true": 0,
+    "linkable_pairs": 1,
+    "linkable_pairs_found": 0,
+    "route_hops": [
+     {
+      "robot": "robot_P1003f1356",
+      "object": "P1003f1356-obj-2",
+      "label": "house",
+      "is_target": false,
+      "ok": false
+     },
+     {
+      "robot": "robot_P1003f1356",
+      "object": "P1003f1356-obj-1",
+      "label": "fence",
+      "is_target": true,
+      "ok": true
+     }
+    ],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f1628",
+       "robot_P1003f1108"
+      ],
+      "objects": [
+       "P1001f1628-obj-3",
+       "P1003f1108-obj-1"
+      ],
+      "label": "car",
+      "confidence": 0.664,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f1628",
+       "robot_P1003f1356"
+      ],
+      "objects": [
+       "P1001f1628-obj-1",
+       "P1003f1356-obj-2"
+      ],
+      "label": "house",
+      "confidence": 0.582,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "WRONG route"
+   },
+   {
+    "case_id": "case_019",
+    "kind": "positive",
+    "group": null,
+    "outcome": "WRONG route",
+    "links_made": 5,
+    "links_true": 2,
+    "linkable_pairs": 3,
+    "linkable_pairs_found": 1,
+    "route_hops": [
+     {
+      "robot": "robot_P1001f0209",
+      "object": "P1001f0209-obj-3",
+      "label": "hedge",
+      "is_target": false,
+      "ok": false
+     },
+     {
+      "robot": "robot_P1003f0647",
+      "object": "P1003f0647-obj-2",
+      "label": "house",
+      "is_target": false,
+      "ok": false
+     },
+     {
+      "robot": "robot_P1003f0623",
+      "object": "P1003f0623-obj-2",
+      "label": "hedge",
+      "is_target": false,
+      "ok": true
+     },
+     {
+      "robot": "robot_P1003f0623",
+      "object": "P1003f0623-obj-1",
+      "label": "car",
+      "is_target": true,
+      "ok": true
+     }
+    ],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f0209",
+       "robot_P1001f0554"
+      ],
+      "objects": [
+       "P1001f0209-obj-1",
+       "P1001f0554-obj-3"
+      ],
+      "label": "house",
+      "confidence": 0.392,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f0209",
+       "robot_P1003f0606"
+      ],
+      "objects": [
+       "P1001f0209-obj-3",
+       "P1003f0606-obj-2"
+      ],
+      "label": "hedge",
+      "confidence": 0.784,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f0209",
+       "robot_P1003f0647"
+      ],
+      "objects": [
+       "P1001f0209-obj-2",
+       "P1003f0647-obj-2"
+      ],
+      "label": "house",
+      "confidence": 0.334,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1003f0623",
+       "robot_P1003f0647"
+      ],
+      "objects": [
+       "P1003f0623-obj-2",
+       "P1003f0647-obj-1"
+      ],
+      "label": "hedge",
+      "confidence": 0.924,
+      "true": true,
+      "shared_surface": [
+       0.57,
+       0.76
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1003f0623",
+       "robot_P1003f0647"
+      ],
+      "objects": [
+       "P1003f0623-obj-5",
+       "P1003f0647-obj-3"
+      ],
+      "label": "house",
+      "confidence": 0.359,
+      "true": true,
+      "shared_surface": [
+       0.76,
+       0.81
+      ]
+     }
+    ],
+    "old_outcome": "WRONG route"
+   },
+   {
+    "case_id": "case_020",
+    "kind": "positive",
+    "group": null,
+    "outcome": "WRONG route",
+    "links_made": 4,
+    "links_true": 1,
+    "linkable_pairs": 6,
+    "linkable_pairs_found": 1,
+    "route_hops": [
+     {
+      "robot": "robot_P1001f2372",
+      "object": "P1001f2372-obj-3",
+      "label": "house",
+      "is_target": false,
+      "ok": true
+     },
+     {
+      "robot": "robot_P1001f1852",
+      "object": "P1001f1852-obj-3",
+      "label": "house",
+      "is_target": false,
+      "ok": false
+     },
+     {
+      "robot": "robot_P1001f1852",
+      "object": "P1001f1852-obj-1",
+      "label": "fence",
+      "is_target": true,
+      "ok": true
+     }
+    ],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f1852",
+       "robot_P1001f2372"
+      ],
+      "objects": [
+       "P1001f1852-obj-3",
+       "P1001f2372-obj-4"
+      ],
+      "label": "house",
+      "confidence": 0.252,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f2021",
+       "robot_P1001f2372"
+      ],
+      "objects": [
+       "P1001f2021-obj-2",
+       "P1001f2372-obj-3"
+      ],
+      "label": "house",
+      "confidence": 0.272,
+      "true": true,
+      "shared_surface": [
+       0.34,
+       0.68
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f2021",
+       "robot_P1003f0782"
+      ],
+      "objects": [
+       "P1001f2021-obj-2",
+       "P1003f0782-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.627,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f2372",
+       "robot_P1001f0705"
+      ],
+      "objects": [
+       "P1001f2372-obj-4",
+       "P1001f0705-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.291,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "correct route"
+   },
+   {
+    "case_id": "case_021",
+    "kind": "negative",
+    "group": null,
+    "outcome": "correct (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 0,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "correct (no route)"
+   },
+   {
+    "case_id": "case_022",
+    "kind": "negative",
+    "group": null,
+    "outcome": "correct (no route)",
+    "links_made": 1,
+    "links_true": 0,
+    "linkable_pairs": 0,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f1885",
+       "robot_P1001f1295"
+      ],
+      "objects": [
+       "P1001f1885-obj-1",
+       "P1001f1295-obj-3"
+      ],
+      "label": "house",
+      "confidence": 0.26,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "correct (no route)"
+   },
+   {
+    "case_id": "case_023",
+    "kind": "negative",
+    "group": null,
+    "outcome": "correct (no route)",
+    "links_made": 1,
+    "links_true": 0,
+    "linkable_pairs": 0,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f0113",
+       "robot_P1003f0118"
+      ],
+      "objects": [
+       "P1001f0113-obj-3",
+       "P1003f0118-obj-2"
+      ],
+      "label": "hedge",
+      "confidence": 0.416,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "correct (no route)"
+   },
+   {
+    "case_id": "case_024",
+    "kind": "negative",
+    "group": null,
+    "outcome": "FALSE route",
+    "links_made": 2,
+    "links_true": 0,
+    "linkable_pairs": 0,
+    "linkable_pairs_found": 0,
+    "route_hops": [
+     {
+      "robot": "robot_P1001f0768",
+      "object": "P1001f0768-obj-3",
+      "label": "house",
+      "is_target": false,
+      "ok": false
+     },
+     {
+      "robot": "robot_P1001f0768",
+      "object": "P1001f0768-obj-2",
+      "label": "car",
+      "is_target": true,
+      "ok": true
+     }
+    ],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f0768",
+       "robot_P1003f0237"
+      ],
+      "objects": [
+       "P1001f0768-obj-3",
+       "P1003f0237-obj-2"
+      ],
+      "label": "house",
+      "confidence": 0.302,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f0809",
+       "robot_P1003f0237"
+      ],
+      "objects": [
+       "P1001f0809-obj-2",
+       "P1003f0237-obj-4"
+      ],
+      "label": "hedge",
+      "confidence": 0.275,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "FALSE route"
+   },
+   {
+    "case_id": "case_025",
+    "kind": "negative",
+    "group": null,
+    "outcome": "correct (no route)",
+    "links_made": 1,
+    "links_true": 0,
+    "linkable_pairs": 0,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f2645",
+       "robot_P1001f2709"
+      ],
+      "objects": [
+       "P1001f2645-obj-1",
+       "P1001f2709-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.447,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "correct (no route)"
+   },
+   {
+    "case_id": "case_026",
+    "kind": "negative",
+    "group": null,
+    "outcome": "correct (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 1,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "correct (no route)"
+   },
+   {
+    "case_id": "case_027",
+    "kind": "negative",
+    "group": null,
+    "outcome": "correct (no route)",
+    "links_made": 3,
+    "links_true": 0,
+    "linkable_pairs": 0,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f1808",
+       "robot_P1001f2645"
+      ],
+      "objects": [
+       "P1001f1808-obj-2",
+       "P1001f2645-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.255,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f1808",
+       "robot_P1001f2721"
+      ],
+      "objects": [
+       "P1001f1808-obj-2",
+       "P1001f2721-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.306,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "robots": [
+       "robot_P1001f2645",
+       "robot_P1001f2721"
+      ],
+      "objects": [
+       "P1001f2645-obj-1",
+       "P1001f2721-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.288,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "correct (no route)"
+   },
+   {
+    "case_id": "case_028",
+    "kind": "negative",
+    "group": null,
+    "outcome": "correct (no route)",
+    "links_made": 0,
+    "links_true": 0,
+    "linkable_pairs": 0,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [],
+    "old_outcome": "correct (no route)"
+   },
+   {
+    "case_id": "case_029",
+    "kind": "negative",
+    "group": null,
+    "outcome": "correct (no route)",
+    "links_made": 1,
+    "links_true": 0,
+    "linkable_pairs": 0,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f1382",
+       "robot_P1001f2517"
+      ],
+      "objects": [
+       "P1001f1382-obj-2",
+       "P1001f2517-obj-3"
+      ],
+      "label": "house",
+      "confidence": 0.48,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "correct (no route)"
+   },
+   {
+    "case_id": "case_030",
+    "kind": "negative",
+    "group": null,
+    "outcome": "correct (no route)",
+    "links_made": 1,
+    "links_true": 0,
+    "linkable_pairs": 0,
+    "linkable_pairs_found": 0,
+    "route_hops": [],
+    "links": [
+     {
+      "robots": [
+       "robot_P1001f0887",
+       "robot_P1003f1483"
+      ],
+      "objects": [
+       "P1001f0887-obj-2",
+       "P1003f1483-obj-1"
+      ],
+      "label": "house",
+      "confidence": 0.359,
+      "true": false,
+      "shared_surface": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    "old_outcome": "correct (no route)"
+   }
+  ]
+ }
+}

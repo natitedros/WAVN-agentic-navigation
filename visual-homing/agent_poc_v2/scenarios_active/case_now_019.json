@@ -1,0 +1,77 @@
+{
+ "group": "now",
+ "kind": "positive",
+ "expected": "route",
+ "robots": {
+  "robot_P1003f1432": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001432_lcam_front.png",
+  "robot_P1003f1300": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001300_lcam_front.png",
+  "robot_P1003f1311": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001311_lcam_front.png",
+  "robot_P1001f1676": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/001676_lcam_front.png",
+  "robot_P1001f1287": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/001287_lcam_front.png"
+ },
+ "frames": {
+  "robot_P1003f1432": "P1003f1432",
+  "robot_P1003f1300": "P1003f1300",
+  "robot_P1003f1311": "P1003f1311",
+  "robot_P1001f1676": "P1001f1676",
+  "robot_P1001f1287": "P1001f1287"
+ },
+ "requester": "robot_P1003f1432",
+ "target_uid": "obj-287",
+ "target_label": "fence",
+ "target_description": "fence",
+ "target_xyz": [
+  13.44,
+  -70.02,
+  0.28
+ ],
+ "true_chain": [
+  "robot_P1003f1432",
+  "robot_P1003f1311",
+  "robot_P1003f1300",
+  "robot_P1001f1287"
+ ],
+ "moves_needed": [],
+ "can_move_to": {
+  "robot_P1003f1432": {
+   "P1003f1427": 2.1,
+   "P1003f1437": 2.2,
+   "P1003f1441": 4.3,
+   "P1003f1421": 4.6,
+   "P1003f1415": 7.1
+  },
+  "robot_P1003f1300": {
+   "P1003f1295": 2.1,
+   "P1003f1306": 2.4,
+   "P1003f1289": 4.4,
+   "P1003f1311": 4.6,
+   "P1003f1284": 6.6,
+   "P1003f1316": 6.9
+  },
+  "robot_P1003f1311": {
+   "P1003f1306": 2.2,
+   "P1003f1316": 2.2,
+   "P1003f1300": 4.6,
+   "P1003f1321": 4.7,
+   "P1003f1295": 6.7,
+   "P1003f1326": 6.9
+  },
+  "robot_P1001f1676": {
+   "P1001f1683": 2.2,
+   "P1001f1669": 2.2,
+   "P1001f1662": 4.4,
+   "P1001f1691": 4.5,
+   "P1001f1652": 6.7,
+   "P1001f1699": 7.1
+  },
+  "robot_P1001f1287": {
+   "P1001f1278": 2.2,
+   "P1001f1295": 2.3,
+   "P1001f1270": 4.3,
+   "P1001f1302": 4.5,
+   "P1001f1261": 6.5,
+   "P1001f1310": 6.7
+  }
+ },
+ "case_id": "case_now_019"
+}

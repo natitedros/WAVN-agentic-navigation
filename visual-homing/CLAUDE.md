@@ -15,6 +15,15 @@ questions (the "negotiation"). All models are pretrained; nothing is trained per
 - Navigation: FakeNavigator for now (always "reaches"). ViNT comes later, after matching is reliable.
 - Plain Python on purpose (no LangGraph/LangChain), so the architecture stays easy to follow.
 
+## Objective (agreed with the user 2026-12-10; the professor's view is not known yet)
+Design AI agents that help a robot reach a target it can't see while sharing as little data as possible.
+- Role of the AI agents: DECIDE what to do when unsure. The path-finder agent picks one action after each new
+  piece of information: ask a question / request a photo / ask a robot to move and look again / try a different
+  robot / send the route / say "I don't know". Robot agents report, answer, send photos and move when asked.
+  Grounding DINO, Qwen and LightGlue are tools, not agents.
+- Today the agents only follow fixed rules. The AI agent must beat a fixed rule (words, then photos, then move)
+  on the same cases, or it isn't justified. Measure: correct/wrong routes, KB shared, distance moved.
+
 ## How the user likes to work
 - Plain, simple, step-by-step explanations; avoid jargon.
 - When changing code, show the exact edits ("replace this with this") or make them directly;
@@ -86,6 +95,14 @@ questions (the "negotiation"). All models are pretrained; nothing is trained per
 - model_clients.py: detect() -> DINO_URL/detect (default http://127.0.0.1:8000);
   describe() -> BLIP2_URL/describe with header x-token = BLIP2_TOKEN.
 
+- match_photos.py (written by the user): LightGlue photo matcher. find_matches() + count_good_points();
+  MIN_POINTS = 62 = same place. Self-test numbers: 412 / 140 / 9.
+- PHOTO_LINKS in path_finder.py (default False; added by the user 2026-12-10): True = every robot sends its whole
+  photo (photo_request / photo_report) and robots are linked by photo instead of words. Run:
+  `python -c "import path_finder as p; p.PHOTO_LINKS=True; import run_benchmark as r; r.main()" [case_id]`
+- experiments/: one-off test scripts (no Qwen needed): fresh.py (fresh cases), place.py and deep.py (SIFT vs
+  LightGlue), active_eval.py, words.py, replay2.py (run_benchmark with run D's saved answers).
+
 ## Running the model servers
 - Grounding DINO (tiny, locally on the user's Ubuntu laptop, RTX 2060 6 GB). Run from visual-homing/
   (where model_server.py is), in its own terminal, and leave it running:
@@ -150,11 +167,17 @@ Use it for test runs: `BENCH_DIR=test_run python build_world_objects.py`.
    kept in sorted lists so SEED gives the same cases every run. Writes scenarios/case_XXX.json.
    On P1000 alone the target rule leaves only 2 targets (both pedestals): too few, needs more trajectories.
 5. run_benchmark.py [case_id ...]: runs the real agents (Qwen, MATCH_MIN = 1.0, target question
-   "a {label}") and caches each frame's perception. Looks up each robot's pose and depth through
-   its frame key (its own trajectory). Judges each link by the world positions of both boxes.
-   Reports link precision, link recall, route success, wrong routes, false routes on negatives,
-   and per-hop route_hops (printed for WRONG/FALSE routes). Still reads the old one-trajectory
-   world_objects.json ("traj_dir", robot_f<frame>) so old case sets can be re-scored.
+   "a {label}") and caches each frame's perception. Each case's results row also holds "run" (all
+   reported objects with boxes, links, target hits, route), so it can be scored again without Qwen.
+6. referee.py: the scoring (2026-12-10; replaces the 1.5 m box-centre rule, which mis-scored big
+   objects). Two boxes are the same object if they show the same physical surface: project box A's
+   pixels into robot B's photo with depth + pose, count those visible and inside box B, and the
+   reverse (better direction >= 0.30, worse >= 0.10). A route is right only if every hop uses a real
+   link and the last robot sees the real target. Recall = linkable robot pairs that were linked.
+   make_scenarios.py uses the same referee for its true chains. The object_uid grouping in
+   build_world_objects.py still uses 1.5 m, but only to choose targets.
+7. rescore_runs.py [results.json ...]: scores saved runs again (default: runs A-D) into
+   results_rescored.json. Old runs get their boxes from case_boxes.json.
 
 Adding trajectories: put every folder in TRAJ_DIRS, adjust PROMPTS for the environment, then run
 build_world_objects -> check_world_objects -> check_trajectories -> make_scenarios -> run_benchmark.
@@ -181,7 +204,42 @@ The first run (results_nbhd_broken.json: 0 true links, 0/20 routes) was a broken
 Pipeline now: build_world_objects -> check_trajectories -> verify_targets (Qwen) ->
 make_scenarios -> run_benchmark.
 
-## ModularNeighborhood results (2026-12-01): 30 cases (20 positive, 10 negative), Qwen, ANSWER_MIN 0.5
+## ModularNeighborhood results, corrected scoring (2026-12-10)
+Same runs and cases as the 2026-12-01 table below, re-scored with referee.py. USE THESE NUMBERS.
+| Run | Real links | Precision | Recall (robot pairs) | Correct routes | Wrong routes | False routes (neg) |
+|---|---|---|---|---|---|---|
+| A baseline (both off)     | 18 of 57 | 0.316 | 0.275 | 2/20 | 5/20 | 4/10 |
+| B + SCENE_WEIGHTING       |  6 of 19 | 0.316 | 0.078 | 1/20 | 2/20 | 0/10 |
+| C SCENE_WEIGHTING+CONTEXT |  9 of 19 | 0.474 | 0.137 | 2/20 | 2/20 | 0/10 |
+| D CONTEXT only            | 17 of 51 | 0.333 | 0.255 | 2/20 | 7/20 | 1/10 |
+- No word-based setting stands out: 1-2 of 20 routes. Run D is NOT better than the baseline.
+- Checked: route results are the same for 7 threshold settings; all 20 positive cases have a true
+  chain and no negative case does; the 5 cases that changed in run D were confirmed by eye.
+
+## New case set and photo matching (2026-12-10)
+- scenarios_active/ (make_active_scenarios.py): 60 cases. now = solvable from the first photos; move = only
+  after a robot drives up to 8 m and looks again; never = not solvable.
+  Run: `SCENARIO_DIR=scenarios_active python run_benchmark.py`.
+- Photo matching tests (experiments/place.py; target check assumed perfect on the 60 cases):
+  | Links from | old 30: routes, wrong | new now+move, staying | new now+move, look again |
+  |---|---|---|---|
+  | SIFT, whole photo (>= 12 points)      | 9/20, 1 wrong  | 1/40, 5 wrong | 3/40, 9 wrong  |
+  | LightGlue, whole photo (>= 62 points) | 10/20, 0 wrong | 4/40, 0 wrong | 16/40, 0 wrong |
+- The 62 was picked after seeing these cases. Checked on fresh ones (23 solvable): 2/23 staying, 7/23 with look
+  again, 0 wrong; 1 false route in 20 never cases (the same cobblestone texture is used 70 m apart). USE THESE
+  instead of 16/40. Look again tries every possible move: about 11x more photo comparisons.
+- Full real run with PHOTO_LINKS (results_photo_links.json, old 30 cases, real Qwen):
+  | | Words only (run D) | Photos |
+  |---|---|---|
+  | Correct / wrong routes | 2/20, 7/20 | 9/20, 0/20 |
+  | False routes (neg) | 1/10 | 0/10 |
+  | Real links | 17 of 51 | 28 of 28 |
+  | KB sent per case | 3.3 | 277.5 |
+  11 missed: 8 = photos of at least one hop too different, 2 (003, 010) = Qwen did not confirm the target, 1 (001) = both.
+  900 s in total, but 19 s with saved DINO/Qwen answers: the time goes into those models, not into sharing photos.
+- Words as a hard first filter halve the routes (10 -> 5): use words to choose what to check first, not to rule out.
+
+## Old ModularNeighborhood results (2026-12-01, 1.5 m rule: do not use): 30 cases (20 positive, 10 negative), Qwen, ANSWER_MIN 0.5
 68 Qwen-verified targets (car, fence, pole, road sign). Same cases for all four runs.
 | Run | Real links | Wrong links | Precision | Recall | Correct routes | Wrong routes | False routes (neg) |
 |---|---|---|---|---|---|---|---|
@@ -226,24 +284,17 @@ flow (image_request/report, gate in check_pair) is fine and can be reused with a
 Untried alternative: send Qwen the two crops as two separate images (needs a qwen_server.ipynb change;
 still the same 3B model).
 
-## Next steps (in order)
-1. DINOv2 image embeddings as the "same object?" judge (decided 2026-12-06, next session). Reuse
-   the PAIR_CHECK flow: replace the Qwen call in check_pair with cosine similarity of the two crops'
-   DINOv2 embeddings, kept as a gate with a threshold. Runs on the laptop (no Colab), the same answer
-   every time; an exact copy scores 1.0. Weights: a one-time Hugging Face download (~350 MB for base).
-   First test on the 5 case_019 pairs (crops can be cut back out of pair_checks_case019/ with
-   try_pair_prompts.split()): the 2 real pairs should score clearly above the 3 wrong ones. Then pick
-   the threshold on more pairs (not on these 5 alone), then run the 30 cases and compare with run D.
-   Risk: two different houses of the same style may also score high.
-   Side note: in run D, cases 005/006 count as "correct route" with 0 true links; the route-hop
-   judge (answer-key uid seen by the previous robot) and the link judge (world positions) can
-   disagree. Worth checking once.
-   After that: measure the synonym problem (real links lost only because Qwen's colour/material words
-   differ, "gray"/"grey" vs real lighting differences) before adding word embeddings or a synonym table.
-   Word embeddings were discussed and postponed: they make matching looser (more look-alike links),
-   and word2vec puts opposites like black/white close together.
-2. Confirm results on a bigger case set (N_POSITIVE = 50) once the feature list settles.
-3. Further improvements, one at a time:
-   - Whole-view overlap check (place recognition) before linking.
-4. Later: a RealNavigator with ViNT (weights vint.pth; 85x64 input, context 5; earlier tests:
-   straight driving fine, turns untested), the search_request message, and a stronger "is this the target" check.
+## Next steps (in order, updated 2026-12-10)
+0. Ask the user whether the professor replied about the objective (an email and a report note were drafted).
+1. Fixed-rule baseline, on scenarios_active/: words first, then photos, then move. Needs: photos requested only
+   for the pairs worth checking (today every robot sends one), a "move" action (the new photo comes from the
+   case's can_move_to), and counting KB shared and metres moved. Words only set the order of checking.
+2. AI decision-maker: an LLM picks one of the six actions above. Same cases, compare with the fixed rule.
+   Risk: Qwen 3B may be too weak to decide well.
+3. Second environment: another TartanGround one, with left/right/back cameras so turning can be tested.
+Fix along the way: "never" cases are too easy (robots far apart); repeated ground textures cause false photo
+matches; Qwen misses some targets.
+Later: RealNavigator with ViNT (weights vint.pth; 85x64 input, context 5; earlier tests: straight driving fine,
+turns untested). Routes are only planned today, not driven.
+Dropped: DINOv2 embeddings as the "same object?" judge (replaced by LightGlue), word embeddings (they make
+matching looser).

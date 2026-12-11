@@ -1,0 +1,106 @@
+{
+ "group": "move",
+ "kind": "positive",
+ "expected": "route",
+ "robots": {
+  "robot_P1001f2663": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/002663_lcam_front.png",
+  "robot_P1001f2531": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/002531_lcam_front.png",
+  "robot_P1001f2543": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/002543_lcam_front.png",
+  "robot_P1001f0566": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/000566_lcam_front.png",
+  "robot_P1003f0547": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/000547_lcam_front.png",
+  "robot_P1001f2582": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/002582_lcam_front.png"
+ },
+ "frames": {
+  "robot_P1001f2663": "P1001f2663",
+  "robot_P1001f2531": "P1001f2531",
+  "robot_P1001f2543": "P1001f2543",
+  "robot_P1001f0566": "P1001f0566",
+  "robot_P1003f0547": "P1003f0547",
+  "robot_P1001f2582": "P1001f2582"
+ },
+ "requester": "robot_P1001f2663",
+ "target_uid": "obj-130",
+ "target_label": "fence",
+ "target_description": "fence",
+ "target_xyz": [
+  73.32,
+  -107.56,
+  0.28
+ ],
+ "true_chain": [
+  "robot_P1001f2663",
+  "robot_P1001f2582",
+  "robot_P1001f2531"
+ ],
+ "moves_needed": [
+  {
+   "robot": "robot_P1001f2582",
+   "to_frame": "P1001f2599",
+   "metres": 7.0,
+   "links": [
+    "robot_P1001f2663",
+    "robot_P1001f2582"
+   ]
+  },
+  {
+   "robot": "robot_P1001f2531",
+   "to_frame": "P1001f2537",
+   "metres": 2.2,
+   "links": [
+    "robot_P1001f2582",
+    "robot_P1001f2531"
+   ]
+  }
+ ],
+ "can_move_to": {
+  "robot_P1001f2663": {
+   "P1001f2669": 2.3,
+   "P1001f2657": 2.4,
+   "P1001f2651": 4.6,
+   "P1001f2675": 4.6,
+   "P1001f2645": 6.7,
+   "P1001f2681": 7.0
+  },
+  "robot_P1001f2531": {
+   "P1001f2537": 2.2,
+   "P1001f2524": 2.4,
+   "P1001f2543": 4.5,
+   "P1001f2517": 4.7,
+   "P1001f2549": 6.6,
+   "P1001f2510": 7.0
+  },
+  "robot_P1001f2543": {
+   "P1001f2549": 2.1,
+   "P1001f2537": 2.3,
+   "P1001f2556": 4.2,
+   "P1001f2531": 4.5,
+   "P1001f2563": 6.4,
+   "P1001f2524": 6.9
+  },
+  "robot_P1001f0566": {
+   "P1001f0554": 2.1,
+   "P1001f0583": 2.2,
+   "P1001f0543": 4.2,
+   "P1001f0605": 4.3,
+   "P1001f0526": 6.3,
+   "P1001f0619": 6.5
+  },
+  "robot_P1003f0547": {
+   "P1003f0526": 2.1,
+   "P1003f0575": 2.1,
+   "P1003f0499": 4.1,
+   "P1003f0606": 4.2,
+   "P1003f0482": 6.2,
+   "P1003f0623": 6.4
+  },
+  "robot_P1001f2582": {
+   "P1001f2576": 2.2,
+   "P1001f2588": 2.3,
+   "P1001f2570": 4.2,
+   "P1001f2594": 4.9,
+   "P1001f2563": 6.6,
+   "P1001f2599": 7.0
+  }
+ },
+ "case_id": "case_move_036"
+}

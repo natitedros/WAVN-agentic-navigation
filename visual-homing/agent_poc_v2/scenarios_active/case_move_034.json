@@ -1,0 +1,87 @@
+{
+ "group": "move",
+ "kind": "positive",
+ "expected": "route",
+ "robots": {
+  "robot_P1001f2556": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/002556_lcam_front.png",
+  "robot_P1001f2563": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/002563_lcam_front.png",
+  "robot_P1001f2549": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/002549_lcam_front.png",
+  "robot_P1001f1319": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/001319_lcam_front.png",
+  "robot_P1001f2494": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/002494_lcam_front.png"
+ },
+ "frames": {
+  "robot_P1001f2556": "P1001f2556",
+  "robot_P1001f2563": "P1001f2563",
+  "robot_P1001f2549": "P1001f2549",
+  "robot_P1001f1319": "P1001f1319",
+  "robot_P1001f2494": "P1001f2494"
+ },
+ "requester": "robot_P1001f2556",
+ "target_uid": "obj-288",
+ "target_label": "pole",
+ "target_description": "pole",
+ "target_xyz": [
+  89.69,
+  -122.28,
+  -0.27
+ ],
+ "true_chain": [
+  "robot_P1001f2556",
+  "robot_P1001f2549",
+  "robot_P1001f2494"
+ ],
+ "moves_needed": [
+  {
+   "robot": "robot_P1001f2494",
+   "to_frame": "P1001f2503",
+   "metres": 2.4,
+   "links": [
+    "robot_P1001f2549",
+    "robot_P1001f2494"
+   ]
+  }
+ ],
+ "can_move_to": {
+  "robot_P1001f2556": {
+   "P1001f2549": 2.1,
+   "P1001f2563": 2.1,
+   "P1001f2543": 4.2,
+   "P1001f2570": 4.5,
+   "P1001f2537": 6.6,
+   "P1001f2576": 6.6
+  },
+  "robot_P1001f2563": {
+   "P1001f2556": 2.1,
+   "P1001f2570": 2.4,
+   "P1001f2549": 4.3,
+   "P1001f2576": 4.4,
+   "P1001f2543": 6.4,
+   "P1001f2582": 6.6
+  },
+  "robot_P1001f2549": {
+   "P1001f2543": 2.1,
+   "P1001f2556": 2.1,
+   "P1001f2563": 4.3,
+   "P1001f2537": 4.4,
+   "P1001f2570": 6.6,
+   "P1001f2531": 6.6
+  },
+  "robot_P1001f1319": {
+   "P1001f1310": 2.2,
+   "P1001f1328": 2.3,
+   "P1001f1302": 4.5,
+   "P1001f1336": 4.7,
+   "P1001f1295": 6.6,
+   "P1001f1344": 6.9
+  },
+  "robot_P1001f2494": {
+   "P1001f2486": 2.4,
+   "P1001f2503": 2.4,
+   "P1001f2510": 4.5,
+   "P1001f2476": 4.6,
+   "P1001f2517": 6.7,
+   "P1001f2467": 6.8
+  }
+ },
+ "case_id": "case_move_034"
+}

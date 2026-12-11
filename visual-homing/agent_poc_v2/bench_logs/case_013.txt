@@ -1,0 +1,39 @@
+  msg-216  robot_P1003f1165 -> path_finder homing_request         target="a pole"
+                [path_finder] robot_P1003f1165 wants to reach "a pole". Asking all 5 robots what they see.
+  msg-217  path_finder -> all         observation_request    
+  msg-218  robot_P1003f1165 -> path_finder observation_report     "gray house made of wood", "green hedge made of plants"
+  msg-219  robot_P1001f2721 -> path_finder observation_report     "white house made of wood concrete", "black chimney made of wood", "green hedge made of lime tree"
+  msg-220  robot_P1003f1171 -> path_finder observation_report     "gray house made of wood", "brown house made of wood", "green hedge made of bushes", "green hedge made of plastic"
+  msg-221  robot_P1001f1163 -> path_finder observation_report     "green hedge made of bushes", "blue house made of wood", "blue house made of wood", "blue pole made of wood"
+  msg-222  robot_P1001f2110 -> path_finder observation_report     "blue chimney made of wood", "black street lamp made of wood", "white fence made of wood"
+                [path_finder] All reports in. Looking for the target and for shared landmarks.
+                [path_finder] robot_P1001f1163 saw 1 object(s) of the target's kind (pole). Asking robot_P1001f1163 whether one of them is the target.
+                [path_finder] Asking 5 robots for their photos.
+  msg-223  path_finder -> robot_P1001f1163 clarification_question Is one of these "a pole"?  options=['P1001f1163-obj-4']
+  msg-224  path_finder -> robot_P1001f1163 photo_request          
+  msg-225  path_finder -> robot_P1001f2110 photo_request          
+  msg-226  path_finder -> robot_P1001f2721 photo_request          
+  msg-227  path_finder -> robot_P1003f1165 photo_request          
+  msg-228  path_finder -> robot_P1003f1171 photo_request          
+  msg-229  robot_P1001f1163 -> path_finder clarification_answer   picked=P1001f1163-obj-4 (0.72)
+                [path_finder] robot_P1001f1163 confirms P1001f1163-obj-4 is the target: "blue pole made of wood" (confidence 0.36)
+  msg-230  robot_P1001f1163 -> path_finder photo_report           
+  msg-231  robot_P1001f2110 -> path_finder photo_report           
+  msg-232  robot_P1001f2721 -> path_finder photo_report           
+  msg-233  robot_P1003f1165 -> path_finder photo_report           
+  msg-234  robot_P1003f1171 -> path_finder photo_report           
+                [path_finder] Photos robot_P1001f1163 <-> robot_P1001f2110: 0 matching points. No link.
+                [path_finder] Photos robot_P1001f1163 <-> robot_P1001f2721: 9 matching points. No link.
+                [path_finder] Photos robot_P1001f1163 <-> robot_P1003f1165: 62 matching points. Link (confidence 0.76).
+                [path_finder] Photos robot_P1001f1163 <-> robot_P1003f1171: 70 matching points. Link (confidence 0.78).
+                [path_finder] Photos robot_P1001f2110 <-> robot_P1001f2721: 0 matching points. No link.
+                [path_finder] Photos robot_P1001f2110 <-> robot_P1003f1165: 7 matching points. No link.
+                [path_finder] Photos robot_P1001f2110 <-> robot_P1003f1171: 0 matching points. No link.
+                [path_finder] Photos robot_P1001f2721 <-> robot_P1003f1165: 8 matching points. No link.
+                [path_finder] Photos robot_P1001f2721 <-> robot_P1003f1171: 0 matching points. No link.
+                [path_finder] Photos robot_P1003f1165 <-> robot_P1003f1171: 199 matching points. Link (confidence 0.91).
+                [path_finder] Most trustworthy chain: robot_P1003f1165 -> robot_P1001f1163 -> target (overall confidence 0.27)
+  msg-235  path_finder -> robot_P1003f1165 route_instruction      robot_P1001f1163:"what robot_P1001f1163 sees" -> robot_P1001f1163:"blue pole made of wood"
+  msg-236  robot_P1003f1165 -> path_finder progress_update        hop 1: reached
+  msg-237  robot_P1003f1165 -> path_finder progress_update        hop 2: reached
+                [path_finder] robot_P1003f1165 reached the target. Task done.

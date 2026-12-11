@@ -1,0 +1,87 @@
+{
+ "group": "now",
+ "kind": "positive",
+ "expected": "route",
+ "robots": {
+  "robot_P1003f1432": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001432_lcam_front.png",
+  "robot_P1003f0222": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/000222_lcam_front.png",
+  "robot_P1003f1391": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001391_lcam_front.png",
+  "robot_P1001f1969": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/001969_lcam_front.png",
+  "robot_P1003f1356": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001356_lcam_front.png",
+  "robot_P1003f1336": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001336_lcam_front.png"
+ },
+ "frames": {
+  "robot_P1003f1432": "P1003f1432",
+  "robot_P1003f0222": "P1003f0222",
+  "robot_P1003f1391": "P1003f1391",
+  "robot_P1001f1969": "P1001f1969",
+  "robot_P1003f1356": "P1003f1356",
+  "robot_P1003f1336": "P1003f1336"
+ },
+ "requester": "robot_P1003f1432",
+ "target_uid": "obj-168",
+ "target_label": "car",
+ "target_description": "car",
+ "target_xyz": [
+  5.42,
+  -107.15,
+  0.2
+ ],
+ "true_chain": [
+  "robot_P1003f1432",
+  "robot_P1003f1391",
+  "robot_P1003f1356",
+  "robot_P1003f1336"
+ ],
+ "moves_needed": [],
+ "can_move_to": {
+  "robot_P1003f1432": {
+   "P1003f1427": 2.1,
+   "P1003f1437": 2.2,
+   "P1003f1441": 4.3,
+   "P1003f1421": 4.6,
+   "P1003f1415": 7.1
+  },
+  "robot_P1003f0222": {
+   "P1003f0215": 2.0,
+   "P1003f0230": 2.1,
+   "P1003f0237": 4.2,
+   "P1003f0207": 4.3,
+   "P1003f0200": 6.4,
+   "P1003f0245": 6.7
+  },
+  "robot_P1003f1391": {
+   "P1003f1397": 2.2,
+   "P1003f1385": 2.4,
+   "P1003f1403": 4.4,
+   "P1003f1380": 4.4,
+   "P1003f1375": 6.5,
+   "P1003f1409": 6.7
+  },
+  "robot_P1001f1969": {
+   "P1001f1979": 2.1,
+   "P1001f1958": 2.2,
+   "P1001f1990": 4.4,
+   "P1001f1949": 4.4,
+   "P1001f2000": 6.5,
+   "P1001f1940": 6.6
+  },
+  "robot_P1003f1356": {
+   "P1003f1360": 2.1,
+   "P1003f1351": 2.5,
+   "P1003f1365": 4.4,
+   "P1003f1346": 4.9,
+   "P1003f1370": 6.7,
+   "P1003f1341": 7.5
+  },
+  "robot_P1003f1336": {
+   "P1003f1331": 2.5,
+   "P1003f1341": 2.7,
+   "P1003f1326": 5.0,
+   "P1003f1346": 5.3,
+   "P1003f1321": 7.2,
+   "P1003f1351": 7.8
+  }
+ },
+ "case_id": "case_now_019"
+}

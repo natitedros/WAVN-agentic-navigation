@@ -1,0 +1,86 @@
+{
+ "group": "move",
+ "kind": "positive",
+ "expected": "route",
+ "robots": {
+  "robot_P1003f1427": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001427_lcam_front.png",
+  "robot_P1003f1341": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001341_lcam_front.png",
+  "robot_P1003f0252": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/000252_lcam_front.png",
+  "robot_P1003f1316": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001316_lcam_front.png"
+ },
+ "frames": {
+  "robot_P1003f1427": "P1003f1427",
+  "robot_P1003f1341": "P1003f1341",
+  "robot_P1003f0252": "P1003f0252",
+  "robot_P1003f1316": "P1003f1316"
+ },
+ "requester": "robot_P1003f1427",
+ "target_uid": "obj-168",
+ "target_label": "car",
+ "target_description": "car",
+ "target_xyz": [
+  5.42,
+  -107.15,
+  0.2
+ ],
+ "true_chain": [
+  "robot_P1003f1427",
+  "robot_P1003f1316",
+  "robot_P1003f1341"
+ ],
+ "moves_needed": [
+  {
+   "robot": "robot_P1003f1316",
+   "to_frame": "P1003f1311",
+   "metres": 2.2,
+   "links": [
+    "robot_P1003f1427",
+    "robot_P1003f1316"
+   ]
+  },
+  {
+   "robot": "robot_P1003f1316",
+   "to_frame": "P1003f1321",
+   "metres": 2.4,
+   "links": [
+    "robot_P1003f1316",
+    "robot_P1003f1341"
+   ]
+  }
+ ],
+ "can_move_to": {
+  "robot_P1003f1427": {
+   "P1003f1432": 2.1,
+   "P1003f1421": 2.5,
+   "P1003f1437": 4.4,
+   "P1003f1415": 4.9,
+   "P1003f1441": 6.5,
+   "P1003f1409": 7.2
+  },
+  "robot_P1003f1341": {
+   "P1003f1346": 2.6,
+   "P1003f1336": 2.7,
+   "P1003f1351": 5.1,
+   "P1003f1331": 5.2,
+   "P1003f1356": 7.5,
+   "P1003f1326": 7.6
+  },
+  "robot_P1003f0252": {
+   "P1003f0245": 2.2,
+   "P1003f0259": 2.3,
+   "P1003f0237": 4.6,
+   "P1003f0266": 4.7,
+   "P1003f0230": 6.7,
+   "P1003f0273": 7.0
+  },
+  "robot_P1003f1316": {
+   "P1003f1311": 2.2,
+   "P1003f1321": 2.4,
+   "P1003f1306": 4.5,
+   "P1003f1326": 4.7,
+   "P1003f1300": 6.9,
+   "P1003f1331": 7.1
+  }
+ },
+ "case_id": "case_move_026"
+}

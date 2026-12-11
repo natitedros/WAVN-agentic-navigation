@@ -1,0 +1,71 @@
+{
+ "group": "never",
+ "kind": "negative",
+ "expected": "no_route",
+ "robots": {
+  "robot_P1003f1246": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001246_lcam_front.png",
+  "robot_P1003f0007": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/000007_lcam_front.png",
+  "robot_P1001f1408": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/001408_lcam_front.png",
+  "robot_P1001f1535": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/001535_lcam_front.png",
+  "robot_P1001f0179": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/000179_lcam_front.png"
+ },
+ "frames": {
+  "robot_P1003f1246": "P1003f1246",
+  "robot_P1003f0007": "P1003f0007",
+  "robot_P1001f1408": "P1001f1408",
+  "robot_P1001f1535": "P1001f1535",
+  "robot_P1001f0179": "P1001f0179"
+ },
+ "requester": "robot_P1003f1246",
+ "target_uid": "obj-140",
+ "target_label": "car",
+ "target_description": "car",
+ "target_xyz": [
+  145.61,
+  30.57,
+  0.49
+ ],
+ "true_chain": null,
+ "moves_needed": [],
+ "can_move_to": {
+  "robot_P1003f1246": {
+   "P1003f1242": 2.1,
+   "P1003f1251": 2.5,
+   "P1003f1237": 4.8,
+   "P1003f1256": 4.8,
+   "P1003f1261": 7.1,
+   "P1003f1232": 7.4
+  },
+  "robot_P1003f0007": {
+   "P1003f0000": 2.2,
+   "P1003f0022": 2.3,
+   "P1003f0036": 4.8,
+   "P1003f0042": 7.0
+  },
+  "robot_P1001f1408": {
+   "P1001f1414": 2.1,
+   "P1001f1402": 2.2,
+   "P1001f1424": 4.3,
+   "P1001f1396": 4.3,
+   "P1001f1439": 6.5,
+   "P1001f1389": 6.7
+  },
+  "robot_P1001f1535": {
+   "P1001f1548": 2.1,
+   "P1001f1524": 2.2,
+   "P1001f1513": 4.4,
+   "P1001f1566": 4.4,
+   "P1001f1503": 6.4,
+   "P1001f1577": 6.6
+  },
+  "robot_P1001f0179": {
+   "P1001f0184": 2.5,
+   "P1001f0174": 2.6,
+   "P1001f0170": 4.7,
+   "P1001f0189": 4.8,
+   "P1001f0194": 7.1,
+   "P1001f0165": 7.2
+  }
+ },
+ "case_id": "case_never_050"
+}

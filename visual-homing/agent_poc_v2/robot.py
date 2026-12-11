@@ -7,6 +7,7 @@ The two "model" parts are swappable:
 Later, write RealPerceiver / RealNavigator with the same methods and nothing else changes.
 """
 import io
+from PIL import Image
 
 from comms import Agent
 from matching import key_words
@@ -99,6 +100,13 @@ class RobotAgent(Agent):
         self.send("image_report", "path_finder", {"images": images},
                   task_id=msg.task_id, reply_to=msg.message_id)
 
+    def on_photo_request(self, msg):
+        photo = Image.open(self.perceiver.image_path).convert("RGB")
+        buf = io.BytesIO()
+        photo.save(buf, format="JPEG")
+        self.send("photo_report", "path_finder", {"photo": buf.getvalue()},
+                  task_id=msg.task_id, reply_to=msg.message_id)
+        
     # --- navigation: following a route --------------------------------------------
     def on_route_instruction(self, msg):
         for hop in msg.payload["hops"]:

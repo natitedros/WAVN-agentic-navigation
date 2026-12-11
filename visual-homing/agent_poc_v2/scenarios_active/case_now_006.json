@@ -1,0 +1,67 @@
+{
+ "group": "now",
+ "kind": "positive",
+ "expected": "route",
+ "robots": {
+  "robot_P1001f2599": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/002599_lcam_front.png",
+  "robot_P1001f2537": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/002537_lcam_front.png",
+  "robot_P1001f2576": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/002576_lcam_front.png",
+  "robot_P1003f1034": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001034_lcam_front.png"
+ },
+ "frames": {
+  "robot_P1001f2599": "P1001f2599",
+  "robot_P1001f2537": "P1001f2537",
+  "robot_P1001f2576": "P1001f2576",
+  "robot_P1003f1034": "P1003f1034"
+ },
+ "requester": "robot_P1001f2599",
+ "target_uid": "obj-130",
+ "target_label": "fence",
+ "target_description": "fence",
+ "target_xyz": [
+  73.32,
+  -107.56,
+  0.28
+ ],
+ "true_chain": [
+  "robot_P1001f2599",
+  "robot_P1001f2576",
+  "robot_P1001f2537"
+ ],
+ "moves_needed": [],
+ "can_move_to": {
+  "robot_P1001f2599": {
+   "P1001f2594": 2.1,
+   "P1001f2604": 2.3,
+   "P1001f2609": 4.6,
+   "P1001f2588": 4.7,
+   "P1001f2615": 6.9,
+   "P1001f2582": 7.0
+  },
+  "robot_P1001f2537": {
+   "P1001f2531": 2.2,
+   "P1001f2543": 2.3,
+   "P1001f2549": 4.4,
+   "P1001f2524": 4.6,
+   "P1001f2556": 6.6,
+   "P1001f2517": 6.9
+  },
+  "robot_P1001f2576": {
+   "P1001f2570": 2.1,
+   "P1001f2582": 2.2,
+   "P1001f2563": 4.4,
+   "P1001f2588": 4.4,
+   "P1001f2556": 6.6,
+   "P1001f2594": 7.1
+  },
+  "robot_P1003f1034": {
+   "P1003f1027": 2.1,
+   "P1003f1041": 2.3,
+   "P1003f1019": 4.4,
+   "P1003f1048": 4.6,
+   "P1003f1012": 6.4,
+   "P1003f1055": 6.9
+  }
+ },
+ "case_id": "case_now_006"
+}

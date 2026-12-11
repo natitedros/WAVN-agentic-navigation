@@ -1,0 +1,77 @@
+{
+ "group": "now",
+ "kind": "positive",
+ "expected": "route",
+ "robots": {
+  "robot_P1003f1316": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001316_lcam_front.png",
+  "robot_P1003f1242": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001242_lcam_front.png",
+  "robot_P1001f1669": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/001669_lcam_front.png",
+  "robot_P1003f1289": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001289_lcam_front.png",
+  "robot_P1003f0107": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/000107_lcam_front.png"
+ },
+ "frames": {
+  "robot_P1003f1316": "P1003f1316",
+  "robot_P1003f1242": "P1003f1242",
+  "robot_P1001f1669": "P1001f1669",
+  "robot_P1003f1289": "P1003f1289",
+  "robot_P1003f0107": "P1003f0107"
+ },
+ "requester": "robot_P1003f1316",
+ "target_uid": "obj-188",
+ "target_label": "car",
+ "target_description": "car",
+ "target_xyz": [
+  -1.13,
+  -58.99,
+  0.22
+ ],
+ "true_chain": [
+  "robot_P1003f1316",
+  "robot_P1003f1289",
+  "robot_P1003f1242"
+ ],
+ "moves_needed": [],
+ "can_move_to": {
+  "robot_P1003f1316": {
+   "P1003f1311": 2.2,
+   "P1003f1321": 2.4,
+   "P1003f1306": 4.5,
+   "P1003f1326": 4.7,
+   "P1003f1300": 6.9,
+   "P1003f1331": 7.1
+  },
+  "robot_P1003f1242": {
+   "P1003f1246": 2.1,
+   "P1003f1237": 2.7,
+   "P1003f1251": 4.6,
+   "P1003f1232": 5.3,
+   "P1003f1256": 6.9,
+   "P1003f1228": 7.4
+  },
+  "robot_P1001f1669": {
+   "P1001f1676": 2.2,
+   "P1001f1662": 2.2,
+   "P1001f1683": 4.4,
+   "P1001f1652": 4.5,
+   "P1001f1691": 6.7,
+   "P1001f1628": 6.8
+  },
+  "robot_P1003f1289": {
+   "P1003f1284": 2.3,
+   "P1003f1295": 2.3,
+   "P1003f1300": 4.4,
+   "P1003f1279": 4.5,
+   "P1003f1306": 6.8,
+   "P1003f1274": 6.8
+  },
+  "robot_P1003f0107": {
+   "P1003f0112": 2.0,
+   "P1003f0102": 2.1,
+   "P1003f0118": 4.2,
+   "P1003f0097": 4.4,
+   "P1003f0137": 6.5,
+   "P1003f0092": 6.7
+  }
+ },
+ "case_id": "case_now_003"
+}

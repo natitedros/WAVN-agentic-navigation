@@ -1,0 +1,77 @@
+{
+ "group": "now",
+ "kind": "positive",
+ "expected": "route",
+ "robots": {
+  "robot_P1003f1427": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001427_lcam_front.png",
+  "robot_P1001f1628": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/001628_lcam_front.png",
+  "robot_P1001f1896": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/001896_lcam_front.png",
+  "robot_P1003f0193": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/000193_lcam_front.png",
+  "robot_P1003f1375": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001375_lcam_front.png"
+ },
+ "frames": {
+  "robot_P1003f1427": "P1003f1427",
+  "robot_P1001f1628": "P1001f1628",
+  "robot_P1001f1896": "P1001f1896",
+  "robot_P1003f0193": "P1003f0193",
+  "robot_P1003f1375": "P1003f1375"
+ },
+ "requester": "robot_P1003f1427",
+ "target_uid": "obj-282",
+ "target_label": "car",
+ "target_description": "car",
+ "target_xyz": [
+  26.58,
+  -131.18,
+  0.21
+ ],
+ "true_chain": [
+  "robot_P1003f1427",
+  "robot_P1003f1375",
+  "robot_P1001f1628"
+ ],
+ "moves_needed": [],
+ "can_move_to": {
+  "robot_P1003f1427": {
+   "P1003f1432": 2.1,
+   "P1003f1421": 2.5,
+   "P1003f1437": 4.4,
+   "P1003f1415": 4.9,
+   "P1003f1441": 6.5,
+   "P1003f1409": 7.2
+  },
+  "robot_P1001f1628": {
+   "P1001f1619": 2.2,
+   "P1001f1652": 2.3,
+   "P1001f1607": 4.5,
+   "P1001f1662": 4.6,
+   "P1001f1596": 6.8,
+   "P1001f1669": 6.8
+  },
+  "robot_P1001f1896": {
+   "P1001f1909": 2.1,
+   "P1001f1885": 2.2,
+   "P1001f1922": 4.4,
+   "P1001f1874": 4.4,
+   "P1001f1932": 6.5,
+   "P1001f1863": 6.7
+  },
+  "robot_P1003f0193": {
+   "P1003f0200": 2.2,
+   "P1003f0186": 2.3,
+   "P1003f0207": 4.2,
+   "P1003f0179": 4.5,
+   "P1003f0215": 6.5,
+   "P1003f0172": 6.9
+  },
+  "robot_P1003f1375": {
+   "P1003f1380": 2.1,
+   "P1003f1370": 2.4,
+   "P1003f1385": 4.2,
+   "P1003f1365": 4.7,
+   "P1003f1391": 6.5,
+   "P1003f1360": 7.0
+  }
+ },
+ "case_id": "case_now_001"
+}

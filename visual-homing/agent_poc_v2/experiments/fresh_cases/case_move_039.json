@@ -1,0 +1,103 @@
+{
+ "group": "move",
+ "kind": "positive",
+ "expected": "route",
+ "robots": {
+  "robot_P1003f1093": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001093_lcam_front.png",
+  "robot_P1001f1389": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/001389_lcam_front.png",
+  "robot_P1003f1218": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001218_lcam_front.png",
+  "robot_P1001f1098": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/001098_lcam_front.png",
+  "robot_P1001f0000": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/000000_lcam_front.png"
+ },
+ "frames": {
+  "robot_P1003f1093": "P1003f1093",
+  "robot_P1001f1389": "P1001f1389",
+  "robot_P1003f1218": "P1003f1218",
+  "robot_P1001f1098": "P1001f1098",
+  "robot_P1001f0000": "P1001f0000"
+ },
+ "requester": "robot_P1003f1093",
+ "target_uid": "obj-450",
+ "target_label": "fence",
+ "target_description": "fence",
+ "target_xyz": [
+  20.3,
+  -90.37,
+  0.41
+ ],
+ "true_chain": [
+  "robot_P1003f1093",
+  "robot_P1001f1098",
+  "robot_P1003f1218",
+  "robot_P1001f1389"
+ ],
+ "moves_needed": [
+  {
+   "robot": "robot_P1001f1098",
+   "to_frame": "P1001f1134",
+   "metres": 6.6,
+   "links": [
+    "robot_P1003f1093",
+    "robot_P1001f1098"
+   ]
+  },
+  {
+   "robot": "robot_P1003f1218",
+   "to_frame": "P1003f1208",
+   "metres": 4.6,
+   "links": [
+    "robot_P1001f1098",
+    "robot_P1003f1218"
+   ]
+  },
+  {
+   "robot": "robot_P1001f1389",
+   "to_frame": "P1001f1382",
+   "metres": 2.3,
+   "links": [
+    "robot_P1003f1218",
+    "robot_P1001f1389"
+   ]
+  }
+ ],
+ "can_move_to": {
+  "robot_P1003f1093": {
+   "P1003f1100": 2.2,
+   "P1003f1086": 2.3,
+   "P1003f1080": 4.4,
+   "P1003f1108": 4.5,
+   "P1003f1117": 6.8,
+   "P1003f1074": 6.9
+  },
+  "robot_P1001f1389": {
+   "P1001f1382": 2.3,
+   "P1001f1396": 2.4,
+   "P1001f1375": 4.4,
+   "P1001f1402": 4.6,
+   "P1001f1368": 6.6,
+   "P1001f1408": 6.7
+  },
+  "robot_P1003f1218": {
+   "P1003f1223": 2.4,
+   "P1003f1213": 2.4,
+   "P1003f1208": 4.6,
+   "P1003f1228": 4.8,
+   "P1003f1203": 6.7,
+   "P1003f1232": 6.9
+  },
+  "robot_P1001f1098": {
+   "P1001f1109": 2.2,
+   "P1001f1086": 2.2,
+   "P1001f1073": 4.4,
+   "P1001f1121": 4.4,
+   "P1001f1134": 6.6,
+   "P1001f1062": 6.6
+  },
+  "robot_P1001f0000": {
+   "P1001f0014": 2.2,
+   "P1001f0022": 4.3,
+   "P1001f0030": 6.7
+  }
+ },
+ "case_id": "case_move_039"
+}

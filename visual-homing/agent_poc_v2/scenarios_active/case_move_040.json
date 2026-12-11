@@ -1,0 +1,106 @@
+{
+ "group": "move",
+ "kind": "positive",
+ "expected": "route",
+ "robots": {
+  "robot_P1001f2627": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/002627_lcam_front.png",
+  "robot_P1001f2576": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/002576_lcam_front.png",
+  "robot_P1001f1628": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/001628_lcam_front.png",
+  "robot_P1001f2517": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/002517_lcam_front.png",
+  "robot_P1001f0930": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/000930_lcam_front.png",
+  "robot_P1001f2582": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/002582_lcam_front.png"
+ },
+ "frames": {
+  "robot_P1001f2627": "P1001f2627",
+  "robot_P1001f2576": "P1001f2576",
+  "robot_P1001f1628": "P1001f1628",
+  "robot_P1001f2517": "P1001f2517",
+  "robot_P1001f0930": "P1001f0930",
+  "robot_P1001f2582": "P1001f2582"
+ },
+ "requester": "robot_P1001f2627",
+ "target_uid": "obj-128",
+ "target_label": "fence",
+ "target_description": "fence",
+ "target_xyz": [
+  89.97,
+  -111.16,
+  0.26
+ ],
+ "true_chain": [
+  "robot_P1001f2627",
+  "robot_P1001f2582",
+  "robot_P1001f2517"
+ ],
+ "moves_needed": [
+  {
+   "robot": "robot_P1001f2582",
+   "to_frame": "P1001f2599",
+   "metres": 7.0,
+   "links": [
+    "robot_P1001f2627",
+    "robot_P1001f2582"
+   ]
+  },
+  {
+   "robot": "robot_P1001f2517",
+   "to_frame": "P1001f2524",
+   "metres": 2.4,
+   "links": [
+    "robot_P1001f2582",
+    "robot_P1001f2517"
+   ]
+  }
+ ],
+ "can_move_to": {
+  "robot_P1001f2627": {
+   "P1001f2633": 2.3,
+   "P1001f2621": 2.3,
+   "P1001f2639": 4.5,
+   "P1001f2615": 4.6,
+   "P1001f2645": 6.8,
+   "P1001f2609": 7.0
+  },
+  "robot_P1001f2576": {
+   "P1001f2570": 2.1,
+   "P1001f2582": 2.2,
+   "P1001f2563": 4.4,
+   "P1001f2588": 4.4,
+   "P1001f2556": 6.6,
+   "P1001f2594": 7.1
+  },
+  "robot_P1001f1628": {
+   "P1001f1619": 2.2,
+   "P1001f1652": 2.3,
+   "P1001f1607": 4.5,
+   "P1001f1662": 4.6,
+   "P1001f1596": 6.8,
+   "P1001f1669": 6.8
+  },
+  "robot_P1001f2517": {
+   "P1001f2510": 2.2,
+   "P1001f2524": 2.4,
+   "P1001f2503": 4.4,
+   "P1001f2531": 4.7,
+   "P1001f2494": 6.7,
+   "P1001f2537": 6.9
+  },
+  "robot_P1001f0930": {
+   "P1001f0924": 2.2,
+   "P1001f0937": 2.2,
+   "P1001f0944": 4.4,
+   "P1001f0917": 4.6,
+   "P1001f0952": 6.6,
+   "P1001f0911": 6.8
+  },
+  "robot_P1001f2582": {
+   "P1001f2576": 2.2,
+   "P1001f2588": 2.3,
+   "P1001f2570": 4.2,
+   "P1001f2594": 4.9,
+   "P1001f2563": 6.6,
+   "P1001f2599": 7.0
+  }
+ },
+ "case_id": "case_move_040"
+}

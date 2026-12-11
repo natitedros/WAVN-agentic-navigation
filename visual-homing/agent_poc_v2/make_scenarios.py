@@ -2,7 +2,7 @@
 Step 5: turn world_objects.json into test cases for the agents.
 
 Every frame kept by build_world_objects.py can be a "robot". Two frames truly share a
-landmark if they both saw the same physical object (same object_uid). From that we build:
+landmark if the referee says they saw the same physical object (referee.py). From that we build:
 
   positive cases: a requesting robot that can NOT see the target, plus a chain of robots
                   that truly connects it to a robot that can see the target, plus 1-2
@@ -20,6 +20,8 @@ import json
 import os
 import random
 from collections import Counter, defaultdict, deque
+
+from referee import Referee
 
 N_POSITIVE = 20
 N_NEGATIVE = 10
@@ -100,12 +102,10 @@ def main():
     def without_kind(kind):
         return {f for f in all_frames if kind not in kinds_in[f]}
 
-    neighbors = defaultdict(set)          # frames that truly share at least one object
-    for o in W["objects"]:
-        for a in o["frames"]:
-            for b in o["frames"]:
-                if a != b:
-                    neighbors[a].add(b)
+    # Frames that truly share at least one object. Same referee as the scoring, so a case can not be
+    # built on a chain that the benchmark would then call wrong (or the other way around).
+    print("Finding which frames truly share an object (a minute or two)...")
+    neighbors = Referee(W).linked_frames()
 
     targets = candidate_targets(W)
     if USE_VERIFIED_TARGETS:

@@ -1,0 +1,78 @@
+{
+ "group": "now",
+ "kind": "positive",
+ "expected": "route",
+ "robots": {
+  "robot_P1001f1227": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/001227_lcam_front.png",
+  "robot_P1001f0777": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/000777_lcam_front.png",
+  "robot_P1001f1396": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/001396_lcam_front.png",
+  "robot_P1003f1269": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001269_lcam_front.png",
+  "robot_P1001f1382": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/001382_lcam_front.png"
+ },
+ "frames": {
+  "robot_P1001f1227": "P1001f1227",
+  "robot_P1001f0777": "P1001f0777",
+  "robot_P1001f1396": "P1001f1396",
+  "robot_P1003f1269": "P1003f1269",
+  "robot_P1001f1382": "P1001f1382"
+ },
+ "requester": "robot_P1001f1227",
+ "target_uid": "obj-450",
+ "target_label": "fence",
+ "target_description": "fence",
+ "target_xyz": [
+  20.3,
+  -90.37,
+  0.41
+ ],
+ "true_chain": [
+  "robot_P1001f1227",
+  "robot_P1003f1269",
+  "robot_P1001f1382",
+  "robot_P1001f1396"
+ ],
+ "moves_needed": [],
+ "can_move_to": {
+  "robot_P1001f1227": {
+   "P1001f1219": 2.1,
+   "P1001f1234": 2.1,
+   "P1001f1242": 4.2,
+   "P1001f1209": 4.4,
+   "P1001f1251": 6.4,
+   "P1001f1198": 6.5
+  },
+  "robot_P1001f0777": {
+   "P1001f0786": 2.1,
+   "P1001f0768": 2.1,
+   "P1001f0759": 4.2,
+   "P1001f0795": 4.2,
+   "P1001f0802": 6.4,
+   "P1001f0749": 6.5
+  },
+  "robot_P1001f1396": {
+   "P1001f1402": 2.2,
+   "P1001f1389": 2.4,
+   "P1001f1408": 4.3,
+   "P1001f1382": 4.7,
+   "P1001f1414": 6.5,
+   "P1001f1375": 6.8
+  },
+  "robot_P1003f1269": {
+   "P1003f1265": 2.1,
+   "P1003f1274": 2.2,
+   "P1003f1261": 4.1,
+   "P1003f1279": 4.5,
+   "P1003f1256": 6.4,
+   "P1003f1284": 6.8
+  },
+  "robot_P1001f1382": {
+   "P1001f1375": 2.1,
+   "P1001f1389": 2.3,
+   "P1001f1368": 4.3,
+   "P1001f1396": 4.7,
+   "P1001f1361": 6.5,
+   "P1001f1402": 6.9
+  }
+ },
+ "case_id": "case_now_005"
+}

@@ -1,0 +1,29 @@
+  msg-090  robot_P1001f2372 -> path_finder homing_request         target="a fence"
+                [path_finder] robot_P1001f2372 wants to reach "a fence". Asking all 4 robots what they see.
+  msg-091  path_finder -> all         observation_request    
+  msg-092  robot_P1001f2372 -> path_finder observation_report     "red car made of metal", "green hedge made of bushes", "white house made of wood", "blue house made of wood"
+  msg-093  robot_P1003f0782 -> path_finder observation_report     "white house made of wood", "green hedge made of ivy"
+  msg-094  robot_P1001f1852 -> path_finder observation_report     "blue fence made of wood", "blue house made of wood", "blue house made of wood", "black street lamp made of metal", "green hedge made of bamboo"
+  msg-095  robot_P1001f1863 -> path_finder observation_report     "green hedge made of plastic", "blue house made of wood", "blue house made of wood", "black pole made of wood", "blue house made of wood"
+                [path_finder] All reports in. Looking for the target and for shared landmarks.
+                [path_finder] robot_P1001f1852 saw 1 object(s) of the target's kind (fence). Asking robot_P1001f1852 whether one of them is the target.
+                [path_finder] Asking 4 robots for their photos.
+  msg-096  path_finder -> robot_P1001f1852 clarification_question Is one of these "a fence"?  options=['P1001f1852-obj-1']
+  msg-097  path_finder -> robot_P1001f1852 photo_request          
+  msg-098  path_finder -> robot_P1001f1863 photo_request          
+  msg-099  path_finder -> robot_P1001f2372 photo_request          
+  msg-100  path_finder -> robot_P1003f0782 photo_request          
+  msg-101  robot_P1001f1852 -> path_finder clarification_answer   picked=P1001f1852-obj-1 (0.65)
+                [path_finder] robot_P1001f1852 confirms P1001f1852-obj-1 is the target: "blue fence made of wood" (confidence 0.48)
+  msg-102  robot_P1001f1852 -> path_finder photo_report           
+  msg-103  robot_P1001f1863 -> path_finder photo_report           
+  msg-104  robot_P1001f2372 -> path_finder photo_report           
+  msg-105  robot_P1003f0782 -> path_finder photo_report           
+                [path_finder] Photos robot_P1001f1852 <-> robot_P1001f1863: 209 matching points. Link (confidence 0.91).
+                [path_finder] Photos robot_P1001f1852 <-> robot_P1001f2372: 17 matching points. No link.
+                [path_finder] Photos robot_P1001f1852 <-> robot_P1003f0782: 9 matching points. No link.
+                [path_finder] Photos robot_P1001f1863 <-> robot_P1001f2372: 29 matching points. No link.
+                [path_finder] Photos robot_P1001f1863 <-> robot_P1003f0782: 9 matching points. No link.
+                [path_finder] Photos robot_P1001f2372 <-> robot_P1003f0782: 0 matching points. No link.
+                [path_finder] No chain of shared landmarks reaches the target.
+  msg-106  path_finder -> robot_P1001f2372 no_route_found         

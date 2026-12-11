@@ -1,0 +1,53 @@
+{
+ "group": "never",
+ "kind": "negative",
+ "expected": "no_route",
+ "robots": {
+  "robot_P1003f1306": "../../Datasets/ModularNeighborhood/Data_diff/P1003/image_lcam_front/001306_lcam_front.png",
+  "robot_P1001f0400": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/000400_lcam_front.png",
+  "robot_P1001f0911": "../../Datasets/ModularNeighborhood/Data_diff/P1001/image_lcam_front/000911_lcam_front.png"
+ },
+ "frames": {
+  "robot_P1003f1306": "P1003f1306",
+  "robot_P1001f0400": "P1001f0400",
+  "robot_P1001f0911": "P1001f0911"
+ },
+ "requester": "robot_P1003f1306",
+ "target_uid": "obj-467",
+ "target_label": "pole",
+ "target_description": "pole",
+ "target_xyz": [
+  6.99,
+  18.34,
+  -0.41
+ ],
+ "true_chain": null,
+ "moves_needed": [],
+ "can_move_to": {
+  "robot_P1003f1306": {
+   "P1003f1311": 2.2,
+   "P1003f1300": 2.4,
+   "P1003f1295": 4.5,
+   "P1003f1316": 4.5,
+   "P1003f1289": 6.8,
+   "P1003f1321": 6.9
+  },
+  "robot_P1001f0400": {
+   "P1001f0412": 2.1,
+   "P1001f0389": 2.2,
+   "P1001f0423": 4.2,
+   "P1001f0378": 4.4,
+   "P1001f0433": 6.5,
+   "P1001f0361": 6.6
+  },
+  "robot_P1001f0911": {
+   "P1001f0917": 2.2,
+   "P1001f0905": 2.3,
+   "P1001f0899": 4.6,
+   "P1001f0924": 4.7,
+   "P1001f0930": 6.8,
+   "P1001f0893": 7.0
+  }
+ },
+ "case_id": "case_never_055"
+}
