@@ -15,7 +15,15 @@ questions (the "negotiation"). All models are pretrained; nothing is trained per
 - Navigation: FakeNavigator for now (always "reaches"). ViNT comes later, after matching is reliable.
 - Plain Python on purpose (no LangGraph/LangChain), so the architecture stays easy to follow.
 
-## Objective (agreed with the user 2026-12-10; the professor's view is not known yet)
+## Living documents (keep them updated)
+docs/system_design.md and docs/experimental_plan.md: the design and plan agreed for the professor
+(first drafts 2026-12-14). The user pastes them into Google Docs for the professor. Whenever the design, methods,
+experiments, environments or results change, update the matching section AND add a line to the document's
+change log; change the "Last updated" date at the top. Written for the professor: precise but plain.
+Chosen approach (user, 2026-12-14): cost-aware decision policy as the core, with an LLM as the language module
+(questions, answers, description matching); an LLM that decides by itself (P2) is a comparison condition.
+
+## Objective (agreed with the user 2026-12-10; approved by the professor 2026-12-14)
 Design AI agents that help a robot reach a target it can't see while sharing as little data as possible.
 - Role of the AI agents: DECIDE what to do when unsure. The path-finder agent picks one action after each new
   piece of information: ask a question / request a photo / ask a robot to move and look again / try a different
@@ -284,13 +292,14 @@ flow (image_request/report, gate in check_pair) is fine and can be reused with a
 Untried alternative: send Qwen the two crops as two separate images (needs a qwen_server.ipynb change;
 still the same 3B model).
 
-## Next steps (in order, updated 2026-12-10)
-0. Ask the user whether the professor replied about the objective (an email and a report note were drafted).
+## Next steps (in order, updated 2026-12-14; the full plan is docs/experimental_plan.md section 9)
+0. Repository clean-up (user wants it, after the 2026-12-15 meeting): archive code from earlier directions.
 1. Fixed-rule baseline, on scenarios_active/: words first, then photos, then move. Needs: photos requested only
    for the pairs worth checking (today every robot sends one), a "move" action (the new photo comes from the
    case's can_move_to), and counting KB shared and metres moved. Words only set the order of checking.
-2. AI decision-maker: an LLM picks one of the six actions above. Same cases, compare with the fixed rule.
-   Risk: Qwen 3B may be too weak to decide well.
+2. Adaptive decision-maker (P1): cost-aware policy with calibrated probabilities, LLM as language module
+   (docs/system_design.md section 6). LLM-only decider (P2) as a comparison. Same cases, compare with the fixed rule.
+   Risk: Qwen 3B may be too weak as the LLM.
 3. Second environment: another TartanGround one, with left/right/back cameras so turning can be tested.
 Fix along the way: "never" cases are too easy (robots far apart); repeated ground textures cause false photo
 matches; Qwen misses some targets.
